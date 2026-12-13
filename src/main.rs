@@ -6,17 +6,17 @@ use std::process::ExitCode;
 
 use anyhow::{Context, bail};
 use clap::{Args, Parser, Subcommand, ValueEnum};
-use kdoctor::RootCause;
 use kdoctor::engine::{Registry, RunOptions, Severity};
 use kdoctor::report::{self, OutputFormat, TerminalOptions};
 use kdoctor::rules::declarative::DeclarativeRule;
 use kdoctor::snapshot::ClusterSnapshot;
+use kdoctor::{RootCause, eval};
 
 /// Exit codes, stable for CI.
 mod exit {
     /// No findings at or above `--fail-on`.
     pub const OK: u8 = 0;
-    /// Findings at or above `--fail-on`.
+    /// Findings at or above `--fail-on` (or failed required scenarios).
     pub const FINDINGS: u8 = 1;
     /// Usage or runtime error.
     pub const ERROR: u8 = 2;
@@ -55,6 +55,17 @@ enum Command {
     },
     /// List the stable root-cause category slugs.
     Categories {
+        #[arg(short, long, value_enum, default_value_t = ListFormat::Table)]
+        output: ListFormat,
+    },
+    /// Score kdoctor against the shared scenario catalog.
+    Eval {
+        /// Path to the `scenarios/` directory.
+        #[arg(long, default_value = "scenarios")]
+        scenarios: PathBuf,
+        /// Exit non-zero if any of these `<category>/<scenario>[/<variant>]` prefixes fail.
+        #[arg(long = "require")]
+        required: Vec<String>,
         #[arg(short, long, value_enum, default_value_t = ListFormat::Table)]
         output: ListFormat,
     },
@@ -201,6 +212,30 @@ fn run(cli: Cli) -> anyhow::Result<u8> {
                 }
             }
             Ok(exit::OK)
+        }
+        Command::Eval {
+            scenarios,
+            required,
+            output,
+        } => {
+            let variants = eval::discover(&scenarios)
+                .with_context(|| format!("reading scenarios from {}", scenarios.display()))?;
+            let card = eval::evaluate(&Registry::with_builtins(), &variants);
+            match output {
+                ListFormat::Json => println!("{}", serde_json::to_string_pretty(&card)?),
+                ListFormat::Table => print!("{}", card.render()),
+            }
+            let failed_required = card
+                .results
+                .iter()
+                .filter(|r| required.iter().any(|p| r.key.starts_with(p.as_str())))
+                .filter(|r| !r.outcome.passed())
+                .count();
+            Ok(if failed_required > 0 {
+                exit::FINDINGS
+            } else {
+                exit::OK
+            })
         }
     }
 }
