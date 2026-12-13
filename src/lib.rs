@@ -12,8 +12,9 @@
 pub mod analysis;
 pub mod categories;
 pub mod engine;
+pub mod rules;
 pub mod snapshot;
 
 pub use categories::RootCause;
-pub use engine::{Finding, Severity};
+pub use engine::{Finding, Registry, Report, Rule, RunOptions, Severity};
 pub use snapshot::ClusterSnapshot;
