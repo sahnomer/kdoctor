@@ -1,6 +1,6 @@
 # Scenario Catalog — Shared Format
 
-Every tool in this monorepo is designed and tested against **scenarios**: realistic production problems.
+Every tool that uses this catalog is designed and tested against **scenarios**: realistic production problems.
 The core idea: **one symptom, many root causes.** A pod restarting with `OOMKilled` can be a memory leak,
 a limit set too low, a traffic spike, or a noisy sidecar. A tool that only recognises one shape is useless
 in production. Each scenario therefore has several **variants** that look similar from the outside but

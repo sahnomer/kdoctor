@@ -2,7 +2,7 @@
 //!
 //! Every finding is classified into exactly one [`RootCause`]. The slugs are a
 //! public contract: the shared scenario catalog (`scenarios/**/expected.json`,
-//! field `root_cause_category`) and other tools in the monorepo score against
+//! field `root_cause_category`) and any other tool that uses the catalog scores against
 //! them with an exact string match. Add new variants freely; never rename an
 //! existing slug (add an alias instead).
 //!
