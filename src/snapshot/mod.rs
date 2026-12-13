@@ -1,15 +1,16 @@
 //! [`ClusterSnapshot`]: an immutable, offline view of a cluster.
 //!
 //! Every rule runs against a snapshot, never against a live API. A snapshot is
-//! built from a fixture directory (the shared `scenarios/` format, see
-//! [`fixture`]). This single seam is what makes the whole engine testable
-//! without a cluster.
+//! built either from a fixture directory (the shared `scenarios/` format, see
+//! [`fixture`]) or from a live cluster ([`collect`] + the `live` feature). This
+//! single seam is what makes the whole engine testable without a cluster.
 //!
 //! Raw objects (`serde_json::Value`) are the source of truth so nothing is lost
 //! (deprecated apiVersions, CRDs, unknown fields). Well-known kinds are also
 //! parsed into `k8s-openapi` types for ergonomic, type-safe rule code.
 
 pub mod aws;
+pub mod collect;
 pub mod fixture;
 pub mod logs;
 pub mod metrics;

@@ -38,7 +38,7 @@ struct Cli {
 enum Command {
     /// Diagnose a cluster (live) or a fixture snapshot.
     Diagnose(DiagnoseArgs),
-    /// Load a snapshot and write it back as a fixture directory.
+    /// Capture a live snapshot to a fixture directory.
     Snapshot(SnapshotArgs),
     /// Explain what a rule checks and how it tells root causes apart.
     Explain {
@@ -79,9 +79,23 @@ enum ListFormat {
 
 #[derive(Args, Clone)]
 struct SourceArgs {
-    /// Read a fixture directory (k8s.json, metrics.json, logs.jsonl, aws.json).
+    /// Read a fixture directory (k8s.json, metrics.json, logs.jsonl, aws.json) instead of a live cluster.
     #[arg(short, long, value_name = "DIR")]
     fixture: Option<PathBuf>,
+    /// kubeconfig context to use (live mode).
+    #[arg(long, conflicts_with = "fixture")]
+    context: Option<String>,
+    /// Restrict to one namespace (live mode).
+    #[arg(short, long)]
+    namespace: Option<String>,
+    /// Prometheus-compatible base URL for metrics (live mode), e.g. http://localhost:9090.
+    #[arg(long, env = "KDOCTOR_PROMETHEUS_URL", conflicts_with = "fixture")]
+    prometheus: Option<String>,
+    /// PromQL returning request rate with `namespace` plus `service` or `pod` labels
+    /// (live mode). Tried before the built-in candidates (http_requests_total,
+    /// http_server_requests_seconds_count, http_server_request_duration_seconds_count).
+    #[arg(long, env = "KDOCTOR_RPS_QUERY", requires = "prometheus")]
+    rps_query: Option<String>,
 }
 
 #[derive(Args)]
@@ -255,7 +269,25 @@ fn load_snapshot(src: &SourceArgs) -> anyhow::Result<ClusterSnapshot> {
         return ClusterSnapshot::load_dir(dir)
             .with_context(|| format!("loading fixture {}", dir.display()));
     }
-    bail!("live cluster collection is not supported yet: use --fixture <DIR>")
+    load_live(src)
+}
+
+#[cfg(feature = "live")]
+fn load_live(src: &SourceArgs) -> anyhow::Result<ClusterSnapshot> {
+    kdoctor::live::snapshot(&kdoctor::live::LiveOptions {
+        context: src.context.clone(),
+        namespace: src.namespace.clone(),
+        prometheus: src.prometheus.clone(),
+        rps_query: src.rps_query.clone(),
+        metrics_window_secs: 3600,
+    })
+}
+
+#[cfg(not(feature = "live"))]
+fn load_live(_src: &SourceArgs) -> anyhow::Result<ClusterSnapshot> {
+    bail!(
+        "this build has no live cluster support (rebuild with the `live` feature) — use --fixture <DIR>"
+    )
 }
 
 fn diagnose(args: DiagnoseArgs) -> anyhow::Result<u8> {

@@ -13,6 +13,8 @@ pub mod analysis;
 pub mod categories;
 pub mod engine;
 pub mod eval;
+#[cfg(feature = "live")]
+pub mod live;
 pub mod report;
 pub mod rules;
 pub mod snapshot;
