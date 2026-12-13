@@ -1,0 +1,87 @@
+# Declarative rules embedded in kdoctor. Same format as user rules loaded with
+# `--rules-dir`; see src/rules/declarative.rs for the full reference.
+
+- id: privileged-container
+  title: Privileged container
+  severity: medium
+  category: security
+  root_cause: security-misconfiguration
+  description: >
+    A privileged container has full access to the node (devices, kernel modules,
+    every namespace). It violates the Pod Security "baseline" profile.
+  match:
+    kinds: [Pod, Deployment, StatefulSet, DaemonSet, Job, CronJob]
+    scope: podSpec
+    exclude_namespaces: [kube-system]
+    all:
+      - path: containers[*].securityContext.privileged
+        equals: true
+  message: "{kind} {name} runs a privileged container ({path})"
+  remediation:
+    - "Remove `privileged: true`; add only the specific capabilities required"
+    - Enforce the baseline Pod Security Standard on the namespace
+  docs:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+
+- id: host-namespaces
+  title: Pod shares host namespaces
+  severity: medium
+  category: security
+  root_cause: security-misconfiguration
+  description: hostNetwork/hostPID/hostIPC break isolation between the pod and the node.
+  match:
+    kinds: [Pod, Deployment, StatefulSet, DaemonSet, Job, CronJob]
+    scope: podSpec
+    exclude_namespaces: [kube-system]
+    any:
+      - path: hostNetwork
+        equals: true
+      - path: hostPID
+        equals: true
+      - path: hostIPC
+        equals: true
+  message: "{kind} {name} shares a host namespace ({path}={value})"
+  remediation:
+    - Drop hostNetwork/hostPID/hostIPC unless this is a node agent
+  docs:
+    - https://kubernetes.io/docs/concepts/security/pod-security-standards/
+
+- id: irsa-annotation-format
+  title: Malformed IRSA role annotation
+  severity: medium
+  category: identity
+  root_cause: irsa-invalid-role-annotation
+  description: >
+    The eks.amazonaws.com/role-arn annotation must be a full IAM role ARN,
+    otherwise the pod identity webhook injects nothing usable.
+  match:
+    kinds: [ServiceAccount]
+    all:
+      - path: metadata.annotations['eks.amazonaws.com/role-arn']
+        not_matches: '^arn:aws[a-z-]*:iam::\d{12}:role/[\w+=,.@/-]+$'
+  message: "ServiceAccount {namespace}/{name} has a malformed role ARN: {value}"
+  remediation:
+    - "Use the full ARN: arn:aws:iam::<account-id>:role/<role-name>"
+  docs:
+    - https://docs.aws.amazon.com/eks/latest/userguide/associate-service-account-role.html
+
+- id: service-account-token-automount
+  title: Default ServiceAccount token mounted
+  severity: info
+  category: security
+  root_cause: security-misconfiguration
+  description: >
+    Workloads running as the `default` ServiceAccount with automounted tokens
+    get Kubernetes API credentials they almost never need.
+  match:
+    kinds: [Deployment, StatefulSet, DaemonSet]
+    scope: podSpec
+    exclude_namespaces: [kube-system]
+    all:
+      - path: serviceAccountName
+        exists: false
+      - path: automountServiceAccountToken
+        exists: false
+  message: "{kind} {name} uses the default ServiceAccount with an automounted API token"
+  remediation:
+    - "Set `automountServiceAccountToken: false` or use a dedicated ServiceAccount"
