@@ -1,0 +1,7 @@
+/target
+.DS_Store
+
+# Editor / local output
+*.swp
+*.sarif
+/incident-*/
