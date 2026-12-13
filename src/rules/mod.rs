@@ -5,7 +5,11 @@
 
 pub mod common;
 pub mod crashloop;
+pub mod image_pull;
+pub mod irsa;
 pub mod oom;
+pub mod pending;
+pub mod service;
 
 use crate::engine::Registry;
 
@@ -13,5 +17,9 @@ use crate::engine::Registry;
 pub fn register_builtins(registry: &mut Registry) {
     registry
         .register(oom::rule())
-        .register(crashloop::rule());
+        .register(crashloop::rule())
+        .register(pending::rule())
+        .register(image_pull::rule())
+        .register(service::rule())
+        .register(irsa::rule());
 }
