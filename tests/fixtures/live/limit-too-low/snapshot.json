@@ -1,0 +1,27 @@
+{
+  "source": "live:k3d-chaos-lab",
+  "captured_at": "2026-12-11T10:32:33.412636Z",
+  "cluster": "k3d-chaos-lab",
+  "server_version": "1.36",
+  "collected_kinds": [
+    "Namespace",
+    "Node",
+    "Pod",
+    "Deployment",
+    "ReplicaSet",
+    "StatefulSet",
+    "DaemonSet",
+    "Service",
+    "Endpoints",
+    "Event",
+    "ConfigMap",
+    "Secret",
+    "ServiceAccount",
+    "PersistentVolumeClaim",
+    "PersistentVolume",
+    "StorageClass",
+    "HorizontalPodAutoscaler",
+    "PodDisruptionBudget",
+    "NetworkPolicy"
+  ]
+}

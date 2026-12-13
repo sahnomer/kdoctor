@@ -1,0 +1,2439 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:20:39Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "chaos-lab"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:20:39Z"
+          }
+        ],
+        "name": "chaos-lab",
+        "resourceVersion": "1462",
+        "uid": "06840d57-c13f-4161-8253-643e81353464"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:13:26Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:26Z"
+          }
+        ],
+        "name": "default",
+        "resourceVersion": "18",
+        "uid": "56d7b339-f775-41d9-9885-88b96114ceaf"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:13:26Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:26Z"
+          }
+        ],
+        "name": "kube-node-lease",
+        "resourceVersion": "20",
+        "uid": "1f2abe4d-bc06-4657-91f5-a9a17b4d272b"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:13:26Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:26Z"
+          }
+        ],
+        "name": "kube-public",
+        "resourceVersion": "8",
+        "uid": "82708982-6495-4247-90c6-2af66c49bf3f"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:13:26Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:26Z"
+          }
+        ],
+        "name": "kube-system",
+        "resourceVersion": "6",
+        "uid": "30baf8cc-ea68-4f06-8c20-77901b0cda7f"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "annotations": {
+          "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Namespace\",\"metadata\":{\"annotations\":{},\"name\":\"monitoring\"},\"spec\":{},\"status\":{}}\n"
+        },
+        "creationTimestamp": "2026-12-11T09:13:47Z",
+        "labels": {
+          "kubernetes.io/metadata.name": "monitoring"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "kubectl-client-side-apply",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:47Z"
+          }
+        ],
+        "name": "monitoring",
+        "resourceVersion": "519",
+        "uid": "7f98625b-de75-4c05-a2c7-c66c433ee063"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-bad-command"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-bad-command",
+        "resourceVersion": "1707",
+        "uid": "a841d069-7bb1-4114-bcd5-6a6bf54379b2"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-exec-format-error"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-exec-format-error",
+        "resourceVersion": "1691",
+        "uid": "12161718-7c30-4b89-9414-bce92b97ccae"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-insufficient-cpu"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-insufficient-cpu",
+        "resourceVersion": "1715",
+        "uid": "e5f7de35-af31-40a4-b073-2ce63531d380"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-limit-too-low"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-limit-too-low",
+        "resourceVersion": "1595",
+        "uid": "e61fd877-a0cb-4dbd-908b-66da898f9a64"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:32Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-memory-leak"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:32Z"
+          }
+        ],
+        "name": "t-memory-leak",
+        "resourceVersion": "1563",
+        "uid": "1e9c22d4-bf90-4b6b-80fe-144a9fbf65d0"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-missing-secret-env"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-missing-secret-env",
+        "resourceVersion": "1673",
+        "uid": "a850c12c-4e80-4bcd-94b9-3a1a1a992de3"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-pvc-az-mismatch"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-pvc-az-mismatch",
+        "resourceVersion": "1745",
+        "uid": "7ab43f47-3028-4be6-8100-8dc24fd63ffa"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-sidecar-bloat"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-sidecar-bloat",
+        "resourceVersion": "1652",
+        "uid": "ca741a41-978d-46e9-acd1-3ab6a2d885b8"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-slow-dependency-liveness-kill"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-slow-dependency-liveness-kill",
+        "resourceVersion": "1683",
+        "uid": "6e760362-62d2-4ac5-86f8-7e2fa756513e"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-taint-selector-mismatch"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-taint-selector-mismatch",
+        "resourceVersion": "1725",
+        "uid": "d8e20fd3-91fd-4d82-bd44-6925e2b886ff"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "kubernetes.io/metadata.name": "t-traffic-spike"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "t-traffic-spike",
+        "resourceVersion": "1608",
+        "uid": "d11450bb-eda6-4567-972d-8029271462fe"
+      },
+      "spec": {
+        "finalizers": [
+          "kubernetes"
+        ]
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "annotations": {
+          "alpha.kubernetes.io/provided-node-ip": "172.18.0.4",
+          "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"a6:e5:c1:8a:5b:26\"}",
+          "flannel.alpha.coreos.com/backend-type": "vxlan",
+          "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+          "flannel.alpha.coreos.com/public-ip": "172.18.0.4",
+          "k3s.io/hostname": "k3d-chaos-lab-agent-0",
+          "k3s.io/internal-ip": "172.18.0.4",
+          "k3s.io/node-args": "[\"agent\"]",
+          "k3s.io/node-config-hash": "RC7JCPSWV6SKGCYZKSKYSRCFROHJGEIDMCPYKCXWRKTVKXGXA4PQ====",
+          "k3s.io/node-env": "{\"K3S_FLANNEL_VXLAN_PORT\":\"8472\",\"K3S_FLANNEL_VXLAN_VNI\":\"1\",\"K3S_KUBECONFIG_OUTPUT\":\"/output/kubeconfig.yaml\",\"K3S_TOKEN\":\"********\",\"K3S_URL\":\"https://k3d-chaos-lab-server-0:6443\"}",
+          "node.alpha.kubernetes.io/ttl": "0",
+          "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "creationTimestamp": "2026-12-11T09:13:38Z",
+        "finalizers": [
+          "wrangler.cattle.io/node"
+        ],
+        "labels": {
+          "beta.kubernetes.io/arch": "arm64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "arm64",
+          "kubernetes.io/hostname": "k3d-chaos-lab-agent-0",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "k3s"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:38Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s-supervisor@k3d-chaos-lab-server-0",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:38Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T10:28:08Z"
+          }
+        ],
+        "name": "k3d-chaos-lab-agent-0",
+        "resourceVersion": "7030",
+        "uid": "def06519-790c-4125-a6dd-cc68be82b0a6"
+      },
+      "spec": {
+        "podCIDR": "10.42.1.0/24",
+        "podCIDRs": [
+          "10.42.1.0/24"
+        ],
+        "providerID": "k3s://k3d-chaos-lab-agent-0"
+      },
+      "status": {
+        "addresses": [
+          {
+            "address": "172.18.0.4",
+            "type": "InternalIP"
+          },
+          {
+            "address": "k3d-chaos-lab-agent-0",
+            "type": "Hostname"
+          }
+        ],
+        "allocatable": {
+          "cpu": "10",
+          "ephemeral-storage": "461150477565",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "8124452Ki",
+          "pods": "110"
+        },
+        "capacity": {
+          "cpu": "10",
+          "ephemeral-storage": "474044488Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "8124452Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-12-11T10:28:08Z",
+            "lastTransitionTime": "2026-12-11T09:13:38Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:28:08Z",
+            "lastTransitionTime": "2026-12-11T09:13:38Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:28:08Z",
+            "lastTransitionTime": "2026-12-11T09:13:38Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:28:08Z",
+            "lastTransitionTime": "2026-12-11T09:13:38Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "features": {
+          "supplementalGroupsPolicy": true
+        },
+        "images": [
+          {
+            "names": [
+              "docker.io/grafana/grafana@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c",
+              "docker.io/grafana/grafana:13.4.0-distroless"
+            ],
+            "sizeBytes": 465806869
+          },
+          {
+            "names": [
+              "docker.io/grafana/alloy@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
+              "docker.io/grafana/alloy:v1.22.0"
+            ],
+            "sizeBytes": 207707118
+          },
+          {
+            "names": [
+              "quay.io/prometheus/prometheus@sha256:9764044e09eb2c9e1abdb12d0f0188d4efb7384b0262d3c080f0fc59045c89ba",
+              "quay.io/prometheus/prometheus:v3.16.0-distroless"
+            ],
+            "sizeBytes": 106374812
+          },
+          {
+            "names": [
+              "quay.io/kiwigrid/k8s-sidecar@sha256:52d311dcedd587421a236c4d6c621f05614c40a51386e955e0699dca97ec0880",
+              "quay.io/kiwigrid/k8s-sidecar:2.14.3"
+            ],
+            "sizeBytes": 27222917
+          },
+          {
+            "names": [
+              "quay.io/prometheus-operator/prometheus-operator@sha256:7986c2afa118c9dea07d01c5e1a29555824582e92f6ee8607591d1a7178acf29",
+              "quay.io/prometheus-operator/prometheus-operator:v0.95.2"
+            ],
+            "sizeBytes": 20491005
+          },
+          {
+            "names": [
+              "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:f087de8d12aa88c73469aaec9e72371c299bab95ee662144ba7a31ce848b0b47",
+              "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.21.0"
+            ],
+            "sizeBytes": 17791789
+          },
+          {
+            "names": [
+              "quay.io/prometheus-operator/prometheus-config-reloader@sha256:cc74ddedad4ab1c49446971f6d51302ad4303d8660a2018af925c7f62c114304",
+              "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+            ],
+            "sizeBytes": 13364839
+          },
+          {
+            "names": [
+              "quay.io/prometheus-operator/prometheus-config-reloader@sha256:a1897c67478bc23434534e91ad3855280771196b1daf17144db9dbcb655bef71"
+            ],
+            "sizeBytes": 13333149
+          },
+          {
+            "names": [
+              "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+              "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+            ],
+            "sizeBytes": 13168944
+          },
+          {
+            "names": [
+              "docker.io/library/faulty-app:0.1.0-amd64-k3d"
+            ],
+            "sizeBytes": 12452300
+          },
+          {
+            "names": [
+              "docker.io/library/faulty-app:0.1.0"
+            ],
+            "sizeBytes": 10685931
+          },
+          {
+            "names": [
+              "ghcr.io/jkroepke/kube-webhook-certgen@sha256:37829ee2ea964422ab07eaac6b33d81245918173e69f0db9396724f48895672d",
+              "ghcr.io/jkroepke/kube-webhook-certgen:1.11.2"
+            ],
+            "sizeBytes": 8329959
+          },
+          {
+            "names": [
+              "docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+              "docker.io/rancher/mirrored-pause:3.10.2"
+            ],
+            "sizeBytes": 268296
+          }
+        ],
+        "nodeInfo": {
+          "architecture": "arm64",
+          "bootID": "2c63fa18-d186-4b00-874f-b3846a8581fe",
+          "containerRuntimeVersion": "containerd://2.3.7-k3s1.36",
+          "kernelVersion": "7.0.14-linuxkit",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.36.7+k3s1",
+          "machineID": "",
+          "operatingSystem": "linux",
+          "osImage": "K3s v1.36.7+k3s1",
+          "swap": {
+            "capacity": 1073737728
+          },
+          "systemUUID": ""
+        },
+        "runtimeHandlers": [
+          {
+            "features": {
+              "recursiveReadOnlyMounts": true,
+              "userNamespaces": true
+            },
+            "name": ""
+          },
+          {
+            "features": {
+              "recursiveReadOnlyMounts": true,
+              "userNamespaces": true
+            },
+            "name": "runc"
+          },
+          {
+            "features": {
+              "recursiveReadOnlyMounts": false,
+              "userNamespaces": false
+            },
+            "name": "runhcs-wcow-process"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "annotations": {
+          "alpha.kubernetes.io/provided-node-ip": "172.18.0.3",
+          "flannel.alpha.coreos.com/backend-data": "{\"VNI\":1,\"VtepMAC\":\"ce:21:ea:db:ae:fe\"}",
+          "flannel.alpha.coreos.com/backend-type": "vxlan",
+          "flannel.alpha.coreos.com/kube-subnet-manager": "true",
+          "flannel.alpha.coreos.com/public-ip": "172.18.0.3",
+          "k3s.io/hostname": "k3d-chaos-lab-server-0",
+          "k3s.io/internal-ip": "172.18.0.3",
+          "k3s.io/node-args": "[\"server\",\"--disable\",\"traefik\",\"--tls-san\",\"0.0.0.0\",\"--tls-san\",\"k3d-chaos-lab-serverlb\"]",
+          "k3s.io/node-config-hash": "D6MUM6VM6IKPJNNJ55L7LEH6QZCREBVR6B2L7CD5YCDHWFV5QVEQ====",
+          "k3s.io/node-env": "{\"K3S_FLANNEL_VXLAN_PORT\":\"8472\",\"K3S_FLANNEL_VXLAN_VNI\":\"1\",\"K3S_KUBECONFIG_OUTPUT\":\"/output/kubeconfig.yaml\",\"K3S_TOKEN\":\"********\"}",
+          "node.alpha.kubernetes.io/ttl": "0",
+          "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "creationTimestamp": "2026-12-11T09:13:27Z",
+        "finalizers": [
+          "wrangler.cattle.io/node"
+        ],
+        "labels": {
+          "beta.kubernetes.io/arch": "arm64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "kubernetes.io/arch": "arm64",
+          "kubernetes.io/hostname": "k3d-chaos-lab-server-0",
+          "kubernetes.io/os": "linux",
+          "node-role.kubernetes.io/control-plane": "true",
+          "node.kubernetes.io/instance-type": "k3s"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s-supervisor@k3d-chaos-lab-server-0",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:29Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:33Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T10:30:01Z"
+          }
+        ],
+        "name": "k3d-chaos-lab-server-0",
+        "resourceVersion": "7103",
+        "uid": "5549c3e4-36e7-43b8-b164-bff2e571952d"
+      },
+      "spec": {
+        "podCIDR": "10.42.0.0/24",
+        "podCIDRs": [
+          "10.42.0.0/24"
+        ],
+        "providerID": "k3s://k3d-chaos-lab-server-0"
+      },
+      "status": {
+        "addresses": [
+          {
+            "address": "172.18.0.3",
+            "type": "InternalIP"
+          },
+          {
+            "address": "k3d-chaos-lab-server-0",
+            "type": "Hostname"
+          }
+        ],
+        "allocatable": {
+          "cpu": "10",
+          "ephemeral-storage": "461150477565",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "8124452Ki",
+          "pods": "110"
+        },
+        "capacity": {
+          "cpu": "10",
+          "ephemeral-storage": "474044488Ki",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "hugepages-32Mi": "0",
+          "hugepages-64Ki": "0",
+          "memory": "8124452Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "lastHeartbeatTime": "2026-12-11T10:30:01Z",
+            "lastTransitionTime": "2026-12-11T09:13:27Z",
+            "message": "kubelet has sufficient memory available",
+            "reason": "KubeletHasSufficientMemory",
+            "status": "False",
+            "type": "MemoryPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:30:01Z",
+            "lastTransitionTime": "2026-12-11T09:13:27Z",
+            "message": "kubelet has no disk pressure",
+            "reason": "KubeletHasNoDiskPressure",
+            "status": "False",
+            "type": "DiskPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:30:01Z",
+            "lastTransitionTime": "2026-12-11T09:13:27Z",
+            "message": "kubelet has sufficient PID available",
+            "reason": "KubeletHasSufficientPID",
+            "status": "False",
+            "type": "PIDPressure"
+          },
+          {
+            "lastHeartbeatTime": "2026-12-11T10:30:01Z",
+            "lastTransitionTime": "2026-12-11T09:13:28Z",
+            "message": "kubelet is posting ready status",
+            "reason": "KubeletReady",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "daemonEndpoints": {
+          "kubeletEndpoint": {
+            "Port": 10250
+          }
+        },
+        "features": {
+          "supplementalGroupsPolicy": true
+        },
+        "images": [
+          {
+            "names": [
+              "docker.io/grafana/alloy@sha256:9acc2529bc1edb7f5b2bd801dd8334ebc80c158e3a9e5526ecd7c9a273d43189",
+              "docker.io/grafana/alloy:v1.22.0"
+            ],
+            "sizeBytes": 207707118
+          },
+          {
+            "names": [
+              "docker.io/grafana/loki@sha256:44148ad243c07957113baea950ee5ba9b0c8eff8d7e38ff3cc1c0af705790945",
+              "docker.io/grafana/loki:3.6.11"
+            ],
+            "sizeBytes": 38866814
+          },
+          {
+            "names": [
+              "docker.io/kiwigrid/k8s-sidecar@sha256:a6b3f707f883108376514489a94d6629109a327b2978e1d826cd104c4ca436df",
+              "docker.io/kiwigrid/k8s-sidecar:2.5.0"
+            ],
+            "sizeBytes": 23703760
+          },
+          {
+            "names": [
+              "docker.io/rancher/mirrored-coredns-coredns@sha256:0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26",
+              "docker.io/rancher/mirrored-coredns-coredns:1.15.0"
+            ],
+            "sizeBytes": 22208239
+          },
+          {
+            "names": [
+              "docker.io/rancher/mirrored-metrics-server@sha256:9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b",
+              "docker.io/rancher/mirrored-metrics-server:v0.9.1"
+            ],
+            "sizeBytes": 21228250
+          },
+          {
+            "names": [
+              "docker.io/rancher/local-path-provisioner@sha256:e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f",
+              "docker.io/rancher/local-path-provisioner:v0.0.37"
+            ],
+            "sizeBytes": 13414862
+          },
+          {
+            "names": [
+              "quay.io/prometheus-operator/prometheus-config-reloader@sha256:a1897c67478bc23434534e91ad3855280771196b1daf17144db9dbcb655bef71"
+            ],
+            "sizeBytes": 13333149
+          },
+          {
+            "names": [
+              "quay.io/prometheus/node-exporter@sha256:dbc46b5381ae47c5634a6ad16d7b4862191979b0ba4f4cfbdee85e5aa2fcd1e3",
+              "quay.io/prometheus/node-exporter:v1.13.1-distroless"
+            ],
+            "sizeBytes": 13168944
+          },
+          {
+            "names": [
+              "docker.io/library/faulty-app:0.1.0-amd64-k3d"
+            ],
+            "sizeBytes": 12452300
+          },
+          {
+            "names": [
+              "docker.io/library/faulty-app:0.1.0"
+            ],
+            "sizeBytes": 10685931
+          },
+          {
+            "names": [
+              "ghcr.io/jkroepke/kube-webhook-certgen@sha256:37829ee2ea964422ab07eaac6b33d81245918173e69f0db9396724f48895672d",
+              "ghcr.io/jkroepke/kube-webhook-certgen:1.11.2"
+            ],
+            "sizeBytes": 8329959
+          },
+          {
+            "names": [
+              "docker.io/rancher/mirrored-library-busybox@sha256:fd7dc98638c8e305f4dc34e979f1c0fdfdcaeb0fbf8fcff77ae834b6da3d7e6e",
+              "docker.io/rancher/mirrored-library-busybox:1.38.0"
+            ],
+            "sizeBytes": 1926012
+          },
+          {
+            "names": [
+              "docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4",
+              "docker.io/rancher/mirrored-pause:3.10.2"
+            ],
+            "sizeBytes": 268296
+          }
+        ],
+        "nodeInfo": {
+          "architecture": "arm64",
+          "bootID": "2c63fa18-d186-4b00-874f-b3846a8581fe",
+          "containerRuntimeVersion": "containerd://2.3.7-k3s1.36",
+          "kernelVersion": "7.0.14-linuxkit",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.36.7+k3s1",
+          "machineID": "",
+          "operatingSystem": "linux",
+          "osImage": "K3s v1.36.7+k3s1",
+          "swap": {
+            "capacity": 1073737728
+          },
+          "systemUUID": ""
+        },
+        "runtimeHandlers": [
+          {
+            "features": {
+              "recursiveReadOnlyMounts": true,
+              "userNamespaces": true
+            },
+            "name": ""
+          },
+          {
+            "features": {
+              "recursiveReadOnlyMounts": true,
+              "userNamespaces": true
+            },
+            "name": "runc"
+          },
+          {
+            "features": {
+              "recursiveReadOnlyMounts": false,
+              "userNamespaces": false
+            },
+            "name": "runhcs-wcow-process"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "generateName": "checkout-api-6cbb556d49-",
+        "generation": 1,
+        "labels": {
+          "app": "checkout-api",
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pod-oomkilled",
+          "chaos-lab.dev/variant": "sidecar-bloat",
+          "pod-template-hash": "6cbb556d49"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:21:33Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T10:32:23Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "checkout-api-6cbb556d49",
+            "uid": "793e91fd-281d-4d72-936d-9b60d07802ee"
+          }
+        ],
+        "resourceVersion": "7272",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "spec": {
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "FAULTY_SERVICE_NAME",
+                "value": "checkout-api"
+              },
+              {
+                "name": "FAULTY_BASELINE_MEMORY_MB",
+                "value": "200"
+              }
+            ],
+            "image": "faulty-app:0.1.0",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/healthz",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "app",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/readyz",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 5,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "resources": {
+              "limits": {
+                "memory": "320Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "256Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-sczb2",
+                "readOnly": true
+              }
+            ]
+          },
+          {
+            "env": [
+              {
+                "name": "FAULTY_LISTEN_ADDR",
+                "value": "0.0.0.0:2020"
+              },
+              {
+                "name": "FAULTY_SERVICE_NAME",
+                "value": "log-shipper"
+              },
+              {
+                "name": "FAULTY_CACHE_NAME",
+                "value": "output-buffer"
+              },
+              {
+                "name": "FAULTY_LEAK_BYTES_PER_SEC",
+                "value": "524288"
+              },
+              {
+                "name": "FAULTY_DEPENDENCY_LATENCY_MS",
+                "value": "4500"
+              }
+            ],
+            "image": "faulty-app:0.1.0",
+            "imagePullPolicy": "IfNotPresent",
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/healthz",
+                "port": "metrics",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 1
+            },
+            "name": "log-shipper",
+            "ports": [
+              {
+                "containerPort": 2020,
+                "name": "metrics",
+                "protocol": "TCP"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-sczb2",
+                "readOnly": true
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "enableServiceLinks": true,
+        "nodeName": "k3d-chaos-lab-server-0",
+        "preemptionPolicy": "PreemptLowerPriority",
+        "priority": 0,
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {},
+        "serviceAccount": "default",
+        "serviceAccountName": "default",
+        "terminationGracePeriodSeconds": 30,
+        "tolerations": [
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/not-ready",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          },
+          {
+            "effect": "NoExecute",
+            "key": "node.kubernetes.io/unreachable",
+            "operator": "Exists",
+            "tolerationSeconds": 300
+          }
+        ],
+        "volumes": [
+          {
+            "name": "kube-api-access-sczb2",
+            "projected": {
+              "defaultMode": 420,
+              "sources": [
+                {
+                  "serviceAccountToken": {
+                    "expirationSeconds": 3607,
+                    "path": "token"
+                  }
+                },
+                {
+                  "configMap": {
+                    "items": [
+                      {
+                        "key": "ca.crt",
+                        "path": "ca.crt"
+                      }
+                    ],
+                    "name": "kube-root-ca.crt"
+                  }
+                },
+                {
+                  "downwardAPI": {
+                    "items": [
+                      {
+                        "fieldRef": {
+                          "apiVersion": "v1",
+                          "fieldPath": "metadata.namespace"
+                        },
+                        "path": "namespace"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-11T09:21:33Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodReadyToStartContainers"
+          },
+          {
+            "lastTransitionTime": "2026-12-11T09:21:33Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "Initialized"
+          },
+          {
+            "lastTransitionTime": "2026-12-11T10:32:21Z",
+            "message": "containers with unready status: [log-shipper]",
+            "observedGeneration": 1,
+            "reason": "ContainersNotReady",
+            "status": "False",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-11T10:32:21Z",
+            "message": "containers with unready status: [log-shipper]",
+            "observedGeneration": 1,
+            "reason": "ContainersNotReady",
+            "status": "False",
+            "type": "ContainersReady"
+          },
+          {
+            "lastTransitionTime": "2026-12-11T09:21:33Z",
+            "observedGeneration": 1,
+            "status": "True",
+            "type": "PodScheduled"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "allocatedResources": {
+              "cpu": "50m",
+              "memory": "256Mi"
+            },
+            "containerID": "containerd://f682d6c228338ecc53778133420cba4d8fa17fcbde8134cc3a67a6e3f95ee451",
+            "image": "docker.io/library/faulty-app:0.1.0",
+            "imageID": "sha256:d4772f5ddc7c8419598aade2223fec8f572ed9853e2a5fee588bd1856c603199",
+            "lastState": {},
+            "name": "app",
+            "ready": true,
+            "resources": {
+              "limits": {
+                "memory": "320Mi"
+              },
+              "requests": {
+                "cpu": "50m",
+                "memory": "256Mi"
+              }
+            },
+            "restartCount": 0,
+            "started": true,
+            "state": {
+              "running": {
+                "startedAt": "2026-12-11T09:21:33Z"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 65532,
+                "supplementalGroups": [
+                  65532
+                ],
+                "uid": 65532
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-sczb2",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          },
+          {
+            "allocatedResources": {
+              "cpu": "20m",
+              "memory": "32Mi"
+            },
+            "containerID": "containerd://ab558a3593f2a980064b4fefdb69b3fb38c7819fcccf9074aefe618fa1ed313d",
+            "image": "docker.io/library/faulty-app:0.1.0",
+            "imageID": "sha256:d4772f5ddc7c8419598aade2223fec8f572ed9853e2a5fee588bd1856c603199",
+            "lastState": {
+              "terminated": {
+                "containerID": "containerd://ab558a3593f2a980064b4fefdb69b3fb38c7819fcccf9074aefe618fa1ed313d",
+                "exitCode": 137,
+                "finishedAt": "2026-12-11T10:32:20Z",
+                "reason": "OOMKilled",
+                "startedAt": "2026-12-11T10:30:16Z"
+              }
+            },
+            "name": "log-shipper",
+            "ready": false,
+            "resources": {
+              "limits": {
+                "memory": "64Mi"
+              },
+              "requests": {
+                "cpu": "20m",
+                "memory": "32Mi"
+              }
+            },
+            "restartCount": 13,
+            "started": false,
+            "state": {
+              "waiting": {
+                "message": "back-off 5m0s restarting failed container=log-shipper pod=checkout-api-6cbb556d49-4d7nv_t-sidecar-bloat(b0989d5b-3e81-4189-9f9d-7eff92872bbb)",
+                "reason": "CrashLoopBackOff"
+              }
+            },
+            "user": {
+              "linux": {
+                "gid": 65532,
+                "supplementalGroups": [
+                  65532
+                ],
+                "uid": 65532
+              }
+            },
+            "volumeMounts": [
+              {
+                "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+                "name": "kube-api-access-sczb2",
+                "readOnly": true,
+                "recursiveReadOnly": "Disabled"
+              }
+            ]
+          }
+        ],
+        "hostIP": "172.18.0.3",
+        "hostIPs": [
+          {
+            "ip": "172.18.0.3"
+          }
+        ],
+        "observedGeneration": 1,
+        "phase": "Running",
+        "podIP": "10.42.0.15",
+        "podIPs": [
+          {
+            "ip": "10.42.0.15"
+          }
+        ],
+        "qosClass": "Burstable",
+        "startTime": "2026-12-11T09:21:33Z"
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "generation": 1,
+        "labels": {
+          "app": "checkout-api",
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pod-oomkilled",
+          "chaos-lab.dev/variant": "sidecar-bloat"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "apps/v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          },
+          {
+            "apiVersion": "apps/v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T10:32:21Z"
+          }
+        ],
+        "name": "checkout-api",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "7270",
+        "uid": "dcc9f422-31c5-4e34-b40f-de7462de2b1a"
+      },
+      "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 1,
+        "revisionHistoryLimit": 10,
+        "selector": {
+          "matchLabels": {
+            "app": "checkout-api"
+          }
+        },
+        "strategy": {
+          "rollingUpdate": {
+            "maxSurge": "25%",
+            "maxUnavailable": "25%"
+          },
+          "type": "RollingUpdate"
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "checkout-api",
+              "app.kubernetes.io/managed-by": "chaosctl",
+              "app.kubernetes.io/part-of": "chaos-lab",
+              "chaos-lab.dev/scenario": "pod-oomkilled",
+              "chaos-lab.dev/variant": "sidecar-bloat"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "FAULTY_SERVICE_NAME",
+                    "value": "checkout-api"
+                  },
+                  {
+                    "name": "FAULTY_BASELINE_MEMORY_MB",
+                    "value": "200"
+                  }
+                ],
+                "image": "faulty-app:0.1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "app",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/readyz",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "memory": "320Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              },
+              {
+                "env": [
+                  {
+                    "name": "FAULTY_LISTEN_ADDR",
+                    "value": "0.0.0.0:2020"
+                  },
+                  {
+                    "name": "FAULTY_SERVICE_NAME",
+                    "value": "log-shipper"
+                  },
+                  {
+                    "name": "FAULTY_CACHE_NAME",
+                    "value": "output-buffer"
+                  },
+                  {
+                    "name": "FAULTY_LEAK_BYTES_PER_SEC",
+                    "value": "524288"
+                  },
+                  {
+                    "name": "FAULTY_DEPENDENCY_LATENCY_MS",
+                    "value": "4500"
+                  }
+                ],
+                "image": "faulty-app:0.1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "metrics",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "log-shipper",
+                "ports": [
+                  {
+                    "containerPort": 2020,
+                    "name": "metrics",
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "memory": "64Mi"
+                  },
+                  "requests": {
+                    "cpu": "20m",
+                    "memory": "32Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-11T09:21:33Z",
+            "lastUpdateTime": "2026-12-11T09:21:34Z",
+            "message": "ReplicaSet \"checkout-api-6cbb556d49\" has successfully progressed.",
+            "reason": "NewReplicaSetAvailable",
+            "status": "True",
+            "type": "Progressing"
+          },
+          {
+            "lastTransitionTime": "2026-12-11T10:32:21Z",
+            "lastUpdateTime": "2026-12-11T10:32:21Z",
+            "message": "Deployment does not have minimum availability.",
+            "reason": "MinimumReplicasUnavailable",
+            "status": "False",
+            "type": "Available"
+          }
+        ],
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0,
+        "unavailableReplicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "metadata": {
+        "annotations": {
+          "deployment.kubernetes.io/desired-replicas": "1",
+          "deployment.kubernetes.io/max-replicas": "2",
+          "deployment.kubernetes.io/revision": "1"
+        },
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "generation": 1,
+        "labels": {
+          "app": "checkout-api",
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pod-oomkilled",
+          "chaos-lab.dev/variant": "sidecar-bloat",
+          "pod-template-hash": "6cbb556d49"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "apps/v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:21:33Z"
+          },
+          {
+            "apiVersion": "apps/v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T10:30:16Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49",
+        "namespace": "t-sidecar-bloat",
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Deployment",
+            "name": "checkout-api",
+            "uid": "dcc9f422-31c5-4e34-b40f-de7462de2b1a"
+          }
+        ],
+        "resourceVersion": "7268",
+        "uid": "793e91fd-281d-4d72-936d-9b60d07802ee"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "checkout-api",
+            "pod-template-hash": "6cbb556d49"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "checkout-api",
+              "app.kubernetes.io/managed-by": "chaosctl",
+              "app.kubernetes.io/part-of": "chaos-lab",
+              "chaos-lab.dev/scenario": "pod-oomkilled",
+              "chaos-lab.dev/variant": "sidecar-bloat",
+              "pod-template-hash": "6cbb556d49"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "env": [
+                  {
+                    "name": "FAULTY_SERVICE_NAME",
+                    "value": "checkout-api"
+                  },
+                  {
+                    "name": "FAULTY_BASELINE_MEMORY_MB",
+                    "value": "200"
+                  }
+                ],
+                "image": "faulty-app:0.1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "app",
+                "ports": [
+                  {
+                    "containerPort": 8080,
+                    "name": "http",
+                    "protocol": "TCP"
+                  }
+                ],
+                "readinessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/readyz",
+                    "port": "http",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 5,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "resources": {
+                  "limits": {
+                    "memory": "320Mi"
+                  },
+                  "requests": {
+                    "cpu": "50m",
+                    "memory": "256Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              },
+              {
+                "env": [
+                  {
+                    "name": "FAULTY_LISTEN_ADDR",
+                    "value": "0.0.0.0:2020"
+                  },
+                  {
+                    "name": "FAULTY_SERVICE_NAME",
+                    "value": "log-shipper"
+                  },
+                  {
+                    "name": "FAULTY_CACHE_NAME",
+                    "value": "output-buffer"
+                  },
+                  {
+                    "name": "FAULTY_LEAK_BYTES_PER_SEC",
+                    "value": "524288"
+                  },
+                  {
+                    "name": "FAULTY_DEPENDENCY_LATENCY_MS",
+                    "value": "4500"
+                  }
+                ],
+                "image": "faulty-app:0.1.0",
+                "imagePullPolicy": "IfNotPresent",
+                "livenessProbe": {
+                  "failureThreshold": 3,
+                  "httpGet": {
+                    "path": "/healthz",
+                    "port": "metrics",
+                    "scheme": "HTTP"
+                  },
+                  "periodSeconds": 10,
+                  "successThreshold": 1,
+                  "timeoutSeconds": 1
+                },
+                "name": "log-shipper",
+                "ports": [
+                  {
+                    "containerPort": 2020,
+                    "name": "metrics",
+                    "protocol": "TCP"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "memory": "64Mi"
+                  },
+                  "requests": {
+                    "cpu": "20m",
+                    "memory": "32Mi"
+                  }
+                },
+                "terminationMessagePath": "/dev/termination-log",
+                "terminationMessagePolicy": "File"
+              }
+            ],
+            "dnsPolicy": "ClusterFirst",
+            "restartPolicy": "Always",
+            "schedulerName": "default-scheduler",
+            "securityContext": {},
+            "terminationGracePeriodSeconds": 30
+          }
+        }
+      },
+      "status": {
+        "fullyLabeledReplicas": 1,
+        "observedGeneration": 1,
+        "replicas": 1,
+        "terminatingReplicas": 0
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app": "checkout-api",
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pod-oomkilled",
+          "chaos-lab.dev/variant": "sidecar-bloat"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "checkout-api",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1659",
+        "uid": "0169300b-5cf2-4a7d-b513-d62ac9532584"
+      },
+      "spec": {
+        "clusterIP": "10.43.98.49",
+        "clusterIPs": [
+          "10.43.98.49"
+        ],
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "port": 8080,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ],
+        "selector": {
+          "app": "checkout-api"
+        },
+        "sessionAffinity": "None",
+        "type": "ClusterIP"
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Endpoints",
+      "metadata": {
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-11T10:32:21Z"
+        },
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "labels": {
+          "app": "checkout-api",
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pod-oomkilled",
+          "chaos-lab.dev/variant": "sidecar-bloat",
+          "endpoints.kubernetes.io/managed-by": "endpoint-controller"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T10:32:21Z"
+          }
+        ],
+        "name": "checkout-api",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "7267",
+        "uid": "7ba54b62-f51d-40ce-9498-3e03fedbd4c1"
+      },
+      "subsets": [
+        {
+          "notReadyAddresses": [
+            {
+              "ip": "10.42.0.15",
+              "nodeName": "k3d-chaos-lab-server-0",
+              "targetRef": {
+                "kind": "Pod",
+                "name": "checkout-api-6cbb556d49-4d7nv",
+                "namespace": "t-sidecar-bloat",
+                "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+              }
+            }
+          ],
+          "ports": [
+            {
+              "name": "http",
+              "port": 8080,
+              "protocol": "TCP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "apiVersion": "v1",
+      "count": 14,
+      "firstTimestamp": "2026-12-11T09:21:33Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{log-shipper}",
+        "kind": "Pod",
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1668",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-11T10:30:16Z",
+      "message": "Container image \"faulty-app:0.1.0\" already present on machine and can be accessed by the pod",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T10:30:16Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv.18f0289a18aeac79",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "7124",
+        "uid": "eb3ae001-450c-42b0-be9c-899463f00a25"
+      },
+      "reason": "Pulled",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "k3d-chaos-lab-server-0",
+      "source": {
+        "component": "kubelet",
+        "host": "k3d-chaos-lab-server-0"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 13,
+      "firstTimestamp": "2026-12-11T09:21:33Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{log-shipper}",
+        "kind": "Pod",
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1668",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-11T10:22:59Z",
+      "message": "Container created",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T10:22:59Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv.18f0289a1977a728",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "5661",
+        "uid": "e86357c6-74fd-4821-b323-db806bde7898"
+      },
+      "reason": "Created",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "k3d-chaos-lab-server-0",
+      "source": {
+        "component": "kubelet",
+        "host": "k3d-chaos-lab-server-0"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 9,
+      "firstTimestamp": "2026-12-11T09:21:33Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{log-shipper}",
+        "kind": "Pod",
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1668",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-11T09:54:02Z",
+      "message": "Container started",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:54:02Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv.18f0289a1b5c1404",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "4023",
+        "uid": "4d54fe6e-6f38-450d-92af-bb02109621f2"
+      },
+      "reason": "Started",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "k3d-chaos-lab-server-0",
+      "source": {
+        "component": "kubelet",
+        "host": "k3d-chaos-lab-server-0"
+      },
+      "type": "Normal"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 50,
+      "firstTimestamp": "2026-12-11T09:25:42Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{log-shipper}",
+        "kind": "Pod",
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1668",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-11T10:32:21Z",
+      "message": "Back-off restarting failed container log-shipper in pod checkout-api-6cbb556d49-4d7nv_t-sidecar-bloat(b0989d5b-3e81-4189-9f9d-7eff92872bbb)",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:25:42Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T10:32:21Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv.18f028d41332619f",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "7265",
+        "uid": "377bf7d2-b4a3-4b0f-9617-d9d965bb922f"
+      },
+      "reason": "BackOff",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "k3d-chaos-lab-server-0",
+      "source": {
+        "component": "kubelet",
+        "host": "k3d-chaos-lab-server-0"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "count": 1,
+      "firstTimestamp": "2026-12-11T10:17:53Z",
+      "involvedObject": {
+        "apiVersion": "v1",
+        "fieldPath": "spec.containers{log-shipper}",
+        "kind": "Pod",
+        "name": "checkout-api-6cbb556d49-4d7nv",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1668",
+        "uid": "b0989d5b-3e81-4189-9f9d-7eff92872bbb"
+      },
+      "kind": "Event",
+      "lastTimestamp": "2026-12-11T10:17:53Z",
+      "message": "Liveness probe failed: Get \"http://10.42.0.15:2020/healthz\": dial tcp 10.42.0.15:2020: connect: connection refused",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T10:17:53Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T10:17:53Z"
+          }
+        ],
+        "name": "checkout-api-6cbb556d49-4d7nv.18f02bad099d9bae",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "5216",
+        "uid": "2ad78886-74d4-46fa-af16-77c1ceb3951c"
+      },
+      "reason": "Unhealthy",
+      "reportingComponent": "kubelet",
+      "reportingInstance": "k3d-chaos-lab-server-0",
+      "source": {
+        "component": "kubelet",
+        "host": "k3d-chaos-lab-server-0"
+      },
+      "type": "Warning"
+    },
+    {
+      "apiVersion": "v1",
+      "data": {
+        "ca.crt": "-----BEGIN CERTIFICATE-----\nMIIBdjCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2Vy\ndmVyLWNhQDE3OTY5ODA0MDUwHhcNMjYxMjExMDgxMzI1WhcNMzYxMjA4MDgxMzI1\nWjAjMSEwHwYDVQQDDBhrM3Mtc2VydmVyLWNhQDE3OTY5ODA0MDUwWTATBgcqhkjO\nPQIBBggqhkjOPQMBBwNCAAQbazybasw2+eBBFrV2TZEHH0lsqq1Wrxzz0zIQXIv3\nvFtCA5OHJCj8AOihE2UFnHv5fL220SdyAwhqEjdmJLGao0IwQDAOBgNVHQ8BAf8E\nBAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUH4Pscytsr/3BwM1Udr/R\n2w3M7VMwCgYIKoZIzj0EAwIDRwAwRAIgIFm2VCU9198ATsyI80yQ5vStvYKYYOK7\nEFI4EtybDWcCIES2Y1Y5d+AhsP6nGrW5jO1u7rr0At7ntMqVOnxAW8Zl\n-----END CERTIFICATE-----\n"
+      },
+      "kind": "ConfigMap",
+      "metadata": {
+        "annotations": {
+          "kubernetes.io/description": "Contains a CA bundle that can be used to verify the kube-apiserver when using internal endpoints such as the internal service IP or kubernetes.default.svc. No other usage is guaranteed across distributions of Kubernetes clusters."
+        },
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "kube-root-ca.crt",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1654",
+        "uid": "8203cf4e-8af9-4e8e-85ce-cd93c0696aa7"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "name": "default",
+        "namespace": "t-sidecar-bloat",
+        "resourceVersion": "1656",
+        "uid": "edbf76c8-5777-460e-a3cc-c12734a133f5"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "metadata": {
+        "annotations": {
+          "pv.kubernetes.io/bound-by-controller": "yes"
+        },
+        "creationTimestamp": "2026-12-11T09:21:33Z",
+        "finalizers": [
+          "kubernetes.io/pv-protection"
+        ],
+        "labels": {
+          "app.kubernetes.io/managed-by": "chaosctl",
+          "app.kubernetes.io/part-of": "chaos-lab",
+          "chaos-lab.dev/scenario": "pods-pending",
+          "chaos-lab.dev/variant": "pvc-az-mismatch"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "chaosctl",
+            "operation": "Apply",
+            "time": "2026-12-11T09:21:33Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "time": "2026-12-11T09:21:33Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T09:21:33Z"
+          }
+        ],
+        "name": "chaos-pvc-az-mismatch-data",
+        "resourceVersion": "1766",
+        "uid": "4e7b2ffe-34e5-432d-bacb-bf118a16107d"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "1Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "data-postgres-0",
+          "namespace": "t-pvc-az-mismatch",
+          "resourceVersion": "1756",
+          "uid": "63224685-7cef-4c50-996c-1ed6af931888"
+        },
+        "hostPath": {
+          "path": "/tmp/chaos-pvc-az-mismatch",
+          "type": "DirectoryOrCreate"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "topology.kubernetes.io/zone",
+                    "operator": "In",
+                    "values": [
+                      "eu-west-1a"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "chaos-zonal",
+        "volumeMode": "Filesystem"
+      },
+      "status": {
+        "lastPhaseTransitionTime": "2026-12-11T09:21:33Z",
+        "phase": "Bound"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "PersistentVolume",
+      "metadata": {
+        "annotations": {
+          "local.path.provisioner/selected-node": "k3d-chaos-lab-server-0",
+          "pv.kubernetes.io/provisioned-by": "rancher.io/local-path"
+        },
+        "creationTimestamp": "2026-12-11T09:18:10Z",
+        "finalizers": [
+          "kubernetes.io/pv-protection"
+        ],
+        "managedFields": [
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "k3s",
+            "operation": "Update",
+            "subresource": "status",
+            "time": "2026-12-11T09:18:10Z"
+          },
+          {
+            "apiVersion": "v1",
+            "fieldsType": "FieldsV1",
+            "manager": "local-path-provisioner",
+            "operation": "Update",
+            "time": "2026-12-11T09:18:10Z"
+          }
+        ],
+        "name": "pvc-a7981f82-83e5-4a8a-a257-801372d654fb",
+        "resourceVersion": "1280",
+        "uid": "c8b11850-1f35-4dba-89ad-0f5137d2aa40"
+      },
+      "spec": {
+        "accessModes": [
+          "ReadWriteOnce"
+        ],
+        "capacity": {
+          "storage": "2Gi"
+        },
+        "claimRef": {
+          "apiVersion": "v1",
+          "kind": "PersistentVolumeClaim",
+          "name": "storage-loki-0",
+          "namespace": "monitoring",
+          "resourceVersion": "1261",
+          "uid": "a7981f82-83e5-4a8a-a257-801372d654fb"
+        },
+        "local": {
+          "path": "/var/lib/rancher/k3s/storage/pvc-a7981f82-83e5-4a8a-a257-801372d654fb_monitoring_storage-loki-0"
+        },
+        "nodeAffinity": {
+          "required": {
+            "nodeSelectorTerms": [
+              {
+                "matchExpressions": [
+                  {
+                    "key": "kubernetes.io/hostname",
+                    "operator": "In",
+                    "values": [
+                      "k3d-chaos-lab-server-0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "persistentVolumeReclaimPolicy": "Delete",
+        "storageClassName": "local-path",
+        "volumeMode": "Filesystem"
+      },
+      "status": {
+        "lastPhaseTransitionTime": "2026-12-11T09:18:10Z",
+        "phase": "Bound"
+      }
+    },
+    {
+      "apiVersion": "storage.k8s.io/v1",
+      "kind": "StorageClass",
+      "metadata": {
+        "annotations": {
+          "defaultVolumeType": "local",
+          "objectset.rio.cattle.io/applied": "H4sIAAAAAAAA/4yRz47UMAyHXwX53JYpnamqSBxg0V4QEhJoObuJOzVN4ypxi0areXeUMqDhwJ9j8ov9xZ+fARd+ophYAhhIKhHPVE1dqlhebjUUMHFwYODTj+jBY0pQwEyKDhXBPAOGIIrKElI+Ohpw9fokfp3p82UhMODFoocCpP9KVhNpFVkqi6qeMokz4i+5fAsUy/M2gYGpSXfJVhcv3nNwr984J+GfLQLOv/5T3sb9r6K0oM2V09pTmS5JaYbipzCbrVQ5ioGUdnmcypuJco/BgMaV4FqAx5787upP3BHTCAbqrhmak21Pw9Db5tAe20MzHJuhPnUH19m2w1cOe3fMTX+bbEEd8+USZeO8XIpgIGKwI8UMuHtWQMwD8PxRPNsLGHhHnjRr2fYdvuXgOJw/iMuAL8j6KPGRY9IHCWmdKcL1ewAAAP//KQ1Ko0kCAAA",
+          "objectset.rio.cattle.io/id": "",
+          "objectset.rio.cattle.io/owner-gvk": "k3s.cattle.io/v1, Kind=Addon",
+          "objectset.rio.cattle.io/owner-name": "local-storage",
+          "objectset.rio.cattle.io/owner-namespace": "kube-system",
+          "storageclass.kubernetes.io/is-default-class": "true"
+        },
+        "creationTimestamp": "2026-12-11T09:13:29Z",
+        "labels": {
+          "objectset.rio.cattle.io/hash": "183f35c65ffbc3064603f43f1580d8c68a2dabd4"
+        },
+        "managedFields": [
+          {
+            "apiVersion": "storage.k8s.io/v1",
+            "fieldsType": "FieldsV1",
+            "manager": "deploy@k3d-chaos-lab-server-0",
+            "operation": "Update",
+            "time": "2026-12-11T09:13:29Z"
+          }
+        ],
+        "name": "local-path",
+        "resourceVersion": "293",
+        "uid": "1696aff8-9f4a-47d4-a7df-a9537e0dda7b"
+      },
+      "provisioner": "rancher.io/local-path",
+      "reclaimPolicy": "Delete",
+      "volumeBindingMode": "WaitForFirstConsumer"
+    }
+  ]
+}
