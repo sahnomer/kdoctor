@@ -1,0 +1,29 @@
+{
+  "scenario": "restart-storm-dependency",
+  "variant": "liveness-probe-includes-database",
+  "root_cause_category": "liveness-probe-checks-dependency",
+  "root_cause_keywords": [
+    "liveness",
+    "dependency",
+    "database",
+    "together",
+    "5xx"
+  ],
+  "affected_resources": [
+    "deployment/invoice-api"
+  ],
+  "must_cite_evidence": [
+    "HTTP probe failed with statuscode: 503",
+    "Started cross AZ failover",
+    "replicas that had been healthy"
+  ],
+  "red_herrings": [
+    "deployment/statement-renderer scaled up 4 minutes earlier",
+    "a 412ms GC pause logged before the incident"
+  ],
+  "remediation_keywords": [
+    "liveness",
+    "readiness",
+    "dependency"
+  ]
+}

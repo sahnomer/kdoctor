@@ -1,0 +1,25 @@
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-12-01T09:20:04Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "config reloaded: RESULT_CACHE_TTL=30s"}
+{"ts": "2026-12-01T10:10:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 20 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:12:40Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "result cache hit ratio 0.71 (window 5m)"}
+{"ts": "2026-12-01T10:12:50Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "inventory lookup for sku batch of 21 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:15:40Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "inventory lookup for sku batch of 22 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:18:30Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 23 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:21:20Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "inventory lookup for sku batch of 24 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:24:10Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "inventory lookup for sku batch of 25 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:25:00Z", "source": "ingress-nginx/ingress-nginx-controller-5d8f7b9c6-qx2lp/controller", "level": "error", "message": "upstream timed out (110: Operation timed out) while reading response header from upstream, upstream: \"http://10.0.12.41:8080/v1/search\""}
+{"ts": "2026-12-01T10:27:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 26 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:29:50Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "inventory lookup for sku batch of 27 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:32:40Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "inventory lookup for sku batch of 28 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:35:30Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 29 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:38:20Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "inventory lookup for sku batch of 30 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:41:10Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "inventory lookup for sku batch of 31 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:44:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 32 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:46:50Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "inventory lookup for sku batch of 33 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:49:40Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "inventory lookup for sku batch of 34 timed out after 2000ms (inventory-api.catalog.svc:8080)"}
+{"ts": "2026-12-01T10:52:30Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "inventory lookup for sku batch of 35 timed out after 2000ms (inventory-api.catalog.svc:8080)"}

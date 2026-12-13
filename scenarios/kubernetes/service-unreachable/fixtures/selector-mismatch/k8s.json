@@ -1,0 +1,763 @@
+{
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "payments",
+        "labels": {
+          "kubernetes.io/metadata.name": "payments",
+          "team": "payments"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "shop",
+        "labels": {
+          "kubernetes.io/metadata.name": "shop",
+          "team": "storefront"
+        }
+      },
+      "status": {
+        "phase": "Active"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-0-12-34.eu-west-1.compute.internal",
+        "labels": {
+          "kubernetes.io/arch": "arm64",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "m7g.large",
+          "topology.kubernetes.io/zone": "eu-west-1a",
+          "eks.amazonaws.com/nodegroup": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1a/i-028ba67c2610024cb"
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "1930m",
+          "memory": "7040272Ki",
+          "pods": "29"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.2-eks-7f9249a",
+          "architecture": "arm64"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-0-45-210.eu-west-1.compute.internal",
+        "labels": {
+          "kubernetes.io/arch": "arm64",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "m7g.large",
+          "topology.kubernetes.io/zone": "eu-west-1b",
+          "eks.amazonaws.com/nodegroup": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1b/i-01de7c1a9a8330cb4"
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "1930m",
+          "memory": "7040272Ki",
+          "pods": "29"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.2-eks-7f9249a",
+          "architecture": "arm64"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Node",
+      "metadata": {
+        "name": "ip-10-0-21-8.eu-west-1.compute.internal",
+        "labels": {
+          "kubernetes.io/arch": "arm64",
+          "kubernetes.io/os": "linux",
+          "node.kubernetes.io/instance-type": "m7g.large",
+          "topology.kubernetes.io/zone": "eu-west-1c",
+          "eks.amazonaws.com/nodegroup": "general"
+        }
+      },
+      "spec": {
+        "providerID": "aws:///eu-west-1c/i-0d25328b8731dfb91"
+      },
+      "status": {
+        "allocatable": {
+          "cpu": "1930m",
+          "memory": "7040272Ki",
+          "pods": "29"
+        },
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady"
+          }
+        ],
+        "nodeInfo": {
+          "kubeletVersion": "v1.31.2-eks-7f9249a",
+          "architecture": "arm64"
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "generation": 12,
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "app.kubernetes.io/managed-by": "Helm"
+        },
+        "annotations": {
+          "deployment.kubernetes.io/revision": "12",
+          "meta.helm.sh/release-name": "payments-api"
+        }
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "payments-api",
+            "tier": "api"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "payments-api",
+              "tier": "api"
+            }
+          },
+          "spec": {
+            "serviceAccountName": "payments-api",
+            "containers": [
+              {
+                "name": "api",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:2.8.1",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 3000,
+                    "protocol": "TCP"
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "PORT",
+                    "value": "3000"
+                  },
+                  {
+                    "name": "REDIS_URL",
+                    "value": "redis://payments-redis.payments.svc.cluster.local:6379"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/live",
+                    "port": "http"
+                  },
+                  "periodSeconds": 10,
+                  "failureThreshold": 3
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/healthz/ready",
+                    "port": "http"
+                  },
+                  "periodSeconds": 5,
+                  "failureThreshold": 3
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 2,
+        "readyReplicas": 2,
+        "availableReplicas": 2,
+        "observedGeneration": 12
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ServiceAccount",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-6d8f9c7b5-7xk2m",
+        "namespace": "payments",
+        "labels": {
+          "app": "payments-api",
+          "tier": "api",
+          "pod-template-hash": "6d8f9c7b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-6d8f9c7b5",
+            "uid": "8f0e2b1c-3a4d-4e5f-9a8b-7c6d5e4f3a2b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "ip-10-0-12-34.eu-west-1.compute.internal",
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "api",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:2.8.1",
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 3000,
+                "protocol": "TCP"
+              }
+            ],
+            "env": [
+              {
+                "name": "PORT",
+                "value": "3000"
+              },
+              {
+                "name": "REDIS_URL",
+                "value": "redis://payments-redis.payments.svc.cluster.local:6379"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/live",
+                "port": "http"
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/ready",
+                "port": "http"
+              },
+              "periodSeconds": 5,
+              "failureThreshold": 3
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "podIP": "10.0.13.201",
+        "podIPs": [
+          {
+            "ip": "10.0.13.201"
+          }
+        ],
+        "hostIP": "10.0.12.34",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-01T08:02:30Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:02:30Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:03:02Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:03:02Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:02:30Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "api",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:2.8.1",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:5b0c1d2e3f405162738495a6b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f80",
+            "containerID": "containerd://d301b780c7072d7075940cd8fee6793d581a1e3a14241820dbd06baceadc6da4",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T08:02:41Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "payments-api-6d8f9c7b5-q9w4t",
+        "namespace": "payments",
+        "labels": {
+          "app": "payments-api",
+          "tier": "api",
+          "pod-template-hash": "6d8f9c7b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "payments-api-6d8f9c7b5",
+            "uid": "8f0e2b1c-3a4d-4e5f-9a8b-7c6d5e4f3a2b",
+            "controller": true,
+            "blockOwnerDeletion": true
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "ip-10-0-45-210.eu-west-1.compute.internal",
+        "serviceAccountName": "payments-api",
+        "containers": [
+          {
+            "name": "api",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:2.8.1",
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 3000,
+                "protocol": "TCP"
+              }
+            ],
+            "env": [
+              {
+                "name": "PORT",
+                "value": "3000"
+              },
+              {
+                "name": "REDIS_URL",
+                "value": "redis://payments-redis.payments.svc.cluster.local:6379"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "250m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/healthz/live",
+                "port": "http"
+              },
+              "periodSeconds": 10,
+              "failureThreshold": 3
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/healthz/ready",
+                "port": "http"
+              },
+              "periodSeconds": 5,
+              "failureThreshold": 3
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "podIP": "10.0.44.87",
+        "podIPs": [
+          {
+            "ip": "10.0.44.87"
+          }
+        ],
+        "hostIP": "10.0.12.34",
+        "qosClass": "Burstable",
+        "startTime": "2026-12-01T08:02:30Z",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:02:30Z"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:03:02Z"
+          },
+          {
+            "type": "ContainersReady",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:03:02Z"
+          },
+          {
+            "type": "PodScheduled",
+            "status": "True",
+            "lastTransitionTime": "2026-12-01T08:02:30Z"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "api",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api:2.8.1",
+            "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/payments-api@sha256:5b0c1d2e3f405162738495a6b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f80",
+            "containerID": "containerd://fe7d36ace465ef421bc8d4cc479fff8d89ec4b5de2718dc87d00cceb048d2381",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T08:02:41Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api",
+          "app.kubernetes.io/managed-by": "Helm"
+        }
+      },
+      "spec": {
+        "type": "ClusterIP",
+        "clusterIP": "172.20.88.14",
+        "clusterIPs": [
+          "172.20.88.14"
+        ],
+        "selector": {
+          "app": "payments-api",
+          "tier": "backend"
+        },
+        "sessionAffinity": "None",
+        "ipFamilies": [
+          "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+          {
+            "name": "http",
+            "port": 80,
+            "protocol": "TCP",
+            "targetPort": "http"
+          }
+        ]
+      },
+      "status": {
+        "loadBalancer": {}
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Endpoints",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments",
+        "labels": {
+          "app.kubernetes.io/name": "payments-api"
+        },
+        "annotations": {
+          "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-01T09:51:10Z"
+        }
+      }
+    },
+    {
+      "apiVersion": "autoscaling/v2",
+      "kind": "HorizontalPodAutoscaler",
+      "metadata": {
+        "name": "payments-api",
+        "namespace": "payments"
+      },
+      "spec": {
+        "scaleTargetRef": {
+          "apiVersion": "apps/v1",
+          "kind": "Deployment",
+          "name": "payments-api"
+        },
+        "minReplicas": 2,
+        "maxReplicas": 10,
+        "metrics": [
+          {
+            "type": "Resource",
+            "resource": {
+              "name": "cpu",
+              "target": {
+                "type": "Utilization",
+                "averageUtilization": 70
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "currentReplicas": 2,
+        "desiredReplicas": 2,
+        "conditions": [
+          {
+            "type": "ScalingLimited",
+            "status": "True",
+            "reason": "TooFewReplicas",
+            "message": "the desired replica count is less than the minimum replica count"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "checkout-web",
+        "namespace": "shop",
+        "annotations": {
+          "deployment.kubernetes.io/revision": "31"
+        }
+      },
+      "spec": {
+        "replicas": 3,
+        "selector": {
+          "matchLabels": {
+            "app": "checkout-web"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "checkout-web",
+              "app.kubernetes.io/name": "checkout-web"
+            }
+          },
+          "spec": {
+            "containers": [
+              {
+                "name": "web",
+                "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:5.2.0",
+                "ports": [
+                  {
+                    "name": "http",
+                    "containerPort": 8080
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "PAYMENTS_URL",
+                    "value": "http://payments-api.payments.svc.cluster.local"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "200m",
+                    "memory": "256Mi"
+                  },
+                  "limits": {
+                    "memory": "512Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/ready",
+                    "port": "http"
+                  }
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/live",
+                    "port": "http"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 3,
+        "readyReplicas": 3,
+        "availableReplicas": 3
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Pod",
+      "metadata": {
+        "name": "checkout-web-7b9d5c6f4-kq2zp",
+        "namespace": "shop",
+        "labels": {
+          "app": "checkout-web",
+          "app.kubernetes.io/name": "checkout-web",
+          "pod-template-hash": "7b9d5c6f4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "kind": "ReplicaSet",
+            "name": "checkout-web-7b9d5c6f4",
+            "uid": "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+            "controller": true
+          }
+        ]
+      },
+      "spec": {
+        "nodeName": "ip-10-0-45-210.eu-west-1.compute.internal",
+        "containers": [
+          {
+            "name": "web",
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:5.2.0",
+            "ports": [
+              {
+                "name": "http",
+                "containerPort": 8080
+              }
+            ],
+            "env": [
+              {
+                "name": "PAYMENTS_URL",
+                "value": "http://payments-api.payments.svc.cluster.local"
+              }
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "200m",
+                "memory": "256Mi"
+              },
+              "limits": {
+                "memory": "512Mi"
+              }
+            },
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready",
+                "port": "http"
+              }
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/live",
+                "port": "http"
+              }
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Running",
+        "podIP": "10.0.47.19",
+        "hostIP": "10.0.45.210",
+        "conditions": [
+          {
+            "type": "Ready",
+            "status": "True"
+          }
+        ],
+        "containerStatuses": [
+          {
+            "name": "web",
+            "ready": true,
+            "started": true,
+            "restartCount": 0,
+            "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/checkout-web:5.2.0",
+            "imageID": "",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T16:20:00Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "payments-api-config",
+        "namespace": "payments",
+        "managedFields": [
+          {
+            "manager": "helm",
+            "operation": "Update",
+            "apiVersion": "v1",
+            "time": "2026-12-01T09:20:12Z"
+          }
+        ]
+      },
+      "data": {
+        "LOG_LEVEL": "info",
+        "STRIPE_TIMEOUT_MS": "4000"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Variant traffic-spike, step 3 of 3: the marketing campaign starts and checkout traffic
+# triples, 60 -> 180 rps. In flight: 90 requests / 2 pods = 45 x 3 MiB = 135 MiB nominal,
+# ~270 MiB resident plus the 64 MiB baseline: above the 256Mi limit, both pods are OOMKilled within seconds and
+# keep restarting while the spike lasts. CPU barely moves, so the CPU-only HPA never
+# scales out. Time to symptom: seconds after this step; --speed does not change it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-loadgen
+  labels:
+    app: checkout-loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout-loadgen
+  template:
+    metadata:
+      labels:
+        app: checkout-loadgen
+    spec:
+      containers:
+        - name: loadgen
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          args: ["loadgen"]
+          env:
+            - name: FAULTY_LOADGEN_TARGET
+              value: http://checkout-api:8080/work
+            - name: FAULTY_LOADGEN_RPS
+              value: "180"
+            - name: FAULTY_LOADGEN_PAYLOAD_BYTES
+              value: "32768"
+            - name: FAULTY_LOADGEN_CONCURRENCY
+              value: "128"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi

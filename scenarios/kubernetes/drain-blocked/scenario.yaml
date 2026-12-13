@@ -1,0 +1,30 @@
+id: drain-blocked
+title: Node group upgrade stuck draining nodes
+category: kubernetes
+severity: medium
+symptoms:
+  - EKS managed node group update stays InProgress for a long time or fails
+  - Old nodes are cordoned (SchedulingDisabled) but still run application pods
+  - The drainer keeps retrying evictions
+tags: [drain, upgrade, pdb, eviction, tolerations, eks, managed-node-group]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: pdb-min-available-equals-replicas
+    summary: A PodDisruptionBudget with minAvailable equal to the replica count allows zero disruptions, so the ledger pod on the old node can never be evicted
+    root_cause: ledger-pdb has minAvailable 2 for a 2-replica Deployment (disruptionsAllowed 0); every eviction is refused with 429 and the update fails with PodEvictionFailure
+    distinguishing_evidence:
+      - PDB status disruptionsAllowed 0 while all pods are healthy
+      - Audit log shows repeated 429 "would violate the pod's disruption budget" for the same pod
+      - eks:DescribeUpdate error PodEvictionFailure
+    remediation:
+      - Use maxUnavailable 1 (or scale above minAvailable) so one pod can move at a time
+      - Retry the node group update
+  - id: wildcard-toleration-reschedules
+    summary: A single-replica Deployment tolerates every taint, so each evicted pod is rescheduled onto a cordoned node and the drain loops
+    root_cause: tolerations [{operator Exists}] on a Deployment matches node.kubernetes.io/unschedulable; the scheduler keeps placing the replacement on the old nodes
+    distinguishing_evidence:
+      - Evictions of synthetic-probe pods succeed every few minutes (201), with a new pod name each time
+      - The current pod was created on a cordoned node after the cordon
+      - The only PDB allows disruptions; its single 429 was transient
+    remediation:
+      - Replace the wildcard toleration with explicit keys, or run it as a DaemonSet

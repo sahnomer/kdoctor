@@ -1,0 +1,2 @@
+{"ts":"2026-12-01T16:40:10Z","source":"ci/deploy-orders-api","level":"info","message":"helm upgrade orders-api --namespace orders -f values-prod.yaml (revision 4): image.tag 3.0.0 -> 3.1.0, command [\"/app/srv\"] added (copied from payments-api values)"}
+{"ts":"2026-12-01T16:41:02Z","source":"orders/orders-api-6d4c8b7f59-hq7cm/app","level":"info","message":"orders-api 3.0.0 serving on :8080"}

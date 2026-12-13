@@ -1,0 +1,5 @@
+# chaosctl run defaults: the scheduler has reported Insufficient cpu and the pods have
+# stayed Pending for a minute. Immediate on any cluster; --speed changes nothing.
+run:
+  waitFor: ["event=FailedScheduling~Insufficient cpu", "pending>=1m"]
+  timeout: 5m

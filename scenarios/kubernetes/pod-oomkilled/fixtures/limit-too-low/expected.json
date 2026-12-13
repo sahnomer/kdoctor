@@ -1,0 +1,10 @@
+{
+  "scenario": "pod-oomkilled",
+  "variant": "limit-too-low",
+  "root_cause_category": "memory-limit-below-working-set",
+  "root_cause_keywords": ["limit", "128Mi", "working set", "rollout", "helm values"],
+  "affected_resources": ["deployment/checkout-api"],
+  "must_cite_evidence": ["OOMKilled", "limits.memory changed from 512Mi to 128Mi in revision 8", "OOMKills start immediately after the rollout", "memory plateaus near the limit within a minute of startup"],
+  "red_herrings": ["image tag bumped 1.14.2 -> 1.14.3 in the same rollout (only an email template typo fix)", "readiness probe failures (a consequence of the crash loop)"],
+  "remediation_keywords": ["restore limit", "256Mi", "requests", "rollback", "policy"]
+}

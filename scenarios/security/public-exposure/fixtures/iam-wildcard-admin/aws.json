@@ -1,0 +1,290 @@
+{
+  "_meta": {
+    "account_id": "123456789012",
+    "region": "us-east-1",
+    "captured_at": "2026-12-01T09:30:00Z",
+    "note": "CI role was given a wildcard policy 'to unblock a release'"
+  },
+  "sts:GetCallerIdentity": {
+    "UserId": "AROAEXAMPLEID:guardrail",
+    "Account": "123456789012",
+    "Arn": "arn:aws:sts::123456789012:assumed-role/SecurityAudit/guardrail"
+  },
+  "iam:GetAccountAuthorizationDetails": {
+    "UserDetailList": [
+      {
+        "Path": "/",
+        "UserName": "legacy-ci",
+        "UserId": "AIDAEXAMPLELEGACY01",
+        "Arn": "arn:aws:iam::123456789012:user/legacy-ci",
+        "CreateDate": "2020-02-11T12:00:00+00:00",
+        "UserPolicyList": [],
+        "GroupList": [
+          "deployers"
+        ],
+        "AttachedManagedPolicies": [],
+        "Tags": []
+      },
+      {
+        "Path": "/",
+        "UserName": "alice",
+        "UserId": "AIDAEXAMPLEALICE001",
+        "Arn": "arn:aws:iam::123456789012:user/alice",
+        "CreateDate": "2023-05-02T12:00:00+00:00",
+        "UserPolicyList": [],
+        "GroupList": [],
+        "AttachedManagedPolicies": [],
+        "Tags": []
+      }
+    ],
+    "GroupDetailList": [
+      {
+        "Path": "/",
+        "GroupName": "deployers",
+        "GroupId": "AGPAEXAMPLEDEPLOY01",
+        "Arn": "arn:aws:iam::123456789012:group/deployers",
+        "CreateDate": "2020-02-11T12:00:00+00:00",
+        "GroupPolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "s3-app-data-full",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/s3-app-data-full"
+          }
+        ]
+      }
+    ],
+    "RoleDetailList": [
+      {
+        "Path": "/",
+        "RoleName": "github-actions-deploy",
+        "RoleId": "AROAEXAMPLEGHA00001",
+        "Arn": "arn:aws:iam::123456789012:role/github-actions-deploy",
+        "CreateDate": "2025-01-20T12:00:00+00:00",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringLike": {
+                  "token.actions.githubusercontent.com:sub": "repo:acme/*"
+                }
+              }
+            }
+          ]
+        },
+        "InstanceProfileList": [],
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "ci-deploy-policy",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/ci-deploy-policy"
+          }
+        ],
+        "Tags": [],
+        "RoleLastUsed": {}
+      },
+      {
+        "Path": "/",
+        "RoleName": "readonly-auditor",
+        "RoleId": "AROAEXAMPLEAUDIT001",
+        "Arn": "arn:aws:iam::123456789012:role/readonly-auditor",
+        "CreateDate": "2025-01-20T12:00:00+00:00",
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+              },
+              "Action": "sts:AssumeRoleWithWebIdentity",
+              "Condition": {
+                "StringLike": {
+                  "token.actions.githubusercontent.com:sub": "repo:acme/*"
+                }
+              }
+            }
+          ]
+        },
+        "InstanceProfileList": [],
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "SecurityAudit",
+            "PolicyArn": "arn:aws:iam::aws:policy/SecurityAudit"
+          }
+        ],
+        "Tags": [],
+        "RoleLastUsed": {}
+      }
+    ],
+    "Policies": [
+      {
+        "PolicyName": "ci-deploy-policy",
+        "PolicyId": "ANPAEXAMPLECIDEPLOY",
+        "Arn": "arn:aws:iam::123456789012:policy/ci-deploy-policy",
+        "Path": "/",
+        "DefaultVersionId": "v3",
+        "AttachmentCount": 1,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2025-01-20T12:00:00+00:00",
+        "UpdateDate": "2026-11-28T17:45:00+00:00",
+        "PolicyVersionList": [
+          {
+            "Document": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "DeployEverything",
+                  "Effect": "Allow",
+                  "Action": "*",
+                  "Resource": "*"
+                }
+              ]
+            },
+            "VersionId": "v3",
+            "IsDefaultVersion": true,
+            "CreateDate": "2026-11-28T17:45:00+00:00"
+          },
+          {
+            "Document": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:*",
+                  "Resource": [
+                    "arn:aws:s3:::acme-app-data",
+                    "arn:aws:s3:::acme-app-data/*"
+                  ]
+                }
+              ]
+            },
+            "VersionId": "v2",
+            "IsDefaultVersion": false,
+            "CreateDate": "2025-06-01T09:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "PolicyName": "s3-app-data-full",
+        "PolicyId": "ANPAEXAMPLES3DATA01",
+        "Arn": "arn:aws:iam::123456789012:policy/s3-app-data-full",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 1,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2024-01-10T12:00:00+00:00",
+        "UpdateDate": "2024-01-10T12:00:00+00:00",
+        "PolicyVersionList": [
+          {
+            "Document": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:*",
+                  "Resource": [
+                    "arn:aws:s3:::acme-app-data",
+                    "arn:aws:s3:::acme-app-data/*"
+                  ]
+                }
+              ]
+            },
+            "VersionId": "v1",
+            "IsDefaultVersion": true,
+            "CreateDate": "2024-01-10T12:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "PolicyName": "SecurityAudit",
+        "PolicyId": "ANPAIX2T3QCXHR2OGGCTO",
+        "Arn": "arn:aws:iam::aws:policy/SecurityAudit",
+        "Path": "/",
+        "DefaultVersionId": "v170",
+        "AttachmentCount": 1,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2015-02-06T18:41:01+00:00",
+        "UpdateDate": "2026-10-01T00:00:00+00:00",
+        "PolicyVersionList": [
+          {
+            "Document": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Resource": "*",
+                  "Action": [
+                    "acm:Describe*",
+                    "cloudtrail:DescribeTrails",
+                    "cloudtrail:GetTrailStatus",
+                    "ec2:Describe*",
+                    "iam:GenerateCredentialReport",
+                    "iam:Get*",
+                    "iam:List*",
+                    "rds:Describe*",
+                    "s3:GetBucketPolicy",
+                    "s3:GetBucketAcl",
+                    "s3:ListAllMyBuckets"
+                  ]
+                }
+              ]
+            },
+            "VersionId": "v170",
+            "IsDefaultVersion": true,
+            "CreateDate": "2026-10-01T00:00:00+00:00"
+          }
+        ]
+      }
+    ]
+  },
+  "iam:ListAccessKeys": {
+    "legacy-ci": {
+      "AccessKeyMetadata": [
+        {
+          "UserName": "legacy-ci",
+          "AccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+          "Status": "Active",
+          "CreateDate": "2020-02-11T12:00:00+00:00"
+        }
+      ],
+      "IsTruncated": false
+    },
+    "alice": {
+      "AccessKeyMetadata": [
+        {
+          "UserName": "alice",
+          "AccessKeyId": "AKIAI44QH8DHBEXAMPLE",
+          "Status": "Active",
+          "CreateDate": "2026-09-01T12:00:00+00:00"
+        }
+      ],
+      "IsTruncated": false
+    }
+  },
+  "iam:ListMFADevices": {
+    "legacy-ci": {
+      "MFADevices": [],
+      "IsTruncated": false
+    },
+    "alice": {
+      "MFADevices": [
+        {
+          "UserName": "alice",
+          "SerialNumber": "arn:aws:iam::123456789012:mfa/alice",
+          "EnableDate": "2023-05-02T12:10:00+00:00"
+        }
+      ],
+      "IsTruncated": false
+    }
+  }
+}

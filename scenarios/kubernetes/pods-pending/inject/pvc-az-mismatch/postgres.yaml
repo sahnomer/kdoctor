@@ -1,0 +1,118 @@
+# Variant pvc-az-mismatch: the StatefulSet's EBS volume (statically provisioned here, the
+# way a dynamically provisioned gp3 PV looks) is pinned to ${ZONE} through
+# topology.ebs.csi.aws.com/zone, but no node is in that zone any more. The pod is never
+# scheduled, so the CSI driver is never called and the fake volume id is never used.
+# The PV is cluster-scoped, so its name carries the namespace: parallel runs (and other
+# namespaces) never share or delete each other's PV.
+# Scheduler message: Kubernetes >= 1.30 says "didn't match PersistentVolume's node
+# affinity"; older versions (and the fixture) say "volume node affinity conflict".
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pvc-data-postgres-0-${NAMESPACE}
+spec:
+  capacity:
+    storage: 20Gi
+  accessModes: ["ReadWriteOnce"]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: gp3
+  volumeMode: Filesystem
+  csi:
+    driver: ebs.csi.aws.com
+    volumeHandle: vol-0f1e2d3c4b5a69788
+    fsType: ext4
+  claimRef:
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    namespace: ${NAMESPACE}
+    name: data-postgres-0
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: topology.ebs.csi.aws.com/zone
+              operator: In
+              values: ["${ZONE}"]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data-postgres-0
+  labels:
+    app: postgres
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: gp3
+  volumeName: pvc-data-postgres-0-${NAMESPACE}
+  resources:
+    requests:
+      storage: 20Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  labels:
+    app: postgres
+spec:
+  clusterIP: None
+  selector:
+    app: postgres
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  labels:
+    app: postgres
+spec:
+  replicas: 1
+  serviceName: postgres
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: postgres
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        storageClassName: gp3
+        resources:
+          requests:
+            storage: 20Gi

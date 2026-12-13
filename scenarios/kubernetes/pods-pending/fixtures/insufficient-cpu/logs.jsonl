@@ -1,0 +1,5 @@
+{"ts":"2026-12-01T09:02:41Z","source":"kube-system/node-controller","level":"warn","message":"node ip-10-0-21-88.eu-west-1.compute.internal NotReady: kubelet stopped posting node status (containerd restart during AMI patch)"}
+{"ts":"2026-12-01T11:12:00Z","source":"ci/reports-quarter-end","level":"info","message":"kubectl -n reports scale deployment/report-worker --replicas=6 (quarter-end backlog)"}
+{"ts":"2026-12-01T11:12:15Z","source":"kube-system/cluster-autoscaler-7f9c6d5b8-4sxlm/cluster-autoscaler","level":"info","message":"Pod reports/report-worker-5c8d7b9f6-b9w2t is unschedulable"}
+{"ts":"2026-12-01T11:12:15Z","source":"kube-system/cluster-autoscaler-7f9c6d5b8-4sxlm/cluster-autoscaler","level":"info","message":"Skipping node group eks-general-20261125-a1b2c3d4 - max size reached"}
+{"ts":"2026-12-01T11:12:15Z","source":"kube-system/cluster-autoscaler-7f9c6d5b8-4sxlm/cluster-autoscaler","level":"info","message":"No expansion options"}

@@ -1,0 +1,7 @@
+# chaosctl run defaults. The app needs 45 s to connect; liveness probes at 10, 20 and 30 s
+# all fail (connection refused), so kubelet kills it after ~30 s: 2 restarts in ~65 s
+# (measured live on k3d / Kubernetes 1.36). --speed does not change probe timings or the
+# connect time (they define the failure).
+run:
+  waitFor: ["event=Unhealthy~Liveness probe failed", "restarts>=2"]
+  timeout: 8m

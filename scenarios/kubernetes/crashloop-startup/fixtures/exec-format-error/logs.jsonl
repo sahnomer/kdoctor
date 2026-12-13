@@ -1,0 +1,4 @@
+{"ts":"2026-12-01T07:52:20Z","source":"ci/build-orders-api","level":"info","message":"docker build -t 123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-api:2.5.0 . (runner: ubuntu-24.04 x86_64)"}
+{"ts":"2026-12-01T08:02:06Z","source":"orders/orders-api-84c7d9f6b5-2hx7n/app","level":"info","message":"orders-api 2.5.0 listening on :8080 (log level debug)"}
+{"ts":"2026-12-01T08:29:14Z","source":"orders/orders-api-84c7d9f6b5-k9pqs/app","level":"error","message":"exec /usr/local/bin/app: exec format error"}
+{"ts":"2026-12-01T08:29:14Z","source":"orders/orders-api-84c7d9f6b5-w5rbt/app","level":"error","message":"exec /usr/local/bin/app: exec format error"}

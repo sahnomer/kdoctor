@@ -1,0 +1,9 @@
+{"ts":"2026-12-01T18:49:15Z","source":"shop/cart-api-84f6d7c9b-7lq2m/app","level":"info","message":"cart-api 3.8.0 started (feature: saved-for-later list)"}
+{"ts":"2026-12-01T18:58:02Z","source":"ingress-nginx/ingress-nginx-controller-5c7d8f9b6-2xkqp/controller","level":"info","message":"10.0.4.12 - - [01/Dec/2026:18:58:02 +0000] \"POST /api/checkout HTTP/1.1\" 200 512 \"https://shop.example.com/cart?utm_campaign=black-friday-flash\" \"Mozilla/5.0\" 41877 0.212"}
+{"ts":"2026-12-01T19:01:12Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"warn","message":"in-flight requests=61 buffered request bodies=2.4MB per request (basket pricing, avg 140 items)"}
+{"ts":"2026-12-01T19:02:47Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"warn","message":"heap 488MB / limit 512MB, in-flight requests=78"}
+{"ts":"2026-12-01T19:03:05Z","source":"ingress-nginx/ingress-nginx-controller-5c7d8f9b6-2xkqp/controller","level":"error","message":"upstream prematurely closed connection while reading response header from upstream, client: 10.0.4.12, server: shop.example.com, request: \"POST /api/checkout HTTP/1.1\", upstream: \"http://10.0.12.77:8080/api/checkout\""}
+{"ts":"2026-12-01T19:03:09Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"server listening on :8080"}
+{"ts":"2026-12-01T19:10:44Z","source":"shop/checkout-api-7c9f8d6b5-r5t9c/app","level":"warn","message":"in-flight requests=83 buffered request bodies=2.5MB per request (basket pricing, avg 146 items)"}
+{"ts":"2026-12-01T19:14:58Z","source":"shop/checkout-api-7c9f8d6b5-r5t9c/app","level":"info","message":"server listening on :8080"}
+{"ts":"2026-12-01T19:33:40Z","source":"shop/checkout-api-7c9f8d6b5-h8d2v/app","level":"info","message":"in-flight requests=12"}

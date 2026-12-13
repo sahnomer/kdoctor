@@ -1,0 +1,980 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-21-17.eu-west-1.compute.internal",
+    "uid": "5b57b916-150d-3db4-89b4-1aeb91d07506",
+    "labels": {
+     "kubernetes.io/hostname": "ip-10-0-21-17.eu-west-1.compute.internal",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge"
+    },
+    "creationTimestamp": "2026-10-01T08:00:00Z"
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-05b57b916150d3db4"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.21.17"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-21-17.eu-west-1.compute.internal"
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "kubeletVersion": "v1.31.4-eks-aeac579",
+     "osImage": "Amazon Linux 2023",
+     "containerRuntimeVersion": "containerd://1.7.23",
+     "kernelVersion": "6.1.119",
+     "operatingSystem": "linux"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-22-58.eu-west-1.compute.internal",
+    "uid": "01154e96-dde8-bd92-dde8-a42f6fd3e28f",
+    "labels": {
+     "kubernetes.io/hostname": "ip-10-0-22-58.eu-west-1.compute.internal",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "topology.kubernetes.io/zone": "eu-west-1b",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge"
+    },
+    "creationTimestamp": "2026-10-01T08:00:00Z"
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1b/i-001154e96dde8bd92"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.22.58"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-22-58.eu-west-1.compute.internal"
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "kubeletVersion": "v1.31.4-eks-aeac579",
+     "osImage": "Amazon Linux 2023",
+     "containerRuntimeVersion": "containerd://1.7.23",
+     "kernelVersion": "6.1.119",
+     "operatingSystem": "linux"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-23-90.eu-west-1.compute.internal",
+    "uid": "ff375f80-7e54-dd56-475e-f9591d64ca7f",
+    "labels": {
+     "kubernetes.io/hostname": "ip-10-0-23-90.eu-west-1.compute.internal",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "topology.kubernetes.io/zone": "eu-west-1c",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge"
+    },
+    "creationTimestamp": "2026-10-01T08:00:00Z"
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1c/i-0ff375f807e54dd56"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.23.90"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-23-90.eu-west-1.compute.internal"
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "kubeletVersion": "v1.31.4-eks-aeac579",
+     "osImage": "Amazon Linux 2023",
+     "containerRuntimeVersion": "containerd://1.7.23",
+     "kernelVersion": "6.1.119",
+     "operatingSystem": "linux"
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "invoice-api",
+    "namespace": "billing",
+    "uid": "5e927b98-fc6e-9e56-c077-a68e4d436de4",
+    "generation": 7,
+    "labels": {
+     "app": "invoice-api"
+    },
+    "creationTimestamp": "2026-11-02T09:00:00Z",
+    "annotations": {
+     "deployment.kubernetes.io/revision": "4"
+    }
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "invoice-api"
+     }
+    },
+    "strategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxSurge": "25%",
+      "maxUnavailable": "25%"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "invoice-api"
+      }
+     },
+     "spec": {
+      "serviceAccountName": "invoice-api",
+      "containers": [
+       {
+        "name": "app",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+        "imagePullPolicy": "IfNotPresent",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "SPRING_DATASOURCE_URL",
+          "value": "jdbc:postgresql://billing-pg.cluster-c9xk2.eu-west-1.rds.amazonaws.com:5432/billing"
+         },
+         {
+          "name": "JAVA_TOOL_OPTIONS",
+          "value": "-XX:MaxRAMPercentage=75"
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "500m",
+          "memory": "768Mi"
+         },
+         "limits": {
+          "memory": "1Gi"
+         }
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/actuator/health/readiness",
+          "port": "http"
+         },
+         "periodSeconds": 5,
+         "failureThreshold": 3,
+         "timeoutSeconds": 1
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/actuator/health",
+          "port": "http"
+         },
+         "initialDelaySeconds": 60,
+         "periodSeconds": 10,
+         "failureThreshold": 3,
+         "timeoutSeconds": 3
+        }
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "observedGeneration": 7,
+    "replicas": 3,
+    "readyReplicas": 1,
+    "availableReplicas": 1,
+    "updatedReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6",
+    "namespace": "billing",
+    "uid": "3713e046-dda2-0354-64e6-b9f92752bb17",
+    "labels": {
+     "app": "invoice-api",
+     "pod-template-hash": "84c7d9b5f6"
+    },
+    "creationTimestamp": "2026-11-24T08:10:00Z",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "invoice-api",
+      "uid": "5e927b98-fc6e-9e56-c077-a68e4d436de4",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "invoice-api",
+      "pod-template-hash": "84c7d9b5f6"
+     }
+    }
+   },
+   "status": {
+    "replicas": 3,
+    "readyReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "invoice-api",
+    "namespace": "billing"
+   },
+   "spec": {
+    "selector": {
+     "app": "invoice-api"
+    },
+    "ports": [
+     {
+      "name": "http",
+      "port": 80,
+      "targetPort": "http"
+     }
+    ],
+    "clusterIP": "172.20.88.14"
+   }
+  },
+  {
+   "apiVersion": "policy/v1",
+   "kind": "PodDisruptionBudget",
+   "metadata": {
+    "name": "invoice-api",
+    "namespace": "billing"
+   },
+   "spec": {
+    "maxUnavailable": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "invoice-api"
+     }
+    }
+   },
+   "status": {
+    "disruptionsAllowed": 0,
+    "currentHealthy": 1,
+    "desiredHealthy": 2,
+    "expectedPods": 3
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-b8nqs",
+    "namespace": "billing",
+    "uid": "86016244-adb6-d261-23e0-bed8ea9337ce",
+    "creationTimestamp": "2026-11-24T08:10:05Z",
+    "labels": {
+     "app": "invoice-api",
+     "pod-template-hash": "84c7d9b5f6"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "invoice-api-84c7d9b5f6",
+      "uid": "3713e046-dda2-0354-64e6-b9f92752bb17",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "invoice-api",
+    "containers": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://billing-pg.cluster-c9xk2.eu-west-1.rds.amazonaws.com:5432/billing"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "768Mi"
+       },
+       "limits": {
+        "memory": "1Gi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health/readiness",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": "http"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 3
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-21-17.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.21.30",
+    "startTime": "2026-11-24T08:10:05Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api@sha256:b27834a2dbb5e08f2a26c57af548d5e1d01211ac3bc4b76ab818d2d77a64896d",
+      "containerID": "containerd://6f0fe1260cd836f93446c25bf7609bf16fd6f249d47434cc8fcef05ca69503ae",
+      "ready": true,
+      "started": true,
+      "restartCount": 5,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-01T03:41:40Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-12-01T03:36:02Z",
+        "finishedAt": "2026-12-01T03:41:31Z"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-b8nqs.ca1fcc9f0a9753d2",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-b8nqs",
+    "namespace": "billing",
+    "uid": "86016244-adb6-d261-23e0-bed8ea9337ce",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-17.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 17,
+   "firstTimestamp": "2026-12-01T03:14:12Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-b8nqs.c30bd819853dad49",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-b8nqs",
+    "namespace": "billing",
+    "uid": "86016244-adb6-d261-23e0-bed8ea9337ce",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-17.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 60,
+   "firstTimestamp": "2026-12-01T03:14:12Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-b8nqs.99f5fd3743bce71c",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-b8nqs",
+    "namespace": "billing",
+    "uid": "86016244-adb6-d261-23e0-bed8ea9337ce",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Killing",
+   "message": "Container app failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-21-17.eu-west-1.compute.internal"
+   },
+   "type": "Normal",
+   "count": 5,
+   "firstTimestamp": "2026-12-01T03:14:34Z",
+   "lastTimestamp": "2026-12-01T03:41:31Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-k2l7w",
+    "namespace": "billing",
+    "uid": "0e2d0793-f0ba-6886-0337-fb0944d3569f",
+    "creationTimestamp": "2026-11-24T08:10:05Z",
+    "labels": {
+     "app": "invoice-api",
+     "pod-template-hash": "84c7d9b5f6"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "invoice-api-84c7d9b5f6",
+      "uid": "3713e046-dda2-0354-64e6-b9f92752bb17",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "invoice-api",
+    "containers": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://billing-pg.cluster-c9xk2.eu-west-1.rds.amazonaws.com:5432/billing"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "768Mi"
+       },
+       "limits": {
+        "memory": "1Gi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health/readiness",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": "http"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 3
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-22-58.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.22.31",
+    "startTime": "2026-11-24T08:10:05Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api@sha256:b27834a2dbb5e08f2a26c57af548d5e1d01211ac3bc4b76ab818d2d77a64896d",
+      "containerID": "containerd://6f0fe1260cd836f93446c25bf7609bf16fd6f249d47434cc8fcef05ca69503ae",
+      "ready": false,
+      "started": true,
+      "restartCount": 6,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-01T03:41:40Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-12-01T03:36:02Z",
+        "finishedAt": "2026-12-01T03:41:31Z"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-k2l7w.52788e0f7794a676",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-k2l7w",
+    "namespace": "billing",
+    "uid": "0e2d0793-f0ba-6886-0337-fb0944d3569f",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-22-58.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 18,
+   "firstTimestamp": "2026-12-01T03:14:31Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-k2l7w.f3518457f36d3db7",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-k2l7w",
+    "namespace": "billing",
+    "uid": "0e2d0793-f0ba-6886-0337-fb0944d3569f",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-22-58.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 61,
+   "firstTimestamp": "2026-12-01T03:14:31Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-k2l7w.99f5fd3743bce71c",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-k2l7w",
+    "namespace": "billing",
+    "uid": "0e2d0793-f0ba-6886-0337-fb0944d3569f",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Killing",
+   "message": "Container app failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-22-58.eu-west-1.compute.internal"
+   },
+   "type": "Normal",
+   "count": 6,
+   "firstTimestamp": "2026-12-01T03:14:34Z",
+   "lastTimestamp": "2026-12-01T03:41:31Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-zp5rx",
+    "namespace": "billing",
+    "uid": "664c06f0-57a7-0e23-cc1a-5b8b46c3c23c",
+    "creationTimestamp": "2026-11-24T08:10:05Z",
+    "labels": {
+     "app": "invoice-api",
+     "pod-template-hash": "84c7d9b5f6"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "invoice-api-84c7d9b5f6",
+      "uid": "3713e046-dda2-0354-64e6-b9f92752bb17",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "invoice-api",
+    "containers": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "SPRING_DATASOURCE_URL",
+        "value": "jdbc:postgresql://billing-pg.cluster-c9xk2.eu-west-1.rds.amazonaws.com:5432/billing"
+       },
+       {
+        "name": "JAVA_TOOL_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=75"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "500m",
+        "memory": "768Mi"
+       },
+       "limits": {
+        "memory": "1Gi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/actuator/health/readiness",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/actuator/health",
+        "port": "http"
+       },
+       "initialDelaySeconds": 60,
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 3
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-23-90.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.23.32",
+    "startTime": "2026-11-24T08:10:05Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "False",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-24T08:10:05Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "app",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api:5.2.1",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/invoice-api@sha256:b27834a2dbb5e08f2a26c57af548d5e1d01211ac3bc4b76ab818d2d77a64896d",
+      "containerID": "containerd://6f0fe1260cd836f93446c25bf7609bf16fd6f249d47434cc8fcef05ca69503ae",
+      "ready": false,
+      "started": true,
+      "restartCount": 7,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-01T03:41:40Z"
+       }
+      },
+      "lastState": {
+       "terminated": {
+        "exitCode": 143,
+        "reason": "Error",
+        "startedAt": "2026-12-01T03:36:02Z",
+        "finishedAt": "2026-12-01T03:41:31Z"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-zp5rx.e9063c3158ed68f1",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-zp5rx",
+    "namespace": "billing",
+    "uid": "664c06f0-57a7-0e23-cc1a-5b8b46c3c23c",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Liveness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-23-90.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 19,
+   "firstTimestamp": "2026-12-01T03:14:58Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-zp5rx.6309e159a7290991",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-zp5rx",
+    "namespace": "billing",
+    "uid": "664c06f0-57a7-0e23-cc1a-5b8b46c3c23c",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Unhealthy",
+   "message": "Readiness probe failed: HTTP probe failed with statuscode: 503",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-23-90.eu-west-1.compute.internal"
+   },
+   "type": "Warning",
+   "count": 62,
+   "firstTimestamp": "2026-12-01T03:14:58Z",
+   "lastTimestamp": "2026-12-01T03:41:20Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "invoice-api-84c7d9b5f6-zp5rx.99f5fd3743bce71c",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "Pod",
+    "name": "invoice-api-84c7d9b5f6-zp5rx",
+    "namespace": "billing",
+    "uid": "664c06f0-57a7-0e23-cc1a-5b8b46c3c23c",
+    "fieldPath": "spec.containers{app}"
+   },
+   "reason": "Killing",
+   "message": "Container app failed liveness probe, will be restarted",
+   "source": {
+    "component": "kubelet",
+    "host": "ip-10-0-23-90.eu-west-1.compute.internal"
+   },
+   "type": "Normal",
+   "count": 7,
+   "firstTimestamp": "2026-12-01T03:14:34Z",
+   "lastTimestamp": "2026-12-01T03:41:31Z"
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "statement-renderer.f7df152218ea92fa",
+    "namespace": "billing"
+   },
+   "involvedObject": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "name": "statement-renderer",
+    "namespace": "billing",
+    "uid": "e8fb42de-e94f-6083-6043-2030a2c3fd8a"
+   },
+   "reason": "ScalingReplicaSet",
+   "message": "Scaled up replica set statement-renderer-5f9c8d7b6 to 4",
+   "source": {
+    "component": "deployment-controller"
+   },
+   "type": "Normal",
+   "count": 1,
+   "firstTimestamp": "2026-12-01T03:10:00Z",
+   "lastTimestamp": "2026-12-01T03:10:00Z"
+  }
+ ]
+}

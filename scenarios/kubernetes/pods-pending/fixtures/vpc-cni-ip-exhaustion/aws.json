@@ -1,0 +1,102 @@
+{
+  "ec2:DescribeSubnets": {
+    "Subnets": [
+      {
+        "AvailabilityZone": "eu-west-1a",
+        "AvailabilityZoneId": "euw1-az1",
+        "AvailableIpAddressCount": 87,
+        "CidrBlock": "10.0.31.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0b1c2d3e4f5a60718",
+        "VpcId": "vpc-0a1b2c3d4e5f60789",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "Ipv6CidrBlockAssociationSet": [],
+        "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0b1c2d3e4f5a60718",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "chaos-prod-private-eu-west-1a"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-west-1b",
+        "AvailabilityZoneId": "euw1-az2",
+        "AvailableIpAddressCount": 0,
+        "CidrBlock": "10.0.32.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0c2d3e4f5a6b70819",
+        "VpcId": "vpc-0a1b2c3d4e5f60789",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "Ipv6CidrBlockAssociationSet": [],
+        "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0c2d3e4f5a6b70819",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "chaos-prod-private-eu-west-1b"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          }
+        ]
+      },
+      {
+        "AvailabilityZone": "eu-west-1c",
+        "AvailabilityZoneId": "euw1-az3",
+        "AvailableIpAddressCount": 2,
+        "CidrBlock": "10.0.33.0/24",
+        "DefaultForAz": false,
+        "MapPublicIpOnLaunch": false,
+        "State": "available",
+        "SubnetId": "subnet-0d3e4f5a6b7c8091a",
+        "VpcId": "vpc-0a1b2c3d4e5f60789",
+        "OwnerId": "123456789012",
+        "AssignIpv6AddressOnCreation": false,
+        "Ipv6CidrBlockAssociationSet": [],
+        "SubnetArn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0d3e4f5a6b7c8091a",
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": "chaos-prod-private-eu-west-1c"
+          },
+          {
+            "Key": "kubernetes.io/role/internal-elb",
+            "Value": "1"
+          }
+        ]
+      }
+    ]
+  },
+  "eks:DescribeNodegroup": {
+    "nodegroup": {
+      "nodegroupName": "batch",
+      "clusterName": "chaos-prod",
+      "status": "ACTIVE",
+      "capacityType": "SPOT",
+      "instanceTypes": [
+        "m7g.large"
+      ],
+      "amiType": "AL2023_ARM_64_STANDARD",
+      "subnets": [
+        "subnet-0c2d3e4f5a6b70819",
+        "subnet-0d3e4f5a6b7c8091a"
+      ],
+      "scalingConfig": {
+        "minSize": 2,
+        "maxSize": 6,
+        "desiredSize": 2
+      }
+    }
+  }
+}

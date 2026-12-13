@@ -1,0 +1,46 @@
+{
+  "scenario": "kms-and-support-charges",
+  "variant": "eks-entered-extended-support",
+  "root_cause_category": "eks-extended-support",
+  "root_cause_keywords": [
+    "extended support",
+    "1.31",
+    "payments-staging",
+    "upgrade",
+    "upgradePolicy"
+  ],
+  "affected_resources": [
+    "payments-staging",
+    "ml-batch"
+  ],
+  "must_cite_evidence": [
+    "USW2-AmazonEKS-Hours:extendedSupport $420 -> $744",
+    "payments-staging runs 1.31, whose standard support ended 2025-11-26",
+    "upgradePolicy.supportType EXTENDED on payments-staging and ml-batch"
+  ],
+  "red_herrings": [
+    "ml-batch (1.29) has paid extended support since 2025-03 -- waste, but already in November's bill",
+    "new c7i.2xlarge search-indexer (planned, busy)",
+    "every hourly line is ~3% higher because December has 31 days",
+    "DataTransfer-Regional-Bytes growth"
+  ],
+  "remediation_keywords": [
+    "upgrade to 1.32",
+    "upgrade control plane",
+    "supportType STANDARD"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "USW2-AmazonEKS-Hours:extendedSupport",
+    "top_spike_linked_detector": "eks-extended-support",
+    "top_spike_linked_resource": "payments-staging",
+    "top_spike_attribution": "explained",
+    "top_finding_detector": "eks-extended-support",
+    "red_herring_usage_types": [
+      "USW2-BoxUsage:c7i.2xlarge",
+      "USW2-DataTransfer-Regional-Bytes"
+    ],
+    "no_finding_resources": [
+      "prod-core"
+    ]
+  }
+}

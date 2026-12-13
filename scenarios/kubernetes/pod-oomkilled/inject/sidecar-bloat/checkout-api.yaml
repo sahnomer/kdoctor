@@ -1,0 +1,93 @@
+# Variant sidecar-bloat: the app container is healthy and flat; the "log-shipper"
+# sidecar (faulty-app playing a log forwarder whose output is slow) buffers
+# unboundedly and is the container that gets OOMKilled.
+#
+# Buffer growth 128 KiB/s (~7.5 MiB/min, a busy service's log volume piling up while the
+# output endpoint answers in 4.5s). Time to OOM for the 64Mi sidecar (~54Mi headroom):
+#   --speed realistic ~7 min, demo ~2 min, fast ~45 s.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-api
+  labels:
+    app: checkout-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout-api
+  template:
+    metadata:
+      labels:
+        app: checkout-api
+    spec:
+      containers:
+        - name: app
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: checkout-api
+            - name: FAULTY_BASELINE_MEMORY_MB
+              value: "200"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 320Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+        - name: log-shipper
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: metrics
+              containerPort: 2020
+          env:
+            - name: FAULTY_LISTEN_ADDR
+              value: 0.0.0.0:2020
+            - name: FAULTY_SERVICE_NAME
+              value: log-shipper
+            - name: FAULTY_CACHE_NAME
+              value: output-buffer
+            - name: FAULTY_LEAK_BYTES_PER_SEC
+              value: "131072"   # 128 KiB/s
+            - name: FAULTY_DEPENDENCY_LATENCY_MS
+              value: "4500"
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-api
+  labels:
+    app: checkout-api
+spec:
+  selector:
+    app: checkout-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

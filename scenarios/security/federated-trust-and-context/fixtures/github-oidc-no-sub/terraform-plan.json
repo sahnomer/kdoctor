@@ -1,0 +1,793 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_openid_connect_provider.github",
+          "mode": "managed",
+          "type": "aws_iam_openid_connect_provider",
+          "name": "github",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "url": "https://token.actions.githubusercontent.com",
+            "client_id_list": [
+              "sts.amazonaws.com"
+            ],
+            "thumbprint_list": [
+              "6938fd4d98bab03faadb97b34396831e3780aea1"
+            ],
+            "tags": {
+              "owner": "platform"
+            }
+          },
+          "sensitive_values": {
+            "client_id_list": [],
+            "thumbprint_list": [],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_iam_role.deploy",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "deploy",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "gha-orders-deploy",
+            "path": "/",
+            "description": "GitHub Actions deploy role for orders-service",
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": {
+              "owner": "orders",
+              "managed-by": "terraform"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_iam_role_policy.deploy",
+          "mode": "managed",
+          "type": "aws_iam_role_policy",
+          "name": "deploy",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "orders-deploy",
+            "name_prefix": null,
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Resource\":\"arn:aws:s3:::acme-tfstate-prod/orders/*\"},{\"Sid\":\"StateLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"DeployFunctions\",\"Effect\":\"Allow\",\"Action\":[\"lambda:UpdateFunctionCode\",\"lambda:PublishVersion\",\"lambda:UpdateAlias\"],\"Resource\":\"arn:aws:lambda:eu-west-1:123456789012:function:orders-*\"},{\"Sid\":\"EcrLogin\",\"Effect\":\"Allow\",\"Action\":\"ecr:GetAuthorizationToken\",\"Resource\":\"*\"}]}"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_role.release",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "release",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "gha-orders-release",
+            "path": "/",
+            "description": null,
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": {
+              "owner": "orders"
+            },
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitHubRelease\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:acme/orders-service:environment:production\"}}}]}",
+            "arn": "arn:aws:iam::123456789012:role/gha-orders-release",
+            "id": "gha-orders-release",
+            "unique_id": "AROAGHAORDERSRELEASEX",
+            "create_date": "2025-03-14T09:12:44Z",
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "name_prefix": "",
+            "tags_all": {
+              "owner": "orders"
+            }
+          },
+          "sensitive_values": {
+            "tags": {},
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_role.lambda_exec",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "lambda_exec",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "orders-lambda-exec",
+            "path": "/",
+            "description": null,
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": null,
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+            "arn": "arn:aws:iam::123456789012:role/orders-lambda-exec",
+            "id": "orders-lambda-exec",
+            "unique_id": "AROAORDERSLAMBDAEXECX",
+            "create_date": "2025-03-14T09:12:44Z",
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "name_prefix": "",
+            "tags_all": {}
+          },
+          "sensitive_values": {
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "tags_all": {}
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_iam_openid_connect_provider.github",
+      "mode": "managed",
+      "type": "aws_iam_openid_connect_provider",
+      "name": "github",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "url": "https://token.actions.githubusercontent.com",
+          "client_id_list": [
+            "sts.amazonaws.com"
+          ],
+          "thumbprint_list": [
+            "6938fd4d98bab03faadb97b34396831e3780aea1"
+          ],
+          "tags": {
+            "owner": "platform"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "tags_all": true,
+          "client_id_list": [
+            false
+          ],
+          "thumbprint_list": [
+            false
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "client_id_list": [],
+          "thumbprint_list": [],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "data.aws_iam_policy_document.deploy_trust",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "deploy_trust",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {
+          "override_json": null,
+          "override_policy_documents": null,
+          "policy_id": null,
+          "source_json": null,
+          "source_policy_documents": null,
+          "version": "2012-10-17",
+          "statement": [
+            {
+              "sid": "GitHubActionsDeploy",
+              "effect": "Allow",
+              "actions": [
+                "sts:AssumeRoleWithWebIdentity"
+              ],
+              "not_actions": [],
+              "resources": [],
+              "not_resources": [],
+              "not_principals": [],
+              "principals": [
+                {
+                  "type": "Federated"
+                }
+              ],
+              "condition": [
+                {
+                  "test": "StringEquals",
+                  "variable": "token.actions.githubusercontent.com:aud",
+                  "values": [
+                    "sts.amazonaws.com"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true,
+          "json": true,
+          "minified_json": true,
+          "statement": [
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_actions": [],
+              "not_principals": [],
+              "not_resources": [],
+              "principals": [
+                {
+                  "identifiers": true
+                }
+              ],
+              "resources": []
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "statement": [
+            {
+              "actions": [],
+              "not_actions": [],
+              "resources": [],
+              "not_resources": [],
+              "not_principals": [],
+              "principals": [
+                {}
+              ],
+              "condition": [
+                {
+                  "values": []
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "action_reason": "read_because_config_unknown"
+    },
+    {
+      "address": "aws_iam_role.deploy",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "gha-orders-deploy",
+          "path": "/",
+          "description": "GitHub Actions deploy role for orders-service",
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "orders",
+            "managed-by": "terraform"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "tags_all": true,
+          "unique_id": true,
+          "assume_role_policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.deploy",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "orders-deploy",
+          "name_prefix": null,
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformState\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:PutObject\",\"s3:DeleteObject\"],\"Resource\":\"arn:aws:s3:::acme-tfstate-prod/orders/*\"},{\"Sid\":\"StateLock\",\"Effect\":\"Allow\",\"Action\":[\"dynamodb:GetItem\",\"dynamodb:PutItem\",\"dynamodb:DeleteItem\"],\"Resource\":\"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"},{\"Sid\":\"DeployFunctions\",\"Effect\":\"Allow\",\"Action\":[\"lambda:UpdateFunctionCode\",\"lambda:PublishVersion\",\"lambda:UpdateAlias\"],\"Resource\":\"arn:aws:lambda:eu-west-1:123456789012:function:orders-*\"},{\"Sid\":\"EcrLogin\",\"Effect\":\"Allow\",\"Action\":\"ecr:GetAuthorizationToken\",\"Resource\":\"*\"}]}"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_role.release",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "release",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "gha-orders-release",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "orders"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitHubRelease\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:acme/orders-service:environment:production\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gha-orders-release",
+          "id": "gha-orders-release",
+          "unique_id": "AROAGHAORDERSRELEASEX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "orders"
+          }
+        },
+        "after": {
+          "name": "gha-orders-release",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "orders"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitHubRelease\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:acme/orders-service:environment:production\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gha-orders-release",
+          "id": "gha-orders-release",
+          "unique_id": "AROAGHAORDERSRELEASEX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "orders"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.lambda_exec",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "lambda_exec",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "orders-lambda-exec",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+          "arn": "arn:aws:iam::123456789012:role/orders-lambda-exec",
+          "id": "orders-lambda-exec",
+          "unique_id": "AROAORDERSLAMBDAEXECX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after": {
+          "name": "orders-lambda-exec",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+          "arn": "arn:aws:iam::123456789012:role/orders-lambda-exec",
+          "id": "orders-lambda-exec",
+          "unique_id": "AROAORDERSLAMBDAEXECX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_iam_role.release",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "release",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "name": "gha-orders-release",
+              "path": "/",
+              "description": null,
+              "max_session_duration": 3600,
+              "force_detach_policies": false,
+              "permissions_boundary": null,
+              "tags": {
+                "owner": "orders"
+              },
+              "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitHubRelease\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:acme/orders-service:environment:production\"}}}]}",
+              "arn": "arn:aws:iam::123456789012:role/gha-orders-release",
+              "id": "gha-orders-release",
+              "unique_id": "AROAGHAORDERSRELEASEX",
+              "create_date": "2025-03-14T09:12:44Z",
+              "managed_policy_arns": [],
+              "inline_policy": [],
+              "name_prefix": "",
+              "tags_all": {
+                "owner": "orders"
+              }
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_iam_role.lambda_exec",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "lambda_exec",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "name": "orders-lambda-exec",
+              "path": "/",
+              "description": null,
+              "max_session_duration": 3600,
+              "force_detach_policies": false,
+              "permissions_boundary": null,
+              "tags": null,
+              "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+              "arn": "arn:aws:iam::123456789012:role/orders-lambda-exec",
+              "id": "orders-lambda-exec",
+              "unique_id": "AROAORDERSLAMBDAEXECX",
+              "create_date": "2025-03-14T09:12:44Z",
+              "managed_policy_arns": [],
+              "inline_policy": [],
+              "name_prefix": "",
+              "tags_all": {}
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "data.aws_iam_policy_document.deploy_permissions",
+            "mode": "data",
+            "type": "aws_iam_policy_document",
+            "name": "deploy_permissions",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "2851119427",
+              "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"TerraformState\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"s3:GetObject\",\n        \"s3:PutObject\",\n        \"s3:DeleteObject\"\n      ],\n      \"Resource\": \"arn:aws:s3:::acme-tfstate-prod/orders/*\"\n    },\n    {\n      \"Sid\": \"StateLock\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"dynamodb:GetItem\",\n        \"dynamodb:PutItem\",\n        \"dynamodb:DeleteItem\"\n      ],\n      \"Resource\": \"arn:aws:dynamodb:eu-west-1:123456789012:table/terraform-locks\"\n    },\n    {\n      \"Sid\": \"DeployFunctions\",\n      \"Effect\": \"Allow\",\n      \"Action\": [\n        \"lambda:UpdateFunctionCode\",\n        \"lambda:PublishVersion\",\n        \"lambda:UpdateAlias\"\n      ],\n      \"Resource\": \"arn:aws:lambda:eu-west-1:123456789012:function:orders-*\"\n    },\n    {\n      \"Sid\": \"EcrLogin\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"ecr:GetAuthorizationToken\",\n      \"Resource\": \"*\"\n    }\n  ]\n}",
+              "version": "2012-10-17"
+            },
+            "sensitive_values": {}
+          }
+        ],
+        "child_modules": []
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_openid_connect_provider.github",
+          "mode": "managed",
+          "type": "aws_iam_openid_connect_provider",
+          "name": "github",
+          "provider_config_key": "aws",
+          "expressions": {
+            "url": {
+              "constant_value": "https://token.actions.githubusercontent.com"
+            },
+            "client_id_list": {
+              "constant_value": [
+                "sts.amazonaws.com"
+              ]
+            },
+            "thumbprint_list": {
+              "constant_value": [
+                "6938fd4d98bab03faadb97b34396831e3780aea1"
+              ]
+            },
+            "tags": {
+              "constant_value": {
+                "owner": "platform"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "data.aws_iam_policy_document.deploy_trust",
+          "mode": "data",
+          "type": "aws_iam_policy_document",
+          "name": "deploy_trust",
+          "provider_config_key": "aws",
+          "expressions": {
+            "version": {
+              "constant_value": "2012-10-17"
+            },
+            "statement": [
+              {
+                "sid": {
+                  "constant_value": "GitHubActionsDeploy"
+                },
+                "actions": {
+                  "constant_value": [
+                    "sts:AssumeRoleWithWebIdentity"
+                  ]
+                },
+                "principals": [
+                  {
+                    "type": {
+                      "constant_value": "Federated"
+                    },
+                    "identifiers": {
+                      "references": [
+                        "aws_iam_openid_connect_provider.github.arn",
+                        "aws_iam_openid_connect_provider.github"
+                      ]
+                    }
+                  }
+                ],
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "variable": {
+                      "constant_value": "token.actions.githubusercontent.com:aud"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "sts.amazonaws.com"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.deploy",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "deploy",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "gha-orders-deploy"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "description": {
+              "constant_value": "GitHub Actions deploy role for orders-service"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "owner": "orders",
+                "managed-by": "terraform"
+              }
+            },
+            "assume_role_policy": {
+              "references": [
+                "data.aws_iam_policy_document.deploy_trust.json",
+                "data.aws_iam_policy_document.deploy_trust"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role_policy.deploy",
+          "mode": "managed",
+          "type": "aws_iam_role_policy",
+          "name": "deploy",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "orders-deploy"
+            },
+            "role": {
+              "references": [
+                "aws_iam_role.deploy.id",
+                "aws_iam_role.deploy"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.deploy_permissions.json",
+                "data.aws_iam_policy_document.deploy_permissions"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.release",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "release",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "gha-orders-release"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "owner": "orders"
+              }
+            },
+            "assume_role_policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitHubRelease\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"token.actions.githubusercontent.com:aud\":\"sts.amazonaws.com\",\"token.actions.githubusercontent.com:sub\":\"repo:acme/orders-service:environment:production\"}}}]}"
+            },
+            "managed_policy_arns": {
+              "constant_value": []
+            },
+            "inline_policy": {
+              "constant_value": []
+            },
+            "name_prefix": {
+              "constant_value": ""
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.lambda_exec",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "lambda_exec",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "orders-lambda-exec"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "assume_role_policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"lambda.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+            },
+            "managed_policy_arns": {
+              "constant_value": []
+            },
+            "inline_policy": {
+              "constant_value": []
+            },
+            "name_prefix": {
+              "constant_value": ""
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-12-08T10:15:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

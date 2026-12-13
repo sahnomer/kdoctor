@@ -1,0 +1,15 @@
+{
+  "scenario": "public-exposure",
+  "variant": "iam-wildcard-admin",
+  "root_cause_category": "iam-wildcard-admin-policy",
+  "root_cause_keywords": ["Action *", "Resource *", "ci-deploy-policy", "github-actions-deploy"],
+  "affected_resources": ["arn:aws:iam::123456789012:policy/ci-deploy-policy"],
+  "must_cite_evidence": ["role/github-actions-deploy", "\"Action\":\"*\""],
+  "red_herrings": [
+    "Policy s3-app-data-full uses s3:* but only on one bucket",
+    "Role readonly-auditor has the AWS-managed SecurityAudit policy with Resource \"*\" (read-only actions)",
+    "User legacy-ci has an active access key without MFA: a real hygiene issue, but not the admin-wildcard root cause"
+  ],
+  "remediation_keywords": ["least privilege", "access analyzer", "roll back policy version"],
+  "detected_by": {"guardrail": "aws-iam-wildcard-admin"}
+}

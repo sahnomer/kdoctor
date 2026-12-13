@@ -1,0 +1,5 @@
+# EKS only (scenario.yaml: live_inject: eks-only). With the prerequisites in README.md,
+# sandboxes start failing within a few minutes of the scale-up.
+run:
+  waitFor: ["event=FailedCreatePodSandBox"]
+  timeout: 20m

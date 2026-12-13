@@ -1,0 +1,32 @@
+{
+  "scenario": "elevated-5xx-after-deploy",
+  "variant": "expired-certificate",
+  "root_cause_category": "expired-tls-certificate",
+  "root_cause_keywords": [
+    "x509",
+    "certificate has expired",
+    "payments.example.com",
+    "partner",
+    "TLS"
+  ],
+  "affected_resources": [
+    "external/payments.example.com",
+    "deployment/orders-api"
+  ],
+  "must_cite_evidence": [
+    "x509: certificate has expired or is not yet valid",
+    "probe_success for payments.example.com dropped to 0",
+    "only POST /v1/orders/{id}/pay returns 502",
+    "probe_ssl_earliest_cert_expiry 1796119200"
+  ],
+  "red_herrings": [
+    "orders-api deploy of image 2.7.4 (revision 13)",
+    "ACM ImportCertificate for api.example.com"
+  ],
+  "remediation_keywords": [
+    "partner renew certificate",
+    "circuit breaker",
+    "queue payments for retry",
+    "monitor certificate expiry"
+  ]
+}

@@ -1,0 +1,49 @@
+id: pod-oomkilled
+title: Pod repeatedly OOMKilled
+category: kubernetes
+severity: high
+symptoms:
+  - Pod restart count increasing
+  - Last termination reason OOMKilled (exit code 137)
+  - Intermittent 5xx from the service
+tags: [memory, eks, restarts]
+consumers: [kdoctor, sre-agent, chaos-lab]
+variants:
+  - id: memory-leak
+    summary: Application leaks memory; usage grows linearly until the limit regardless of traffic
+    root_cause: Unbounded in-process cache in the application
+    distinguishing_evidence:
+      - Memory grows steadily between restarts while request rate is flat
+      - Time between restarts is roughly constant
+    remediation:
+      - Fix the leak / bound the cache; raising the limit only delays the crash
+      - "Short-term: raise limit and add a memory-based alert at 80% of limit"
+    live_inject: inject/memory-leak/
+  - id: limit-too-low
+    summary: A recent deploy lowered the memory limit below the app's normal working set
+    root_cause: Memory limit (128Mi) below steady-state working set (~180Mi) after a Helm values change
+    distinguishing_evidence:
+      - OOMKills start immediately after a rollout that changed resources.limits.memory
+      - Memory plateaus near the limit right after startup instead of growing slowly
+    remediation:
+      - Restore the limit to above the working set (e.g. 256Mi) and set requests realistically
+      - Add a policy check that blocks limits below observed p95 usage
+    live_inject: inject/limit-too-low/
+  - id: traffic-spike
+    summary: Burst of traffic increases per-request memory beyond the limit
+    root_cause: Request rate tripled (marketing campaign); per-request buffers exceed the limit; HPA scales on CPU only
+    distinguishing_evidence:
+      - Memory rises in step with request rate; restarts cluster around the spike
+      - HPA configured on CPU only, so replicas did not increase
+    remediation:
+      - Add memory or RPS to HPA metrics, raise limit, add request-size limits / backpressure
+    live_inject: inject/traffic-spike/
+  - id: sidecar-bloat
+    summary: The application container is fine; a logging sidecar in the same pod is the one being killed
+    root_cause: Log-shipping sidecar buffers unboundedly when its output endpoint is slow
+    distinguishing_evidence:
+      - OOMKilled container name is the sidecar, not the app
+      - App container memory is flat; sidecar memory grows while destination latency is high
+    remediation:
+      - Bound the sidecar buffer / enable disk buffering; give the sidecar its own limit
+    live_inject: inject/sidecar-bloat/

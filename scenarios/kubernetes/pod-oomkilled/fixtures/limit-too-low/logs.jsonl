@@ -1,0 +1,8 @@
+{"ts":"2026-12-01T13:58:40Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"product catalog cache warm: 412883 entries, ~171MB resident"}
+{"ts":"2026-12-01T14:05:00Z","source":"ci/deploy-checkout-api","level":"info","message":"helm upgrade checkout-api --namespace shop (revision 8): values changed resources.limits.memory 512Mi -> 128Mi, resources.requests.memory 256Mi -> 128Mi, image.tag 1.14.2 -> 1.14.3"}
+{"ts":"2026-12-01T14:05:03Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"checkout-api 1.14.3 starting (commit 4e1b9c2: fix typo in receipt email template)"}
+{"ts":"2026-12-01T14:05:04Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"warming product catalog cache from s3://example-catalog/prices.parquet"}
+{"ts":"2026-12-01T14:05:41Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"product catalog cache warm: 251004 entries loaded (62%)"}
+{"ts":"2026-12-01T14:31:03Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"checkout-api 1.14.3 starting (commit 4e1b9c2: fix typo in receipt email template)"}
+{"ts":"2026-12-01T14:31:04Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"warming product catalog cache from s3://example-catalog/prices.parquet"}
+{"ts":"2026-12-01T14:31:44Z","source":"shop/checkout-api-5d8b7f9c4-q7wzn/app","level":"info","message":"product catalog cache warm: 249512 entries loaded (61%)"}

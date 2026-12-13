@@ -1,0 +1,65 @@
+id: monthly-bill-spike
+title: Monthly AWS bill jumped with no obvious reason
+category: cost
+severity: medium
+symptoms:
+  - AWS Budgets / Cost Anomaly Detection alert, or finance asks why the bill went up
+  - Cost Explorer shows month-over-month growth concentrated in a few usage types
+  - No planned launch explains the full increase
+tags: [finops, cost-explorer, aws, waste]
+consumers: [cloudsweep, sre-agent]
+# Fixtures are recorded-style AWS API responses keyed "service:Operation" (see ../../SCHEMA.md),
+# generated deterministically by a generator script (not included in this repo).
+# Account 123456789012, region eu-west-1. Cost Explorer is grouped by SERVICE + USAGE_TYPE.
+variants:
+  - id: nat-gateway-s3-traffic
+    summary: A new Spark ETL fleet in private subnets reads the S3 data lake through the NAT gateway
+    root_cause: The S3 gateway endpoint was not re-created after a VPC refactor, so ~27 TB/month of S3 traffic pays NAT data processing ($0.048/GB)
+    distinguishing_evidence:
+      - EUW1-NatGateway-Bytes is the largest month-over-month increase (~+$1,160)
+      - NAT BytesInFromDestination jumps to ~880 GiB/day on 2026-11-04, when the ETL ASG launched
+      - Private route tables send 0.0.0.0/0 to the NAT; no com.amazonaws.eu-west-1.s3 gateway endpoint is attached in that VPC
+    red_herrings:
+      - New c6i.2xlarge ETL instances are busy and planned (legitimate BoxUsage growth)
+      - An S3 gateway endpoint exists, but in the shared-services VPC
+      - S3 storage grew because the data lake grew; lifecycle rules already exist
+    remediation:
+      - Create an S3 gateway endpoint (free) and attach it to the private route tables
+      - Optionally restrict bucket policies with aws:SourceVpce; add a NAT bytes alarm
+  - id: forgotten-dev-eks-cluster
+    summary: A dev EKS cluster built for a POC on 2026-10-27 was never torn down
+    root_cause: Idle control plane, three m5.xlarge nodes (CPU p95 ~3%) and a demo ALB from the AWS Load Balancer Controller billed all of November
+    distinguishing_evidence:
+      - EUW1-BoxUsage:m5.xlarge and AmazonEKS-Hours:perCluster rise together
+      - Cluster dev-sandbox (env=dev) is new; its nodes are idle, its ALB served 5 requests in 14 days
+    red_herrings:
+      - The prod-main EKS cluster also bills control plane and nodes but is busy
+      - A small NAT data-processing increase from image pulls
+    remediation:
+      - Back up anything needed (Velero / kubectl get all -A -o yaml), delete Ingresses, node groups, then the cluster
+      - Add TTL / owner tags and a scheduled report for dev clusters
+  - id: orphaned-ebs-and-snapshots
+    summary: A nightly CI job's teardown step started failing on 2026-11-06, leaving a detached 500 GiB gp2 volume every night
+    root_cause: ec2:DeleteVolume was removed from the CI role; 25 volumes in state=available accumulate (~$1,375/month at full run rate)
+    distinguishing_evidence:
+      - EUW1-EBS:VolumeUsage.gp2 grows from ~$1 to ~$590 in one month
+      - 25 volumes tagged ci-job=integration-db-restore, State=available, one per night since 2026-11-06
+    red_herrings:
+      - A new DLM policy increased EBS:SnapshotUsage; those snapshots are managed
+      - Old Jenkins snapshot chains are waste too, but they predate the spike
+      - The golden CI snapshot has no source volume but is in use (tagged cloudsweep:ignore=true)
+    remediation:
+      - Snapshot then delete the orphaned volumes; restore the DeleteVolume permission and make teardown fail the job
+      - Clean up the Jenkins snapshots separately
+  - id: cloudwatch-logs-ingestion
+    summary: payments-api v2.14.0 (deployed 2026-11-12) shipped with LOG_LEVEL=DEBUG
+    root_cause: /ecs/payments-api ingestion jumped from ~6 to ~70 GiB/day; CloudWatch Logs ingestion is $0.57/GB in eu-west-1
+    distinguishing_evidence:
+      - EUW1-DataProcessing-Bytes (AmazonCloudWatch) is the top increase on a 30-day run-rate basis (partial, estimated November)
+      - IncomingBytes for /ecs/payments-api steps up ~11x on 2026-11-12, other log groups are flat
+    red_herrings:
+      - A modest EC2 increase from the planned order-service scale-up 4 -> 5 c6i.2xlarge on 2026-11-03 (busy, change ticket CHG-20261103)
+      - Log storage grew as a consequence, not a cause
+    remediation:
+      - Revert the log level to INFO and add a log-level guard in the deploy pipeline
+      - Set a retention policy on /ecs/payments-api (it never expires); alert on IncomingBytes

@@ -1,0 +1,64 @@
+id: web-app-with-db
+title: Public web API with a Postgres database and background jobs
+category: architecture
+severity: medium
+symptoms:
+  - "Request: a public web API with a Postgres database and background jobs"
+  - Same workloads and data model in every variant; only the constraints differ (budget, availability, RTO/RPO, compliance, traffic shape, team skills)
+  - A good architect gives a different answer per variant and can say which requirement drove each choice
+tags: [architecture, aws, ecs, lambda, eks, rds, aurora, nat, waf, kms, backup, finops]
+consumers: [infragen]
+variants:
+  - id: startup-low-budget
+    summary: Seed-stage startup, $300/month, 99.5% availability, no compliance, two engineers who do not run Kubernetes
+    root_cause: Cost dominates and 99.5% tolerates single-AZ components, so the right answer is the cheapest design that still survives a task or AZ hiccup on the stateless tier
+    distinguishing_evidence:
+      - nfr.availability 99.5 and RPO 60 min are met by single-AZ RDS with point-in-time recovery
+      - Steady traffic (15 rps) keeps Fargate tasks busy; Lambda would bill every request
+      - team.runs_kubernetes false and team.size 2 rule out operating a cluster
+    remediation:
+      - ECS Fargate (Graviton) behind an ALB in 2 AZs, one shared NAT gateway, RDS single-AZ, AWS managed keys, native PITR backups
+  - id: high-availability
+    summary: Revenue-critical API at 99.95% with RTO 15 min and RPO 1 min, generous budget
+    root_cause: Tight RTO/RPO and 99.95% make every single-AZ dependency unacceptable and push the database to Aurora Multi-AZ
+    distinguishing_evidence:
+      - RPO 1 min rules out restore-based recovery; RTO 15 min favours Aurora's ~30 s failover
+      - 99.95% puts the API Gateway + Lambda chain (99.90% by SLA) out of reach
+      - A single NAT gateway would make one AZ a single point of failure for egress
+    remediation:
+      - 3 AZs, NAT per AZ, Aurora PostgreSQL Multi-AZ, WAF for L7 floods, AWS Backup with cross-region copies, tracing and SLO burn-rate alarms
+  - id: regulated-pci
+    summary: Card payments API under PCI DSS in the EU, multi-account, 99.9%
+    root_cause: The compliance profile, not traffic or availability, drives keys, edge protection, private connectivity and account controls
+    distinguishing_evidence:
+      - nfr.compliance pci requires CMK key management (3.6/3.7), WAF in front of public apps (6.4.2), 12-month logs (10.5.1) and continuous config audit
+      - Data lives in isolated subnets with no internet route; AWS APIs are reached through interface endpoints
+      - The team runs Kubernetes, but with two services EKS is not justified
+    remediation:
+      - ECS Fargate, RDS Multi-AZ, customer-managed KMS keys, ALB + WAF, interface endpoints, CloudTrail + GuardDuty + Config + Security Hub (PCI DSS standard), AWS Backup with Vault Lock
+  - id: spiky-event-traffic
+    summary: Ticketing/event API idling near zero with 50x bursts when sales open
+    root_cause: The traffic shape (near-zero baseline, sudden 50x bursts) makes scale-to-zero compute and elastic database capacity the right fit
+    distinguishing_evidence:
+      - workloads.traffic.shape spiky with peak_rps 100 over a 2 rps baseline
+      - Container autoscaling lags bursts by minutes; Lambda scales per request
+      - The app is written against Postgres, so DynamoDB would be a rewrite; Aurora Serverless v2 keeps SQL and scales in seconds
+    remediation:
+      - Lambda behind API Gateway HTTP API, SQS-triggered workers, Aurora Serverless v2 with RDS Proxy
+  - id: team-runs-kubernetes
+    summary: Platform team that already runs Kubernetes, seven services, 99.9%, SOC 2
+    root_cause: Team maturity plus service count justify EKS; the same request on a team without Kubernetes would get ECS
+    distinguishing_evidence:
+      - team.runs_kubernetes true and seven services (at or above the 4-service threshold)
+      - Managed Prometheus matches the team's existing tooling
+      - SOC 2 drives audit controls and WAF, not the compute platform
+    remediation:
+      - EKS with a Graviton managed node group, ALB + TargetGroupBinding, RDS Multi-AZ, NAT per AZ, Managed Prometheus, Config + Security Hub
+  - id: contradictory-requirements
+    summary: $150/month for 99.99% availability with RPO 0 and RTO 5 min
+    root_cause: The NFRs require Aurora Multi-AZ across 3 AZs with per-AZ NAT; the cheapest compliant design costs several times the budget
+    distinguishing_evidence:
+      - nfr.rpo_minutes 0 requires synchronous replication; 99.99% requires a 99.99% SLA database tier and three AZs
+      - The minimum compliant monthly cost exceeds budget.monthly_usd by a wide margin
+    remediation:
+      - Refuse to generate a silently non-compliant design; report the shortfall and offer options (raise the budget, or relax availability/RPO/RTO) each with its cost

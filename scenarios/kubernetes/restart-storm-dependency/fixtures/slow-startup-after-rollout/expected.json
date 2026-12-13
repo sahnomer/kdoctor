@@ -1,0 +1,28 @@
+{
+  "scenario": "restart-storm-dependency",
+  "variant": "slow-startup-after-rollout",
+  "root_cause_category": "liveness-probe-too-aggressive",
+  "root_cause_keywords": [
+    "liveness",
+    "startup",
+    "probe",
+    "startupProbe",
+    "connection refused"
+  ],
+  "affected_resources": [
+    "deployment/invoice-api"
+  ],
+  "must_cite_evidence": [
+    "connect: connection refused",
+    "warming tax-rule cache",
+    "Received SIGTERM"
+  ],
+  "red_herrings": [
+    "an RDS backup finished 20 minutes before the rollout",
+    "the PodDisruptionBudget currently allows 0 disruptions"
+  ],
+  "remediation_keywords": [
+    "startupProbe",
+    "initialDelaySeconds"
+  ]
+}

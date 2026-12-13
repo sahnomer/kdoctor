@@ -1,0 +1,33 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "imdsv1-internet-facing",
+  "root_cause_category": "ec2-imdsv1-enabled",
+  "root_cause_keywords": [
+    "IMDSv1",
+    "http_tokens optional",
+    "internet-facing",
+    "SSRF",
+    "s3:GetObject"
+  ],
+  "affected_resources": [
+    "module.storefront.aws_launch_template.web"
+  ],
+  "must_cite_evidence": [
+    "internet-facing application load balancer module.storefront.aws_lb.web",
+    "aws_lb_target_group.web",
+    "arn:aws:s3:::*"
+  ],
+  "red_herrings": [
+    "aws_instance.bastion has a public IP but requires IMDSv2",
+    "The app security group admits 8080 only from the ALB security group, not from the internet"
+  ],
+  "remediation_keywords": [
+    "http_tokens = required",
+    "least privilege",
+    "hop limit"
+  ],
+  "expected_severity": "critical",
+  "detected_by": {
+    "guardrail": "aws-ec2-imdsv1"
+  }
+}

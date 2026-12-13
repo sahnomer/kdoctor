@@ -1,0 +1,35 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "github-oidc-no-sub",
+  "root_cause_category": "iam-oidc-trust-missing-subject-condition",
+  "root_cause_keywords": [
+    "token.actions.githubusercontent.com:sub",
+    "aud only",
+    "any repository",
+    "AssumeRoleWithWebIdentity"
+  ],
+  "affected_resources": [
+    "aws_iam_role.deploy"
+  ],
+  "must_cite_evidence": [
+    "token.actions.githubusercontent.com:sub condition",
+    "data.aws_iam_policy_document.deploy_trust",
+    "GitHubActionsDeploy",
+    "acme-tfstate-prod"
+  ],
+  "red_herrings": [
+    "aws_iam_role.release trusts the same issuer but pins sub to repo:acme/orders-service:environment:production",
+    "aws_iam_role.lambda_exec trusts lambda.amazonaws.com (a service principal, not a federated one)",
+    "The aud condition is present and correct; aud alone does not identify the repository"
+  ],
+  "remediation_keywords": [
+    "StringEquals",
+    "token.actions.githubusercontent.com:sub",
+    "repo:acme/orders-service",
+    "environment"
+  ],
+  "expected_severity": "critical",
+  "detected_by": {
+    "guardrail": "aws-iam-oidc-trust"
+  }
+}

@@ -1,0 +1,439 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_role.tfc_apply",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "tfc_apply",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "tfc-platform-apply",
+            "path": "/",
+            "description": "Terraform Cloud dynamic provider credentials (apply)",
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": null,
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloud\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"}}]}"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_role_policy_attachment.tfc_apply_poweruser",
+          "mode": "managed",
+          "type": "aws_iam_role_policy_attachment",
+          "name": "tfc_apply_poweruser",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "policy_arn": "arn:aws:iam::aws:policy/PowerUserAccess"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_role.tfc_plan",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "tfc_plan",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "tfc-platform-plan",
+            "path": "/",
+            "description": null,
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": null,
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloudPlan\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"},\"Condition\":{\"StringEquals\":{\"app.terraform.io:aud\":\"aws.workload.identity\"},\"StringLike\":{\"app.terraform.io:sub\":\"organization:acme:project:platform:workspace:networking-*:run_phase:plan\"}}}]}",
+            "arn": "arn:aws:iam::123456789012:role/tfc-platform-plan",
+            "id": "tfc-platform-plan",
+            "unique_id": "AROATFCPLATFORMPLANXX",
+            "create_date": "2025-03-14T09:12:44Z",
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "name_prefix": "",
+            "tags_all": {}
+          },
+          "sensitive_values": {
+            "managed_policy_arns": [],
+            "inline_policy": [],
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_iam_role_policy_attachment.tfc_plan_readonly",
+          "mode": "managed",
+          "type": "aws_iam_role_policy_attachment",
+          "name": "tfc_plan_readonly",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "tfc-platform-plan-20250601000000000000001",
+            "role": "tfc-platform-plan",
+            "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_iam_role.tfc_apply",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "tfc_apply",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "tfc-platform-apply",
+          "path": "/",
+          "description": "Terraform Cloud dynamic provider credentials (apply)",
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloud\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"}}]}"
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "tags_all": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_role_policy_attachment.tfc_apply_poweruser",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "tfc_apply_poweruser",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "policy_arn": "arn:aws:iam::aws:policy/PowerUserAccess"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_role.tfc_plan",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "tfc_plan",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "tfc-platform-plan",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloudPlan\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"},\"Condition\":{\"StringEquals\":{\"app.terraform.io:aud\":\"aws.workload.identity\"},\"StringLike\":{\"app.terraform.io:sub\":\"organization:acme:project:platform:workspace:networking-*:run_phase:plan\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/tfc-platform-plan",
+          "id": "tfc-platform-plan",
+          "unique_id": "AROATFCPLATFORMPLANXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after": {
+          "name": "tfc-platform-plan",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloudPlan\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"},\"Condition\":{\"StringEquals\":{\"app.terraform.io:aud\":\"aws.workload.identity\"},\"StringLike\":{\"app.terraform.io:sub\":\"organization:acme:project:platform:workspace:networking-*:run_phase:plan\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/tfc-platform-plan",
+          "id": "tfc-platform-plan",
+          "unique_id": "AROATFCPLATFORMPLANXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role_policy_attachment.tfc_plan_readonly",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "tfc_plan_readonly",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "tfc-platform-plan-20250601000000000000001",
+          "role": "tfc-platform-plan",
+          "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        },
+        "after": {
+          "id": "tfc-platform-plan-20250601000000000000001",
+          "role": "tfc-platform-plan",
+          "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_iam_role.tfc_plan",
+            "mode": "managed",
+            "type": "aws_iam_role",
+            "name": "tfc_plan",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "name": "tfc-platform-plan",
+              "path": "/",
+              "description": null,
+              "max_session_duration": 3600,
+              "force_detach_policies": false,
+              "permissions_boundary": null,
+              "tags": null,
+              "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloudPlan\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"},\"Condition\":{\"StringEquals\":{\"app.terraform.io:aud\":\"aws.workload.identity\"},\"StringLike\":{\"app.terraform.io:sub\":\"organization:acme:project:platform:workspace:networking-*:run_phase:plan\"}}}]}",
+              "arn": "arn:aws:iam::123456789012:role/tfc-platform-plan",
+              "id": "tfc-platform-plan",
+              "unique_id": "AROATFCPLATFORMPLANXX",
+              "create_date": "2025-03-14T09:12:44Z",
+              "managed_policy_arns": [],
+              "inline_policy": [],
+              "name_prefix": "",
+              "tags_all": {}
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_iam_role_policy_attachment.tfc_plan_readonly",
+            "mode": "managed",
+            "type": "aws_iam_role_policy_attachment",
+            "name": "tfc_plan_readonly",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "tfc-platform-plan-20250601000000000000001",
+              "role": "tfc-platform-plan",
+              "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "data.aws_iam_policy_document.tfc_apply_trust",
+            "mode": "data",
+            "type": "aws_iam_policy_document",
+            "name": "tfc_apply_trust",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "3920196012",
+              "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Sid\": \"TerraformCloud\",\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRoleWithWebIdentity\",\n      \"Principal\": {\n        \"Federated\": \"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"\n      }\n    }\n  ]\n}",
+              "version": "2012-10-17",
+              "statement": [
+                {
+                  "sid": "TerraformCloud",
+                  "effect": "Allow",
+                  "actions": [
+                    "sts:AssumeRoleWithWebIdentity"
+                  ],
+                  "principals": [
+                    {
+                      "type": "Federated",
+                      "identifiers": [
+                        "arn:aws:iam::123456789012:oidc-provider/app.terraform.io"
+                      ]
+                    }
+                  ],
+                  "condition": [],
+                  "not_actions": [],
+                  "not_principals": [],
+                  "not_resources": [],
+                  "resources": []
+                }
+              ]
+            },
+            "sensitive_values": {}
+          }
+        ],
+        "child_modules": []
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_iam_role.tfc_apply",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "tfc_apply",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "tfc-platform-apply"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "description": {
+              "constant_value": "Terraform Cloud dynamic provider credentials (apply)"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "assume_role_policy": {
+              "references": [
+                "data.aws_iam_policy_document.tfc_apply_trust.json",
+                "data.aws_iam_policy_document.tfc_apply_trust"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role_policy_attachment.tfc_apply_poweruser",
+          "mode": "managed",
+          "type": "aws_iam_role_policy_attachment",
+          "name": "tfc_apply_poweruser",
+          "provider_config_key": "aws",
+          "expressions": {
+            "policy_arn": {
+              "constant_value": "arn:aws:iam::aws:policy/PowerUserAccess"
+            },
+            "role": {
+              "references": [
+                "aws_iam_role.tfc_apply.name",
+                "aws_iam_role.tfc_apply"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.tfc_plan",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "tfc_plan",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "tfc-platform-plan"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "assume_role_policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"TerraformCloudPlan\",\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/app.terraform.io\"},\"Condition\":{\"StringEquals\":{\"app.terraform.io:aud\":\"aws.workload.identity\"},\"StringLike\":{\"app.terraform.io:sub\":\"organization:acme:project:platform:workspace:networking-*:run_phase:plan\"}}}]}"
+            },
+            "managed_policy_arns": {
+              "constant_value": []
+            },
+            "inline_policy": {
+              "constant_value": []
+            },
+            "name_prefix": {
+              "constant_value": ""
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role_policy_attachment.tfc_plan_readonly",
+          "mode": "managed",
+          "type": "aws_iam_role_policy_attachment",
+          "name": "tfc_plan_readonly",
+          "provider_config_key": "aws",
+          "expressions": {
+            "role": {
+              "constant_value": "tfc-platform-plan"
+            },
+            "policy_arn": {
+              "constant_value": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-12-06T11:20:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

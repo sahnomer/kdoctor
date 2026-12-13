@@ -1,0 +1,10 @@
+{
+  "scenario": "pods-pending",
+  "variant": "pvc-az-mismatch",
+  "root_cause_category": "pv-zone-affinity-conflict",
+  "root_cause_keywords": ["volume node affinity conflict", "ebs", "zone", "eu-west-1a", "az", "persistentvolume"],
+  "affected_resources": ["statefulset/postgres", "persistentvolumeclaim/data-postgres-0"],
+  "must_cite_evidence": ["3 node(s) had volume node affinity conflict", "PV requires topology.ebs.csi.aws.com/zone=eu-west-1a", "no nodes in eu-west-1a after the node group subnet change", "volume vol-0f1e2d3c4b5a69788 is in eu-west-1a"],
+  "red_herrings": ["ebs-csi-controller restarted after a liveness failure 35 minutes earlier"],
+  "remediation_keywords": ["node group in eu-west-1a", "snapshot", "restore in another az", "per-az node groups", "migrate volume"]
+}

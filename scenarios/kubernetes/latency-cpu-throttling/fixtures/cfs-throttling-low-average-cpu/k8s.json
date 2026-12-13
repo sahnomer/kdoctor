@@ -1,0 +1,765 @@
+{
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-12-31.eu-west-1.compute.internal",
+    "uid": "1dfdc1b9-8ead-a93a-025c-49362704566e",
+    "labels": {
+     "kubernetes.io/hostname": "ip-10-0-12-31.eu-west-1.compute.internal",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "topology.kubernetes.io/zone": "eu-west-1a",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge"
+    },
+    "creationTimestamp": "2026-10-01T08:00:00Z"
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1a/i-01dfdc1b98eada93a"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.12.31"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-12-31.eu-west-1.compute.internal"
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "kubeletVersion": "v1.31.4-eks-aeac579",
+     "osImage": "Amazon Linux 2023",
+     "containerRuntimeVersion": "containerd://1.7.23",
+     "kernelVersion": "6.1.119",
+     "operatingSystem": "linux"
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "name": "ip-10-0-13-44.eu-west-1.compute.internal",
+    "uid": "9bdd5398-6f0d-a851-8a3e-0bdfe8b31071",
+    "labels": {
+     "kubernetes.io/hostname": "ip-10-0-13-44.eu-west-1.compute.internal",
+     "kubernetes.io/os": "linux",
+     "kubernetes.io/arch": "amd64",
+     "topology.kubernetes.io/zone": "eu-west-1b",
+     "node.kubernetes.io/instance-type": "m6i.2xlarge"
+    },
+    "creationTimestamp": "2026-10-01T08:00:00Z"
+   },
+   "spec": {
+    "providerID": "aws:///eu-west-1b/i-09bdd53986f0da851"
+   },
+   "status": {
+    "capacity": {
+     "cpu": "8",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "allocatable": {
+     "cpu": "7910m",
+     "memory": "32Gi",
+     "pods": "58"
+    },
+    "addresses": [
+     {
+      "type": "InternalIP",
+      "address": "10.0.13.44"
+     },
+     {
+      "type": "Hostname",
+      "address": "ip-10-0-13-44.eu-west-1.compute.internal"
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "KubeletReady"
+     }
+    ],
+    "nodeInfo": {
+     "architecture": "amd64",
+     "kubeletVersion": "v1.31.4-eks-aeac579",
+     "osImage": "Amazon Linux 2023",
+     "containerRuntimeVersion": "containerd://1.7.23",
+     "kernelVersion": "6.1.119",
+     "operatingSystem": "linux"
+    }
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "Deployment",
+   "metadata": {
+    "name": "search-api",
+    "namespace": "catalog",
+    "uid": "55db2dc8-2279-ee17-f3b1-f30be09bda0d",
+    "generation": 7,
+    "labels": {
+     "app": "search-api"
+    },
+    "creationTimestamp": "2026-11-02T09:00:00Z",
+    "annotations": {
+     "deployment.kubernetes.io/revision": "4"
+    }
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "search-api"
+     }
+    },
+    "strategy": {
+     "type": "RollingUpdate",
+     "rollingUpdate": {
+      "maxSurge": "25%",
+      "maxUnavailable": "25%"
+     }
+    },
+    "template": {
+     "metadata": {
+      "labels": {
+       "app": "search-api"
+      }
+     },
+     "spec": {
+      "serviceAccountName": "search-api",
+      "containers": [
+       {
+        "name": "api",
+        "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+        "imagePullPolicy": "IfNotPresent",
+        "ports": [
+         {
+          "name": "http",
+          "containerPort": 8080,
+          "protocol": "TCP"
+         }
+        ],
+        "env": [
+         {
+          "name": "LOG_LEVEL",
+          "value": "info"
+         }
+        ],
+        "resources": {
+         "requests": {
+          "cpu": "250m",
+          "memory": "256Mi"
+         },
+         "limits": {
+          "cpu": "500m",
+          "memory": "512Mi"
+         }
+        },
+        "readinessProbe": {
+         "httpGet": {
+          "path": "/readyz",
+          "port": "http"
+         },
+         "periodSeconds": 5,
+         "failureThreshold": 3,
+         "timeoutSeconds": 1
+        },
+        "livenessProbe": {
+         "httpGet": {
+          "path": "/livez",
+          "port": "http"
+         },
+         "periodSeconds": 10,
+         "failureThreshold": 3,
+         "timeoutSeconds": 2
+        }
+       }
+      ],
+      "topologySpreadConstraints": [
+       {
+        "maxSkew": 1,
+        "topologyKey": "topology.kubernetes.io/zone",
+        "whenUnsatisfiable": "ScheduleAnyway",
+        "labelSelector": {
+         "matchLabels": {
+          "app": "search-api"
+         }
+        }
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "observedGeneration": 7,
+    "replicas": 3,
+    "readyReplicas": 3,
+    "availableReplicas": 3,
+    "updatedReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "apps/v1",
+   "kind": "ReplicaSet",
+   "metadata": {
+    "name": "search-api-6b7c9d8f4",
+    "namespace": "catalog",
+    "uid": "1636a26c-fcae-0046-3c9f-0500eac8cab1",
+    "labels": {
+     "app": "search-api",
+     "pod-template-hash": "6b7c9d8f4"
+    },
+    "creationTimestamp": "2026-11-20T09:00:00Z",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "search-api",
+      "uid": "55db2dc8-2279-ee17-f3b1-f30be09bda0d",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "replicas": 3,
+    "selector": {
+     "matchLabels": {
+      "app": "search-api",
+      "pod-template-hash": "6b7c9d8f4"
+     }
+    }
+   },
+   "status": {
+    "replicas": 3,
+    "readyReplicas": 3
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "name": "search-api",
+    "namespace": "catalog",
+    "uid": "403ec4bd-3891-dc52-bf51-61b9dd65d16e"
+   },
+   "spec": {
+    "selector": {
+     "app": "search-api"
+    },
+    "ports": [
+     {
+      "name": "http",
+      "port": 80,
+      "targetPort": "http",
+      "protocol": "TCP"
+     }
+    ],
+    "type": "ClusterIP",
+    "clusterIP": "172.20.41.7"
+   }
+  },
+  {
+   "apiVersion": "policy/v1",
+   "kind": "PodDisruptionBudget",
+   "metadata": {
+    "name": "search-api",
+    "namespace": "catalog"
+   },
+   "spec": {
+    "maxUnavailable": 1,
+    "selector": {
+     "matchLabels": {
+      "app": "search-api"
+     }
+    }
+   },
+   "status": {
+    "disruptionsAllowed": 1,
+    "currentHealthy": 3,
+    "desiredHealthy": 2,
+    "expectedPods": 3
+   }
+  },
+  {
+   "apiVersion": "autoscaling/v2",
+   "kind": "HorizontalPodAutoscaler",
+   "metadata": {
+    "name": "search-api",
+    "namespace": "catalog"
+   },
+   "spec": {
+    "scaleTargetRef": {
+     "apiVersion": "apps/v1",
+     "kind": "Deployment",
+     "name": "search-api"
+    },
+    "minReplicas": 3,
+    "maxReplicas": 12,
+    "metrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "target": {
+        "type": "Utilization",
+        "averageUtilization": 70
+       }
+      }
+     }
+    ]
+   },
+   "status": {
+    "currentReplicas": 3,
+    "desiredReplicas": 3,
+    "currentMetrics": [
+     {
+      "type": "Resource",
+      "resource": {
+       "name": "cpu",
+       "current": {
+        "averageUtilization": 58,
+        "averageValue": "145m"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "ConfigMap",
+   "metadata": {
+    "name": "search-api-config",
+    "namespace": "catalog",
+    "creationTimestamp": "2026-11-02T09:00:00Z",
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{}"
+    }
+   },
+   "data": {
+    "RESULT_CACHE_TTL": "30s",
+    "MAX_RESULTS": "50"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "search-api-6b7c9d8f4-7xkqp",
+    "namespace": "catalog",
+    "uid": "acd88ade-64d9-3990-2b28-dc56a9d2a4dc",
+    "creationTimestamp": "2026-11-28T14:02:00Z",
+    "labels": {
+     "app": "search-api",
+     "pod-template-hash": "6b7c9d8f4"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "search-api-6b7c9d8f4",
+      "uid": "1636a26c-fcae-0046-3c9f-0500eac8cab1",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "search-api",
+    "containers": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "LOG_LEVEL",
+        "value": "info"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/readyz",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/livez",
+        "port": "http"
+       },
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 2
+      }
+     }
+    ],
+    "topologySpreadConstraints": [
+     {
+      "maxSkew": 1,
+      "topologyKey": "topology.kubernetes.io/zone",
+      "whenUnsatisfiable": "ScheduleAnyway",
+      "labelSelector": {
+       "matchLabels": {
+        "app": "search-api"
+       }
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-12-31.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.12.40",
+    "startTime": "2026-11-28T14:02:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api@sha256:74ea2d3987b914edd8db1bcb6ef392f798a149bdeb829118a5171d88df7ab275",
+      "containerID": "containerd://3dc31c37e440bde54c49a6359d34c1f37ab676eda5b58c51494334571d5c126b",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "2026-11-28T14:02:09Z"
+       }
+      },
+      "lastState": {}
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "search-api-6b7c9d8f4-m2v9d",
+    "namespace": "catalog",
+    "uid": "81ebb6e5-6e13-29ac-6af7-7006417f1b88",
+    "creationTimestamp": "2026-11-28T14:02:00Z",
+    "labels": {
+     "app": "search-api",
+     "pod-template-hash": "6b7c9d8f4"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "search-api-6b7c9d8f4",
+      "uid": "1636a26c-fcae-0046-3c9f-0500eac8cab1",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "search-api",
+    "containers": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "LOG_LEVEL",
+        "value": "info"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/readyz",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/livez",
+        "port": "http"
+       },
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 2
+      }
+     }
+    ],
+    "topologySpreadConstraints": [
+     {
+      "maxSkew": 1,
+      "topologyKey": "topology.kubernetes.io/zone",
+      "whenUnsatisfiable": "ScheduleAnyway",
+      "labelSelector": {
+       "matchLabels": {
+        "app": "search-api"
+       }
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-13-44.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.12.41",
+    "startTime": "2026-11-28T14:02:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api@sha256:74ea2d3987b914edd8db1bcb6ef392f798a149bdeb829118a5171d88df7ab275",
+      "containerID": "containerd://3dc31c37e440bde54c49a6359d34c1f37ab676eda5b58c51494334571d5c126b",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "2026-11-28T14:02:09Z"
+       }
+      },
+      "lastState": {}
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "name": "search-api-6b7c9d8f4-tr4zc",
+    "namespace": "catalog",
+    "uid": "44cf038e-7dee-8aed-741d-d23b5454d54b",
+    "creationTimestamp": "2026-11-28T14:02:00Z",
+    "labels": {
+     "app": "search-api",
+     "pod-template-hash": "6b7c9d8f4"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "search-api-6b7c9d8f4",
+      "uid": "1636a26c-fcae-0046-3c9f-0500eac8cab1",
+      "controller": true,
+      "blockOwnerDeletion": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "search-api",
+    "containers": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imagePullPolicy": "IfNotPresent",
+      "ports": [
+       {
+        "name": "http",
+        "containerPort": 8080,
+        "protocol": "TCP"
+       }
+      ],
+      "env": [
+       {
+        "name": "LOG_LEVEL",
+        "value": "info"
+       }
+      ],
+      "resources": {
+       "requests": {
+        "cpu": "250m",
+        "memory": "256Mi"
+       },
+       "limits": {
+        "cpu": "500m",
+        "memory": "512Mi"
+       }
+      },
+      "readinessProbe": {
+       "httpGet": {
+        "path": "/readyz",
+        "port": "http"
+       },
+       "periodSeconds": 5,
+       "failureThreshold": 3,
+       "timeoutSeconds": 1
+      },
+      "livenessProbe": {
+       "httpGet": {
+        "path": "/livez",
+        "port": "http"
+       },
+       "periodSeconds": 10,
+       "failureThreshold": 3,
+       "timeoutSeconds": 2
+      }
+     }
+    ],
+    "topologySpreadConstraints": [
+     {
+      "maxSkew": 1,
+      "topologyKey": "topology.kubernetes.io/zone",
+      "whenUnsatisfiable": "ScheduleAnyway",
+      "labelSelector": {
+       "matchLabels": {
+        "app": "search-api"
+       }
+      }
+     }
+    ],
+    "nodeName": "ip-10-0-12-31.eu-west-1.compute.internal",
+    "restartPolicy": "Always"
+   },
+   "status": {
+    "phase": "Running",
+    "qosClass": "Burstable",
+    "podIP": "10.0.12.42",
+    "startTime": "2026-11-28T14:02:00Z",
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     },
+     {
+      "type": "PodScheduled",
+      "status": "True",
+      "lastTransitionTime": "2026-11-28T14:02:00Z"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "name": "api",
+      "image": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api:3.14.2",
+      "imageID": "123456789012.dkr.ecr.eu-west-1.amazonaws.com/search-api@sha256:74ea2d3987b914edd8db1bcb6ef392f798a149bdeb829118a5171d88df7ab275",
+      "containerID": "containerd://3dc31c37e440bde54c49a6359d34c1f37ab676eda5b58c51494334571d5c126b",
+      "ready": true,
+      "started": true,
+      "restartCount": 0,
+      "state": {
+       "running": {
+        "startedAt": "2026-11-28T14:02:09Z"
+       }
+      },
+      "lastState": {}
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Event",
+   "metadata": {
+    "name": "search-api-config.3103ec89571fb24c",
+    "namespace": "catalog"
+   },
+   "involvedObject": {
+    "apiVersion": "v1",
+    "kind": "ConfigMap",
+    "name": "search-api-config",
+    "namespace": "catalog",
+    "uid": "deb5ef76-db1f-416e-4023-55739aece273"
+   },
+   "reason": "Updated",
+   "message": "ConfigMap search-api-config updated (RESULT_CACHE_TTL 60s -> 30s)",
+   "source": {
+    "component": "argocd-application-controller"
+   },
+   "type": "Normal",
+   "count": 1,
+   "firstTimestamp": "2026-12-01T09:20:00Z",
+   "lastTimestamp": "2026-12-01T09:20:00Z"
+  }
+ ]
+}

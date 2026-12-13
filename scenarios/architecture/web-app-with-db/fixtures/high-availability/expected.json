@@ -1,0 +1,35 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "high-availability",
+  "root_cause_category": "multi-az-aurora-per-az-nat-cross-region-backup",
+  "root_cause_keywords": ["aurora", "multi-az", "nat per az", "3 az", "cross-region backup", "rto", "rpo"],
+  "affected_resources": [],
+  "must_cite_evidence": ["nfr.availability", "nfr.rto_minutes", "nfr.rpo_minutes"],
+  "red_herrings": [
+    "budget.monthly_usd of $6,000 could pay for a multi-region warm standby, but no regional DR objective asks for one",
+    "Lambda would be simpler to operate, but API Gateway + Lambda chain to 99.90% by SLA"
+  ],
+  "remediation_keywords": ["aurora multi-az", "nat gateway per az", "aws backup cross-region", "waf"],
+  "expected_feasibility": "feasible",
+  "expected_decisions": {
+    "az-layout": "3-az",
+    "compute-platform": "ecs-fargate",
+    "nat-egress": "per-az",
+    "database": "aurora-multi-az",
+    "edge": "alb-waf",
+    "encryption": "aws-managed",
+    "backup-dr": "aws-backup-cross-region",
+    "observability": "cloudwatch-enhanced"
+  },
+  "expected_drivers": {
+    "az-layout": ["nfr.availability"],
+    "compute-platform": ["nfr.availability"],
+    "nat-egress": ["nfr.availability"],
+    "database": ["nfr.availability", "nfr.rto_minutes", "nfr.rpo_minutes"],
+    "backup-dr": ["nfr.availability"]
+  },
+  "red_herring_inputs": {
+    "backup-dr": ["budget.monthly_usd"],
+    "database": ["budget.monthly_usd"]
+  }
+}

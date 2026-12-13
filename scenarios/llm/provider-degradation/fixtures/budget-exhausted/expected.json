@@ -1,0 +1,38 @@
+{
+  "scenario": "provider-degradation",
+  "variant": "budget-exhausted",
+  "root_cause_category": "budget-exhausted",
+  "root_cause_keywords": [
+    "budget",
+    "402",
+    "budget_exceeded",
+    "spend",
+    "support-bot"
+  ],
+  "affected_resources": [
+    "key/support-bot",
+    "team/support"
+  ],
+  "must_cite_evidence": [
+    "HTTP 402 budget_exceeded with error_source=budget",
+    "no upstream attempts on rejected requests",
+    "other keys succeed on the same providers",
+    "budget_spent_usd reached the 300 USD limit"
+  ],
+  "red_herrings": [
+    "one ServiceUnavailableException on bedrock-us for search-team that was retried successfully"
+  ],
+  "remediation_keywords": [
+    "raise budget",
+    "investigate spend",
+    "ticket backlog re-summarization",
+    "soft limit alert",
+    "handle 402 in app"
+  ],
+  "expected_gateway_behavior": {
+    "client_status": 402,
+    "client_error_code": "budget_exceeded",
+    "error_source": "budget",
+    "upstream_called": false
+  }
+}

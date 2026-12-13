@@ -1,0 +1,29 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "spiky-event-traffic",
+  "root_cause_category": "lambda-aurora-serverless-v2",
+  "root_cause_keywords": ["lambda", "api gateway", "aurora serverless v2", "rds proxy", "spiky", "scale to zero"],
+  "affected_resources": [],
+  "must_cite_evidence": ["workloads.traffic.shape", "workloads.traffic.peak_rps", "data_stores.engine"],
+  "red_herrings": [
+    "nfr.availability 99.9% is met by any of the platforms; it does not decide Lambda vs containers here",
+    "DynamoDB would be cheaper for key-value access, but the application is written against Postgres"
+  ],
+  "remediation_keywords": ["lambda", "api gateway http api", "aurora serverless v2", "rds proxy", "sqs event source"],
+  "expected_feasibility": "feasible",
+  "expected_decisions": {
+    "compute-platform": "lambda",
+    "database": "aurora-serverless-v2",
+    "edge": "api-gateway-http",
+    "async-jobs": "sqs-with-dlq",
+    "encryption": "aws-managed"
+  },
+  "expected_drivers": {
+    "compute-platform": ["workloads.traffic.shape", "workloads.traffic.peak_rps"],
+    "database": ["workloads.traffic.shape", "data_stores.engine"]
+  },
+  "red_herring_inputs": {
+    "compute-platform": ["nfr.availability", "budget.monthly_usd"],
+    "database": ["budget.monthly_usd"]
+  }
+}

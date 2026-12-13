@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "s3-public-via-policy",
+  "root_cause_category": "s3-public-bucket-policy",
+  "root_cause_keywords": ["bucket policy", "Principal", "*", "block public access"],
+  "affected_resources": ["aws_s3_bucket.assets"],
+  "must_cite_evidence": ["Principal", "PublicReadGetObject", "aws_s3_bucket_policy.assets"],
+  "red_herrings": [
+    "aws_s3_bucket.reports has a Principal {\"AWS\": \"*\"} statement, but it is scoped by aws:SourceVpce and Block Public Access is fully on",
+    "Both buckets carry a Deny statement with Principal \"*\" (DenyInsecureTransport); Deny statements never make a bucket public"
+  ],
+  "remediation_keywords": ["remove public statement", "block public access", "cloudfront", "origin access control"],
+  "detected_by": {"guardrail": "aws-s3-public-bucket"}
+}

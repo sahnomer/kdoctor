@@ -1,0 +1,29 @@
+{
+  "scenario": "service-unreachable",
+  "variant": "no-ready-endpoints",
+  "root_cause_category": "no-ready-endpoints",
+  "root_cause_keywords": [
+    "readiness",
+    "notready",
+    "endpoints",
+    "503"
+  ],
+  "affected_resources": [
+    "service/payments-api"
+  ],
+  "must_cite_evidence": [
+    "Readiness probe failed: HTTP probe failed with statuscode: 503",
+    "Endpoints only has notReadyAddresses",
+    "pods Ready=False"
+  ],
+  "red_herrings": [
+    "node/ip-10-0-21-8.eu-west-1.compute.internal was cordoned for an AMI upgrade",
+    "HPA reports ScalingLimited (at minReplicas)",
+    "containers are Running with zero restarts"
+  ],
+  "remediation_keywords": [
+    "readiness",
+    "probe",
+    "dependency"
+  ]
+}

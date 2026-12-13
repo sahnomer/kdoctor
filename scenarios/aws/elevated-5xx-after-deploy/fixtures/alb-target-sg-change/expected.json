@@ -1,0 +1,33 @@
+{
+  "scenario": "elevated-5xx-after-deploy",
+  "variant": "alb-target-sg-change",
+  "root_cause_category": "security-group-misconfiguration",
+  "root_cause_keywords": [
+    "RevokeSecurityGroupIngress",
+    "8080",
+    "sg-0f9e8d7c6b5a40321",
+    "terraform-ci",
+    "Target.Timeout"
+  ],
+  "affected_resources": [
+    "security-group/sg-0f9e8d7c6b5a40321",
+    "targetgroup/k8s-shop-ordersap-6c1e4a2f9b",
+    "ingress/orders-api"
+  ],
+  "must_cite_evidence": [
+    "RevokeSecurityGroupIngress tcp 8080 by terraform-ci",
+    "all targets unhealthy with Target.Timeout",
+    "HTTPCode_ELB_504_Count rose, Target_5XX flat",
+    "no errors in orders-api logs"
+  ],
+  "red_herrings": [
+    "orders-api deploy of image 2.7.4 (revision 13)",
+    "orders-api pod restart from inventory-svc warmup failure during rollout"
+  ],
+  "remediation_keywords": [
+    "restore 8080 ingress rule",
+    "revert terraform change",
+    "review security group changes",
+    "alert on UnHealthyHostCount"
+  ]
+}

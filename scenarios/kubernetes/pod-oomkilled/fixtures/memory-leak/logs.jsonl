@@ -1,0 +1,6 @@
+{"ts":"2026-12-01T10:02:12Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"server listening on :8080"}
+{"ts":"2026-12-01T10:15:40Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"price cache size=48211 entries"}
+{"ts":"2026-12-01T10:28:02Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"price cache size=97730 entries"}
+{"ts":"2026-12-01T10:39:51Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"warn","message":"gc pause 812ms, heap 498MB"}
+{"ts":"2026-12-01T10:41:50Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"price cache size=151004 entries"}
+{"ts":"2026-12-01T10:42:20Z","source":"shop/checkout-api-7c9f8d6b5-x2k4p/app","level":"info","message":"server listening on :8080"}

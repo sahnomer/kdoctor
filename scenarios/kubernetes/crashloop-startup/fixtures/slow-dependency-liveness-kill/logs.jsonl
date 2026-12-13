@@ -1,0 +1,7 @@
+{"ts":"2026-12-01T09:20:00.000Z","source":"orders/orders-api-58d7c6b9f4-b2kfx/app","level":"info","message":"postgres pool: 4/4 connections established (0.9s); http server listening on :8080"}
+{"ts":"2026-12-01T09:34:10.402Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"info","message":"orders-api 2.6.0 starting"}
+{"ts":"2026-12-01T09:34:10.455Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"info","message":"initialising postgres pool host=orders-db.cluster-abc123.eu-west-1.rds.example.com size=20 auth=iam sslmode=verify-full (eager connect)"}
+{"ts":"2026-12-01T09:34:21.630Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"info","message":"postgres pool: 5/20 connections established (11.2s, avg 2.2s per connection: iam token + tls handshake)"}
+{"ts":"2026-12-01T09:34:32.871Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"info","message":"postgres pool: 10/20 connections established (22.4s)"}
+{"ts":"2026-12-01T09:34:44.190Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"info","message":"postgres pool: 15/20 connections established (33.7s)"}
+{"ts":"2026-12-01T09:34:50.982Z","source":"orders/orders-api-6c4f9b7d8-9vkqz/app","level":"warn","message":"received SIGTERM during startup (http server not started yet); exiting"}

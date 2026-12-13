@@ -1,0 +1,34 @@
+# A platform team that already runs Kubernetes, seven services.
+schema_version: 1
+project: market
+request: A public web API with a Postgres database and background jobs
+region: us-west-2
+workloads:
+  - { name: api, type: container-service, cpu: 1, memory_mb: 2048, exposure: public, traffic: { shape: steady, rps: 200, peak_rps: 600 } }
+  - { name: web-bff, type: container-service, cpu: 0.5, memory_mb: 1024, exposure: public, traffic: { shape: steady, rps: 150, peak_rps: 450 } }
+  - { name: catalog, type: container-service, cpu: 0.5, memory_mb: 1024, traffic: { shape: steady, rps: 120, peak_rps: 360 } }
+  - { name: search, type: container-service, cpu: 1, memory_mb: 4096, traffic: { shape: steady, rps: 80, peak_rps: 240 } }
+  - { name: notify, type: container-service, cpu: 0.25, memory_mb: 512, traffic: { shape: steady, rps: 20, peak_rps: 60 } }
+  - { name: jobs, type: worker, cpu: 0.5, memory_mb: 1024, traffic: { shape: steady, rps: 10, peak_rps: 40 }, max_duration_seconds: 300 }
+  - { name: reports, type: batch, cpu: 1, memory_mb: 2048, traffic: { shape: scheduled }, max_duration_seconds: 1800 }
+data_stores:
+  - { name: main, engine: postgres, size_gb: 150, read_ratio: 0.8 }
+nfr:
+  availability: 99.9
+  rto_minutes: 60
+  rpo_minutes: 5
+  # Red herring for the platform choice: SOC 2 drives audit controls, not EKS vs ECS.
+  compliance: soc2
+budget:
+  monthly_usd: 8000
+environments:
+  - { name: dev, cidr: 10.70.0.0/16, availability: 99.5, compliance: none, monthly_budget_usd: 1500, traffic_scale: 0.05 }
+  - { name: staging, cidr: 10.75.0.0/16, monthly_budget_usd: 3000, traffic_scale: 0.2 }
+  - { name: prod, cidr: 10.80.0.0/16 }
+org:
+  name: acme
+  mandatory_tags: { CostCenter: "5001", Owner: marketplace-platform }
+  github_repository: acme/market-infra
+team:
+  runs_kubernetes: true
+  size: 8

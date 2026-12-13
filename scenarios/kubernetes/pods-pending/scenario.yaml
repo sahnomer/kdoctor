@@ -1,0 +1,56 @@
+id: pods-pending
+title: Pods stuck in Pending
+category: kubernetes
+severity: high
+symptoms:
+  - New pods stay in Pending for minutes; Deployment/StatefulSet has unavailable replicas
+  - Rollout or scale-up does not complete
+  - No application logs from the new pods (containers never started)
+tags: [scheduling, pending, eks, vpc-cni, ebs, autoscaling]
+consumers: [kdoctor, sre-agent, chaos-lab]
+variants:
+  - id: insufficient-cpu
+    summary: The cluster has no room for the pods' CPU requests and the node group is already at its maximum size
+    root_cause: report-worker requests 1500m CPU per replica; every node already has ~1.8 of 1.93 allocatable cores requested and the cluster-autoscaler node group is at max size (3)
+    distinguishing_evidence:
+      - 'FailedScheduling says "0/3 nodes are available: 3 Insufficient cpu"'
+      - Pods have no nodeName (never scheduled)
+      - cluster-autoscaler NotTriggerScaleUp with "max node group size reached"
+      - Node CPU utilisation is low (~20%) - the limit is requests, not usage
+    remediation:
+      - Right-size CPU requests to observed usage (VPA recommendations), or raise the node group max size
+      - Consider Karpenter / larger instance types for bursty batch workers
+    live_inject: inject/insufficient-cpu/
+  - id: vpc-cni-ip-exhaustion
+    summary: Pods are scheduled but cannot start because the VPC CNI cannot assign an IP address (subnet exhausted)
+    root_cause: The node subnets (/24 per AZ) ran out of free IPs after a batch scale-up; aws-node warm ENI pools hold the rest, so new pods get no IP
+    distinguishing_evidence:
+      - Pods HAVE a nodeName (scheduling succeeded) and sit in ContainerCreating
+      - FailedCreatePodSandBox with "failed to assign an IP address to container"
+      - ipamd logs InsufficientFreeAddressesInSubnet; DescribeSubnets shows AvailableIpAddressCount 0
+    remediation:
+      - Add secondary CIDR / larger subnets (custom networking), enable prefix delegation
+      - Tune WARM_ENI_TARGET / WARM_IP_TARGET / MINIMUM_IP_TARGET so nodes do not hoard IPs
+    live_inject: eks-only   # needs the AWS VPC CNI; manifests in inject/vpc-cni-ip-exhaustion/
+  - id: taint-selector-mismatch
+    summary: The pod can only go to the GPU node pool, but it does not tolerate that pool's taint
+    root_cause: A Helm chart refactor dropped the tolerations block; the pod still has nodeSelector workload=gpu but no toleration for nvidia.com/gpu=true:NoSchedule
+    distinguishing_evidence:
+      - 'FailedScheduling lists "untolerated taint {nvidia.com/gpu: true}" and "didn''t match Pod''s node affinity/selector"'
+      - Pod spec has nodeSelector workload=gpu and no tolerations; the only node with that label carries the taint
+      - Plenty of free CPU/memory on the cluster (not a capacity problem)
+    remediation:
+      - Restore the toleration for nvidia.com/gpu (or use a ResourceClass / nvidia.com/gpu resource request which adds it via ExtendedResourceToleration)
+      - Add a chart test asserting tolerations render for GPU workloads
+    live_inject: inject/taint-selector-mismatch/
+  - id: pvc-az-mismatch
+    summary: A StatefulSet pod's EBS volume lives in an AZ where there are no longer any nodes
+    root_cause: The PV for data-postgres-0 is pinned to eu-west-1a (EBS is zonal), but after a node group change all nodes are in eu-west-1b/1c
+    distinguishing_evidence:
+      - 'FailedScheduling says "volume node affinity conflict"'
+      - PV nodeAffinity requires topology.ebs.csi.aws.com/zone=eu-west-1a; no Ready node has that zone label
+      - DescribeVolumes shows the volume in eu-west-1a
+    remediation:
+      - Bring capacity back in eu-west-1a (node group per AZ), or snapshot and restore the volume in a populated AZ
+      - Keep one node group per AZ (or Karpenter with zonal awareness) wherever stateful volumes live; never drop an AZ without migrating its volumes
+    live_inject: inject/pvc-az-mismatch/

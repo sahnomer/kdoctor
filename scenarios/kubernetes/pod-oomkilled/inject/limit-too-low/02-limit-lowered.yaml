@@ -1,0 +1,53 @@
+# Variant limit-too-low, step 2 of 2: a Helm values change "tunes" the memory limit from
+# 512Mi down to 128Mi, below the ~180Mi working set. The new ReplicaSet's pod is
+# OOMKilled seconds after every start (memory plateaus at the limit instead of growing),
+# while the rolling update keeps the old 512Mi pod serving: the rollout stalls with one
+# healthy old pod and one crash-looping new pod, exactly like the fixture.
+# Time to symptom: first OOMKill within ~10 s of the rollout, 2 restarts in ~1 min
+# (CrashLoopBackOff 10s, 20s, ...). --speed does not change this step.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-api
+  labels:
+    app: checkout-api
+  annotations:
+    kubernetes.io/change-cause: "helm upgrade checkout-api 4.3.0: resources.limits.memory 512Mi -> 128Mi"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout-api
+  template:
+    metadata:
+      labels:
+        app: checkout-api
+    spec:
+      containers:
+        - name: app
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: checkout-api
+            - name: FAULTY_BASELINE_MEMORY_MB
+              value: "180"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5

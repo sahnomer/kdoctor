@@ -1,0 +1,5 @@
+{"ts": "2026-12-01T09:58:02Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "payments-api listening on :3000"}
+{"ts": "2026-12-01T10:02:11Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "warn", "message": "slow query: SELECT * FROM charges WHERE status='pending' took 1840ms"}
+{"ts": "2026-12-01T10:05:40Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: connect: connection refused", "trace_id": "4bf92f3577b34da6"}
+{"ts": "2026-12-01T10:05:41Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "checkout failed for order 88213: payment service unavailable (retries exhausted)"}
+{"ts": "2026-12-01T10:06:12Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: connect: connection refused", "trace_id": "a3ce929d0e0e4736"}

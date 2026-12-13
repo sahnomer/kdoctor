@@ -1,0 +1,38 @@
+{
+  "scenario": "provider-degradation",
+  "variant": "latency-spike",
+  "root_cause_category": "upstream-provider-latency",
+  "root_cause_keywords": [
+    "time to first token",
+    "ttft",
+    "latency",
+    "bedrock",
+    "degraded"
+  ],
+  "affected_resources": [
+    "provider/bedrock-us",
+    "model/global.anthropic.claude-haiku-5-5",
+    "route/fast"
+  ],
+  "must_cite_evidence": [
+    "ttft_ms jumped from ~0.6s to ~7s on bedrock-us only",
+    "all requests still return 200 (no errors)",
+    "input tokens per request unchanged",
+    "anthropic TTFT normal"
+  ],
+  "red_herrings": [
+    "support-web v2.31.0 deploy at 10:55 (frontend copy changes)"
+  ],
+  "remediation_keywords": [
+    "lower first_token_timeout_ms",
+    "latency-based routing",
+    "fail over",
+    "AWS Health",
+    "cross-region inference profile"
+  ],
+  "expected_gateway_behavior": {
+    "client_errors": 0,
+    "fallback_on_first_token_timeout": true,
+    "ttft_histogram_records_spike": true
+  }
+}

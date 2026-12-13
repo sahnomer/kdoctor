@@ -1,0 +1,33 @@
+{
+  "scenario": "elevated-5xx-after-deploy",
+  "variant": "dynamodb-throttling",
+  "root_cause_category": "dependency-throttling",
+  "root_cause_keywords": [
+    "ProvisionedThroughputExceededException",
+    "throttling",
+    "orders-reindex",
+    "Scan",
+    "provisioned capacity"
+  ],
+  "affected_resources": [
+    "dynamodb-table/orders",
+    "cronjob/orders-reindex",
+    "job/orders-reindex-29935320",
+    "deployment/orders-api"
+  ],
+  "must_cite_evidence": [
+    "ProvisionedThroughputExceededException in orders-api logs",
+    "ReadThrottleEvents spike on orders table",
+    "orders-reindex job scanning table orders",
+    "ConsumedReadCapacityUnits at provisioned 400 RCU"
+  ],
+  "red_herrings": [
+    "orders-api deploy of image 2.7.4 (revision 13)"
+  ],
+  "remediation_keywords": [
+    "reschedule reindex job",
+    "rate-limit Scan",
+    "on-demand",
+    "backoff with jitter"
+  ]
+}

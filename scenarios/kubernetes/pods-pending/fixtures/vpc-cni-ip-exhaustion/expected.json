@@ -1,0 +1,10 @@
+{
+  "scenario": "pods-pending",
+  "variant": "vpc-cni-ip-exhaustion",
+  "root_cause_category": "vpc-cni-subnet-ip-exhaustion",
+  "root_cause_keywords": ["ip", "subnet", "vpc cni", "aws-node", "ipamd", "InsufficientFreeAddressesInSubnet", "eni"],
+  "affected_resources": ["deployment/ingest-worker", "daemonset/aws-node"],
+  "must_cite_evidence": ["pods are scheduled (nodeName set) but stuck in ContainerCreating", "FailedCreatePodSandBox: failed to assign an IP address to container", "InsufficientFreeAddressesInSubnet", "AvailableIpAddressCount 0 in subnet 10.0.32.0/24"],
+  "red_herrings": ["aws-node add-on upgraded to v1.19.0 two hours earlier", "KEDA scaled the deployment from 20 to 60 (the trigger, not the root cause)"],
+  "remediation_keywords": ["prefix delegation", "secondary cidr", "custom networking", "larger subnets", "warm_ip_target", "minimum_ip_target"]
+}

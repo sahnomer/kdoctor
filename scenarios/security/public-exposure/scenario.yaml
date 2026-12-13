@@ -1,0 +1,69 @@
+id: public-exposure
+title: Resource exposed to the internet
+category: security
+severity: critical
+symptoms:
+  - Security scanner / GuardDuty / Security Hub reports a resource reachable from the internet
+  - Unexpected traffic or access from unknown public IPs in VPC Flow Logs, S3 server access logs or CloudTrail data events
+  - Compliance check fails (CIS AWS 2.1.4, 2.3.3, 5.2, 1.16)
+tags: [s3, security-group, rds, iam, block-public-access, compliance]
+consumers: [guardrail, sre-agent]
+variants:
+  - id: s3-public-via-policy
+    summary: A bucket is public because its bucket policy grants Principal "*" s3:GetObject, and its bucket-level Block Public Access was switched off to allow it
+    root_cause: aws_s3_bucket_policy.assets allows Principal "*" without a scoping condition; aws_s3_bucket_public_access_block.assets sets all four flags to false
+    distinguishing_evidence:
+      - Policy statement PublicReadGetObject has Effect Allow, Principal "*" and no aws:SourceVpce / aws:SourceIp / aws:PrincipalOrgID condition
+      - ObjectOwnership is BucketOwnerEnforced, so ACLs cannot be the path
+      - RestrictPublicBuckets and BlockPublicPolicy are false at bucket level (account level not managed in this plan)
+    remediation:
+      - Remove the public statement and serve content through CloudFront with Origin Access Control
+      - Re-enable all four Block Public Access flags on the bucket and at account level
+  - id: s3-public-via-disabled-pab
+    summary: A legacy bucket with a public-read ACL becomes public because account-level Block Public Access was disabled and the bucket never had its own block
+    root_cause: s3control PublicAccessBlock is all false (disabled during a migration) and acme-legacy-exports has no bucket-level block, so its AllUsers READ grant takes effect
+    distinguishing_evidence:
+      - GetBucketAcl shows a Group grant to http://acs.amazonaws.com/groups/global/AllUsers with READ
+      - GetPublicAccessBlock on the bucket returns NoSuchPublicAccessBlockConfiguration and the account-level block is all false
+      - ObjectOwnership is ObjectWriter, so ACLs are evaluated
+    remediation:
+      - Re-enable account-level Block Public Access (fixes every bucket at once)
+      - Remove the AllUsers grant and set ObjectOwnership to BucketOwnerEnforced
+  - id: ssh-open-to-world
+    summary: Port 22 is open to 0.0.0.0/0 through a direct security group rule on the bastion
+    root_cause: aws_security_group.bastion has an inline ingress rule tcp/22 from 0.0.0.0/0 added "temporarily" during an incident
+    distinguishing_evidence:
+      - The ingress rule lists 0.0.0.0/0 directly in cidr_blocks
+    remediation:
+      - Remove the rule and use SSM Session Manager or EC2 Instance Connect Endpoint
+  - id: ssh-open-via-broad-cidr
+    summary: Port 22 looks restricted but two /1 CIDRs together cover the whole IPv4 internet
+    root_cause: legacy-admin security group allows tcp/22 from 0.0.0.0/1 and 128.0.0.0/1, which a naive check for "0.0.0.0/0" misses
+    distinguishing_evidence:
+      - No rule contains 0.0.0.0/0 literally, but the aggregated ranges equal 0.0.0.0/0
+    remediation:
+      - Replace the ranges with the real office/VPN egress CIDRs, or remove SSH entirely in favour of SSM
+  - id: ssh-open-via-prefix-list
+    summary: Port 22 references a managed prefix list that someone extended with 0.0.0.0/0
+    root_cause: aws_ec2_managed_prefix_list.admin_ips contains a 0.0.0.0/0 entry ("temp contractor onboarding"); the jump host SSH rule references the list
+    distinguishing_evidence:
+      - The security group rule has no CIDR at all; the exposure is inside the referenced prefix list
+      - Other groups referencing the same prefix list are exposed too
+    remediation:
+      - Remove the 0.0.0.0/0 entry from the prefix list (fixes every group that references it)
+  - id: rds-publicly-accessible
+    summary: A PostgreSQL instance is publicly accessible and its security group admits 0.0.0.0/0 on 5432
+    root_cause: aws_db_instance.orders sets publicly_accessible = true in public subnets, and aws_security_group.orders_db allows 5432 from 0.0.0.0/0 for a BI vendor
+    distinguishing_evidence:
+      - publicly_accessible = true on the instance
+      - The attached security group allows tcp/5432 from 0.0.0.0/0, so the database is directly reachable
+    remediation:
+      - Set publicly_accessible = false and move to private subnets; give the BI vendor access through a VPN or a read replica behind PrivateLink
+  - id: iam-wildcard-admin
+    summary: The CI deploy role was given a customer-managed policy with Action "*" on Resource "*"
+    root_cause: Policy ci-deploy-policy default version v3 grants "*" on "*" and is attached to role github-actions-deploy
+    distinguishing_evidence:
+      - The default policy version (v3, updated 2026-11-28) contains Effect Allow, Action "*", Resource "*"; the previous version v2 was scoped to one bucket
+      - The policy is attached to a role assumable from GitHub Actions OIDC
+    remediation:
+      - Roll back to the scoped policy version and generate a least-privilege policy with IAM Access Analyzer

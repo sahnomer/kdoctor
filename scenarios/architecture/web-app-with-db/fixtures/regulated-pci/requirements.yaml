@@ -1,0 +1,43 @@
+# Card payments in the EU under PCI DSS.
+schema_version: 1
+project: pay
+request: A public web API with a Postgres database and background jobs
+region: eu-west-1
+workloads:
+  - name: api
+    type: container-service
+    cpu: 1
+    memory_mb: 2048
+    exposure: public
+    traffic: { shape: steady, rps: 80, peak_rps: 240 }
+    internet_egress: true  # calls the card network / acquirer API
+  - name: jobs
+    type: worker
+    cpu: 0.5
+    memory_mb: 1024
+    traffic: { shape: steady, rps: 2, peak_rps: 10 }
+    internet_egress: false
+    max_duration_seconds: 300
+data_stores:
+  - { name: main, engine: postgres, size_gb: 100, read_ratio: 0.7 }
+nfr:
+  availability: 99.9
+  rto_minutes: 60
+  rpo_minutes: 5
+  compliance: pci
+  data_residency: [eu-west-1, eu-central-1]
+budget:
+  monthly_usd: 3000
+environments:
+  - { name: dev, cidr: 10.30.0.0/16, account_id: "111122223333", compliance: none, availability: 99.5, monthly_budget_usd: 600, traffic_scale: 0.05 }
+  - { name: prod, cidr: 10.40.0.0/16, account_id: "444455556666" }
+org:
+  name: fintech
+  naming: "{org}-{env}-{project}-{component}"
+  accounts: multi
+  mandatory_tags: { CostCenter: "3001", DataClassification: cardholder, Owner: payments-team }
+  github_repository: fintech/pay-infra
+team:
+  # Red herring: the team knows Kubernetes, but two services do not justify a cluster.
+  runs_kubernetes: true
+  size: 5

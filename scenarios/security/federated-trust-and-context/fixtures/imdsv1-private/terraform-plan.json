@@ -1,0 +1,2222 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.0.0/16",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "tags": {
+              "Name": "batch"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_subnet.public_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.0.0/24",
+            "availability_zone": "eu-west-1a",
+            "map_public_ip_on_launch": true,
+            "tags": {
+              "Name": "batch-public-a"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_subnet.private_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "private_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.10.0/24",
+            "availability_zone": "eu-west-1a",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "batch-private-a"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_subnet.private_b",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "private_b",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "cidr_block": "10.20.11.0/24",
+            "availability_zone": "eu-west-1b",
+            "map_public_ip_on_launch": false,
+            "tags": {
+              "Name": "batch-private-b"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_internet_gateway.main",
+          "mode": "managed",
+          "type": "aws_internet_gateway",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "tags": {
+              "Name": "batch"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_eip.nat",
+          "mode": "managed",
+          "type": "aws_eip",
+          "name": "nat",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "domain": "vpc",
+            "tags": {
+              "Name": "batch-nat"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_nat_gateway.a",
+          "mode": "managed",
+          "type": "aws_nat_gateway",
+          "name": "a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "connectivity_type": "public",
+            "tags": {
+              "Name": "batch-nat-a"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "tags": {
+              "Name": "batch-public"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_route.public_default",
+          "mode": "managed",
+          "type": "aws_route",
+          "name": "public_default",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "destination_cidr_block": "0.0.0.0/0"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_route_table.private",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "private",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "route": [
+              {
+                "cidr_block": "0.0.0.0/0",
+                "ipv6_cidr_block": "",
+                "gateway_id": "",
+                "transit_gateway_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "batch-private"
+            }
+          },
+          "sensitive_values": {
+            "route": [
+              {}
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_route_table_association.public_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {},
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_route_table_association.private_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "private_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {},
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_route_table_association.private_b",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "private_b",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {},
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_security_group.internal_alb",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "internal_alb",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-internal-alb",
+            "description": "internal ALB (only reachable inside the VPC)",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "any source; ALB is internal",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "batch-internal-alb"
+            }
+          },
+          "sensitive_values": {
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_security_group.worker",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "description": "batch workers",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "10.20.0.0/16"
+                ],
+                "description": "VPC only",
+                "from_port": 8080,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 8080
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "Name": "batch-worker"
+            }
+          },
+          "sensitive_values": {
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_lb.internal",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "internal",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-internal",
+            "internal": true,
+            "load_balancer_type": "application",
+            "enable_deletion_protection": false,
+            "tags": {}
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_lb_target_group.worker",
+          "mode": "managed",
+          "type": "aws_lb_target_group",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "port": 8080,
+            "protocol": "HTTP",
+            "target_type": "instance"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_lb_listener.https",
+          "mode": "managed",
+          "type": "aws_lb_listener",
+          "name": "https",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "port": 443,
+            "protocol": "HTTPS",
+            "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+            "default_action": [
+              {
+                "type": "forward"
+              }
+            ]
+          },
+          "sensitive_values": {
+            "default_action": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "aws_iam_role.worker",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "path": "/",
+            "description": null,
+            "max_session_duration": 3600,
+            "force_detach_policies": false,
+            "permissions_boundary": null,
+            "tags": null,
+            "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_role_policy.worker",
+          "mode": "managed",
+          "type": "aws_iam_role_policy",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_iam_instance_profile.worker",
+          "mode": "managed",
+          "type": "aws_iam_instance_profile",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_launch_template.worker",
+          "mode": "managed",
+          "type": "aws_launch_template",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "image_id": "ami-0a1b2c3d4e5f67890",
+            "instance_type": "c6i.xlarge",
+            "update_default_version": true,
+            "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_tokens": "optional",
+                "http_put_response_hop_limit": 1,
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "tag_specifications": [
+              {
+                "resource_type": "instance",
+                "tags": {
+                  "Name": "batch-worker"
+                }
+              }
+            ],
+            "tags": {}
+          },
+          "sensitive_values": {
+            "metadata_options": [
+              {}
+            ],
+            "tag_specifications": [
+              {
+                "tags": {}
+              }
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_autoscaling_group.worker",
+          "mode": "managed",
+          "type": "aws_autoscaling_group",
+          "name": "worker",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "name": "batch-worker",
+            "min_size": 2,
+            "max_size": 20,
+            "desired_capacity": 2,
+            "health_check_type": "ELB",
+            "launch_template": [
+              {
+                "version": "$Latest"
+              }
+            ],
+            "mixed_instances_policy": [],
+            "load_balancers": []
+          },
+          "sensitive_values": {
+            "launch_template": [
+              {}
+            ],
+            "mixed_instances_policy": [],
+            "load_balancers": []
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_vpc.main",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_block": "10.20.0.0/16",
+          "enable_dns_hostnames": true,
+          "enable_dns_support": true,
+          "tags": {
+            "Name": "batch"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.public_a",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_block": "10.20.0.0/24",
+          "availability_zone": "eu-west-1a",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Name": "batch-public-a"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.private_a",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_block": "10.20.10.0/24",
+          "availability_zone": "eu-west-1a",
+          "map_public_ip_on_launch": false,
+          "tags": {
+            "Name": "batch-private-a"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.private_b",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "cidr_block": "10.20.11.0/24",
+          "availability_zone": "eu-west-1b",
+          "map_public_ip_on_launch": false,
+          "tags": {
+            "Name": "batch-private-b"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_internet_gateway.main",
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Name": "batch"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_eip.nat",
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "nat",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "domain": "vpc",
+          "tags": {
+            "Name": "batch-nat"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "public_ip": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_nat_gateway.a",
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "connectivity_type": "public",
+          "tags": {
+            "Name": "batch-nat-a"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "subnet_id": true,
+          "allocation_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route_table.public",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "tags": {
+            "Name": "batch-public"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true,
+          "route": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route.public_default",
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "public_default",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "destination_cidr_block": "0.0.0.0/0"
+        },
+        "after_unknown": {
+          "id": true,
+          "route_table_id": true,
+          "gateway_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_route_table.private",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "route": [
+            {
+              "cidr_block": "0.0.0.0/0",
+              "ipv6_cidr_block": "",
+              "gateway_id": "",
+              "transit_gateway_id": "",
+              "vpc_peering_connection_id": ""
+            }
+          ],
+          "tags": {
+            "Name": "batch-private"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true,
+          "route": [
+            {
+              "nat_gateway_id": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "route": [
+            {}
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route_table_association.public_a",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "id": true,
+          "subnet_id": true,
+          "route_table_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_route_table_association.private_a",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "id": true,
+          "subnet_id": true,
+          "route_table_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_route_table_association.private_b",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "id": true,
+          "subnet_id": true,
+          "route_table_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_security_group.internal_alb",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "internal_alb",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-internal-alb",
+          "description": "internal ALB (only reachable inside the VPC)",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "any source; ALB is internal",
+              "from_port": 443,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 443
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "Name": "batch-internal-alb"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true,
+          "ingress": [
+            {
+              "cidr_blocks": [
+                false
+              ]
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                false
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.worker",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "description": "batch workers",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "10.20.0.0/16"
+              ],
+              "description": "VPC only",
+              "from_port": 8080,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 8080
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "Name": "batch-worker"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true,
+          "ingress": [
+            {
+              "cidr_blocks": [
+                false
+              ]
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                false
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_lb.internal",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "internal",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-internal",
+          "internal": true,
+          "load_balancer_type": "application",
+          "enable_deletion_protection": false,
+          "tags": {}
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "dns_name": true,
+          "security_groups": true,
+          "subnets": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_lb_target_group.worker",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "port": 8080,
+          "protocol": "HTTP",
+          "target_type": "instance"
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_lb_listener.https",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "port": 443,
+          "protocol": "HTTPS",
+          "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "default_action": [
+            {
+              "type": "forward"
+            }
+          ]
+        },
+        "after_unknown": {
+          "id": true,
+          "arn": true,
+          "tags_all": true,
+          "owner_id": true,
+          "load_balancer_arn": true,
+          "default_action": [
+            {
+              "target_group_arn": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "default_action": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_iam_role.worker",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_date": true,
+          "id": true,
+          "inline_policy": true,
+          "managed_policy_arns": true,
+          "name_prefix": true,
+          "tags_all": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_role_policy.worker",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+        },
+        "after_unknown": {
+          "id": true,
+          "role": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_iam_instance_profile.worker",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker"
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "role": true,
+          "tags_all": true,
+          "unique_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_launch_template.worker",
+      "mode": "managed",
+      "type": "aws_launch_template",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "image_id": "ami-0a1b2c3d4e5f67890",
+          "instance_type": "c6i.xlarge",
+          "update_default_version": true,
+          "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "optional",
+              "http_put_response_hop_limit": 1,
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "tag_specifications": [
+            {
+              "resource_type": "instance",
+              "tags": {
+                "Name": "batch-worker"
+              }
+            }
+          ],
+          "tags": {}
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "latest_version": true,
+          "tags_all": true,
+          "vpc_security_group_ids": true,
+          "iam_instance_profile": [
+            {
+              "name": true
+            }
+          ],
+          "metadata_options": [
+            {}
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "metadata_options": [
+            {}
+          ],
+          "tag_specifications": [
+            {
+              "tags": {}
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_autoscaling_group.worker",
+      "mode": "managed",
+      "type": "aws_autoscaling_group",
+      "name": "worker",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "name": "batch-worker",
+          "min_size": 2,
+          "max_size": 20,
+          "desired_capacity": 2,
+          "health_check_type": "ELB",
+          "launch_template": [
+            {
+              "version": "$Latest"
+            }
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "vpc_zone_identifier": true,
+          "target_group_arns": true,
+          "launch_template": [
+            {
+              "id": true,
+              "name": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "launch_template": [
+            {}
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_vpc.main",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.20.0.0/16"
+            },
+            "enable_dns_hostnames": {
+              "constant_value": true
+            },
+            "enable_dns_support": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_subnet.public_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.20.0.0/24"
+            },
+            "availability_zone": {
+              "constant_value": "eu-west-1a"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-public-a"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_subnet.private_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "private_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.20.10.0/24"
+            },
+            "availability_zone": {
+              "constant_value": "eu-west-1a"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-private-a"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_subnet.private_b",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "private_b",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.20.11.0/24"
+            },
+            "availability_zone": {
+              "constant_value": "eu-west-1b"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-private-b"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_internet_gateway.main",
+          "mode": "managed",
+          "type": "aws_internet_gateway",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "tags": {
+              "constant_value": {
+                "Name": "batch"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_eip.nat",
+          "mode": "managed",
+          "type": "aws_eip",
+          "name": "nat",
+          "provider_config_key": "aws",
+          "expressions": {
+            "domain": {
+              "constant_value": "vpc"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-nat"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_nat_gateway.a",
+          "mode": "managed",
+          "type": "aws_nat_gateway",
+          "name": "a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "connectivity_type": {
+              "constant_value": "public"
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-nat-a"
+              }
+            },
+            "subnet_id": {
+              "references": [
+                "aws_subnet.public_a.id",
+                "aws_subnet.public_a"
+              ]
+            },
+            "allocation_id": {
+              "references": [
+                "aws_eip.nat.id",
+                "aws_eip.nat"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_config_key": "aws",
+          "expressions": {
+            "tags": {
+              "constant_value": {
+                "Name": "batch-public"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route.public_default",
+          "mode": "managed",
+          "type": "aws_route",
+          "name": "public_default",
+          "provider_config_key": "aws",
+          "expressions": {
+            "destination_cidr_block": {
+              "constant_value": "0.0.0.0/0"
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.public.id",
+                "aws_route_table.public"
+              ]
+            },
+            "gateway_id": {
+              "references": [
+                "aws_internet_gateway.main.id",
+                "aws_internet_gateway.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table.private",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "private",
+          "provider_config_key": "aws",
+          "expressions": {
+            "tags": {
+              "constant_value": {
+                "Name": "batch-private"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            },
+            "route": {
+              "references": [
+                "aws_nat_gateway.a.id",
+                "aws_nat_gateway.a"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table_association.public_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "aws_subnet.public_a.id",
+                "aws_subnet.public_a"
+              ]
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.public.id",
+                "aws_route_table.public"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table_association.private_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "private_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "aws_subnet.private_a.id",
+                "aws_subnet.private_a"
+              ]
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.private.id",
+                "aws_route_table.private"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table_association.private_b",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "private_b",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "references": [
+                "aws_subnet.private_b.id",
+                "aws_subnet.private_b"
+              ]
+            },
+            "route_table_id": {
+              "references": [
+                "aws_route_table.private.id",
+                "aws_route_table.private"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_security_group.internal_alb",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "internal_alb",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-internal-alb"
+            },
+            "description": {
+              "constant_value": "internal ALB (only reachable inside the VPC)"
+            },
+            "ingress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "0.0.0.0/0"
+                  ]
+                },
+                "description": {
+                  "constant_value": "any source; ALB is internal"
+                },
+                "from_port": {
+                  "constant_value": 443
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "tcp"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 443
+                }
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "0.0.0.0/0"
+                  ]
+                },
+                "description": {
+                  "constant_value": ""
+                },
+                "from_port": {
+                  "constant_value": 0
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "-1"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 0
+                }
+              }
+            ],
+            "revoke_rules_on_delete": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-internal-alb"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_security_group.worker",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "description": {
+              "constant_value": "batch workers"
+            },
+            "ingress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "10.20.0.0/16"
+                  ]
+                },
+                "description": {
+                  "constant_value": "VPC only"
+                },
+                "from_port": {
+                  "constant_value": 8080
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "tcp"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 8080
+                }
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "0.0.0.0/0"
+                  ]
+                },
+                "description": {
+                  "constant_value": ""
+                },
+                "from_port": {
+                  "constant_value": 0
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "-1"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 0
+                }
+              }
+            ],
+            "revoke_rules_on_delete": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "batch-worker"
+              }
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lb.internal",
+          "mode": "managed",
+          "type": "aws_lb",
+          "name": "internal",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-internal"
+            },
+            "internal": {
+              "constant_value": true
+            },
+            "load_balancer_type": {
+              "constant_value": "application"
+            },
+            "enable_deletion_protection": {
+              "constant_value": false
+            },
+            "tags": {
+              "constant_value": {}
+            },
+            "security_groups": {
+              "references": [
+                "aws_security_group.internal_alb.id",
+                "aws_security_group.internal_alb"
+              ]
+            },
+            "subnets": {
+              "references": [
+                "aws_subnet.private_a.id",
+                "aws_subnet.private_a",
+                "aws_subnet.private_b.id",
+                "aws_subnet.private_b"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lb_target_group.worker",
+          "mode": "managed",
+          "type": "aws_lb_target_group",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "port": {
+              "constant_value": 8080
+            },
+            "protocol": {
+              "constant_value": "HTTP"
+            },
+            "target_type": {
+              "constant_value": "instance"
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.main.id",
+                "aws_vpc.main"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lb_listener.https",
+          "mode": "managed",
+          "type": "aws_lb_listener",
+          "name": "https",
+          "provider_config_key": "aws",
+          "expressions": {
+            "port": {
+              "constant_value": 443
+            },
+            "protocol": {
+              "constant_value": "HTTPS"
+            },
+            "ssl_policy": {
+              "constant_value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+            },
+            "load_balancer_arn": {
+              "references": [
+                "aws_lb.internal.arn",
+                "aws_lb.internal"
+              ]
+            },
+            "default_action": [
+              {
+                "type": {
+                  "constant_value": "forward"
+                },
+                "target_group_arn": {
+                  "references": [
+                    "aws_lb_target_group.worker.arn",
+                    "aws_lb_target_group.worker"
+                  ]
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role.worker",
+          "mode": "managed",
+          "type": "aws_iam_role",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "path": {
+              "constant_value": "/"
+            },
+            "max_session_duration": {
+              "constant_value": 3600
+            },
+            "force_detach_policies": {
+              "constant_value": false
+            },
+            "assume_role_policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_role_policy.worker",
+          "mode": "managed",
+          "type": "aws_iam_role_policy",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "policy": {
+              "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+            },
+            "role": {
+              "references": [
+                "aws_iam_role.worker.id",
+                "aws_iam_role.worker"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_iam_instance_profile.worker",
+          "mode": "managed",
+          "type": "aws_iam_instance_profile",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "role": {
+              "references": [
+                "aws_iam_role.worker.name",
+                "aws_iam_role.worker"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_launch_template.worker",
+          "mode": "managed",
+          "type": "aws_launch_template",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "image_id": {
+              "constant_value": "ami-0a1b2c3d4e5f67890"
+            },
+            "instance_type": {
+              "constant_value": "c6i.xlarge"
+            },
+            "update_default_version": {
+              "constant_value": true
+            },
+            "user_data": {
+              "constant_value": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg=="
+            },
+            "metadata_options": [
+              {
+                "http_endpoint": {
+                  "constant_value": "enabled"
+                },
+                "http_tokens": {
+                  "constant_value": "optional"
+                },
+                "http_put_response_hop_limit": {
+                  "constant_value": 1
+                },
+                "instance_metadata_tags": {
+                  "constant_value": "disabled"
+                }
+              }
+            ],
+            "tag_specifications": [
+              {
+                "resource_type": {
+                  "constant_value": "instance"
+                },
+                "tags": {
+                  "constant_value": {
+                    "Name": "batch-worker"
+                  }
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {}
+            },
+            "vpc_security_group_ids": {
+              "references": [
+                "aws_security_group.worker.id",
+                "aws_security_group.worker"
+              ]
+            },
+            "iam_instance_profile": [
+              {
+                "name": {
+                  "references": [
+                    "aws_iam_instance_profile.worker.name",
+                    "aws_iam_instance_profile.worker"
+                  ]
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_autoscaling_group.worker",
+          "mode": "managed",
+          "type": "aws_autoscaling_group",
+          "name": "worker",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "batch-worker"
+            },
+            "min_size": {
+              "constant_value": 2
+            },
+            "max_size": {
+              "constant_value": 20
+            },
+            "desired_capacity": {
+              "constant_value": 2
+            },
+            "health_check_type": {
+              "constant_value": "ELB"
+            },
+            "mixed_instances_policy": {
+              "constant_value": []
+            },
+            "load_balancers": {
+              "constant_value": []
+            },
+            "vpc_zone_identifier": {
+              "references": [
+                "aws_subnet.private_a.id",
+                "aws_subnet.private_a",
+                "aws_subnet.private_b.id",
+                "aws_subnet.private_b"
+              ]
+            },
+            "target_group_arns": {
+              "references": [
+                "aws_lb_target_group.worker.arn",
+                "aws_lb_target_group.worker"
+              ]
+            },
+            "launch_template": [
+              {
+                "id": {
+                  "references": [
+                    "aws_launch_template.worker.id",
+                    "aws_launch_template.worker"
+                  ]
+                },
+                "version": {
+                  "constant_value": "$Latest"
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "timestamp": "2026-12-09T14:30:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

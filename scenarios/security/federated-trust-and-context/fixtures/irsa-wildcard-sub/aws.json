@@ -1,0 +1,146 @@
+{
+  "_meta": {
+    "region": "eu-west-1",
+    "captured_at": "2026-12-09T07:40:00Z",
+    "note": "aws iam get-account-authorization-details (API shape: URL-encoded documents)"
+  },
+  "sts:GetCallerIdentity": {
+    "UserId": "AROAEXAMPLEAUDIT0001:audit",
+    "Account": "123456789012",
+    "Arn": "arn:aws:sts::123456789012:assumed-role/security-audit/audit"
+  },
+  "iam:GetAccountAuthorizationDetails": {
+    "UserDetailList": [],
+    "GroupDetailList": [],
+    "RoleDetailList": [
+      {
+        "Path": "/",
+        "RoleName": "payments-api-irsa",
+        "RoleId": "AROAPAYMENTSAPIIRSAQQ",
+        "Arn": "arn:aws:iam::123456789012:role/payments-api-irsa",
+        "CreateDate": "2025-06-02T08:30:00Z",
+        "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Federated%22%3A%22arn%3Aaws%3Aiam%3A%3A123456789012%3Aoidc-provider%2Foidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%22%7D%2C%22Action%22%3A%22sts%3AAssumeRoleWithWebIdentity%22%2C%22Condition%22%3A%7B%22StringLike%22%3A%7B%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Asub%22%3A%22system%3Aserviceaccount%3A%2A%3Apayments-api%22%7D%2C%22StringEquals%22%3A%7B%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Aaud%22%3A%22sts.amazonaws.com%22%7D%7D%7D%5D%7D",
+        "InstanceProfileList": [],
+        "RolePolicyList": [
+          {
+            "PolicyName": "payments-api",
+            "PolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22secretsmanager%3AGetSecretValue%22%5D%2C%22Resource%22%3A%22arn%3Aaws%3Asecretsmanager%3Aeu-west-1%3A123456789012%3Asecret%3Apayments%2F%2A%22%7D%2C%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22s3%3APutObject%22%2C%22s3%3AGetObject%22%5D%2C%22Resource%22%3A%22arn%3Aaws%3As3%3A%3A%3Aacme-payment-receipts%2F%2A%22%7D%2C%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22kms%3ADecrypt%22%2C%22kms%3AGenerateDataKey%22%5D%2C%22Resource%22%3A%22arn%3Aaws%3Akms%3Aeu-west-1%3A123456789012%3Akey%2F0f6e2c1a-8d4b-4c3e-9a7f-1b2c3d4e5f60%22%7D%5D%7D"
+          }
+        ],
+        "AttachedManagedPolicies": [],
+        "Tags": [
+          {
+            "Key": "cluster",
+            "Value": "prod-eu"
+          }
+        ],
+        "RoleLastUsed": {}
+      },
+      {
+        "Path": "/",
+        "RoleName": "orders-api-irsa",
+        "RoleId": "AROAORDERSAPIIRSAQQQQ",
+        "Arn": "arn:aws:iam::123456789012:role/orders-api-irsa",
+        "CreateDate": "2025-06-02T08:30:00Z",
+        "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Federated%22%3A%22arn%3Aaws%3Aiam%3A%3A123456789012%3Aoidc-provider%2Foidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%22%7D%2C%22Action%22%3A%22sts%3AAssumeRoleWithWebIdentity%22%2C%22Condition%22%3A%7B%22StringEquals%22%3A%7B%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Asub%22%3A%22system%3Aserviceaccount%3Aorders%3Aorders-api%22%2C%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Aaud%22%3A%22sts.amazonaws.com%22%7D%7D%7D%5D%7D",
+        "InstanceProfileList": [],
+        "RolePolicyList": [
+          {
+            "PolicyName": "orders-api",
+            "PolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22sqs%3ASendMessage%22%2C%22sqs%3AReceiveMessage%22%2C%22sqs%3ADeleteMessage%22%5D%2C%22Resource%22%3A%22arn%3Aaws%3Asqs%3Aeu-west-1%3A123456789012%3Aorders-%2A%22%7D%5D%7D"
+          }
+        ],
+        "AttachedManagedPolicies": [],
+        "Tags": [
+          {
+            "Key": "cluster",
+            "Value": "prod-eu"
+          }
+        ],
+        "RoleLastUsed": {}
+      },
+      {
+        "Path": "/",
+        "RoleName": "karpenter-controller",
+        "RoleId": "AROAKARPENTERCONTROLL",
+        "Arn": "arn:aws:iam::123456789012:role/karpenter-controller",
+        "CreateDate": "2025-06-02T08:30:00Z",
+        "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Federated%22%3A%22arn%3Aaws%3Aiam%3A%3A123456789012%3Aoidc-provider%2Foidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%22%7D%2C%22Action%22%3A%22sts%3AAssumeRoleWithWebIdentity%22%2C%22Condition%22%3A%7B%22StringEquals%22%3A%7B%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Asub%22%3A%22system%3Aserviceaccount%3Akarpenter%3Akarpenter%22%2C%22oidc.eks.eu-west-1.amazonaws.com%2Fid%2F5C1E7F2B9D0A4E3C8B6A1F0D2E4C6A8B%3Aaud%22%3A%22sts.amazonaws.com%22%7D%7D%7D%5D%7D",
+        "InstanceProfileList": [],
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "KarpenterControllerPolicy",
+            "PolicyArn": "arn:aws:iam::123456789012:policy/KarpenterControllerPolicy"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "cluster",
+            "Value": "prod-eu"
+          }
+        ],
+        "RoleLastUsed": {}
+      },
+      {
+        "Path": "/",
+        "RoleName": "eks-node-prod-eu",
+        "RoleId": "AROAEKSNODEPRODEUQQQQ",
+        "Arn": "arn:aws:iam::123456789012:role/eks-node-prod-eu",
+        "CreateDate": "2025-06-02T08:30:00Z",
+        "AssumeRolePolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Principal%22%3A%7B%22Service%22%3A%22ec2.amazonaws.com%22%7D%2C%22Action%22%3A%22sts%3AAssumeRole%22%7D%5D%7D",
+        "InstanceProfileList": [
+          {
+            "Path": "/",
+            "InstanceProfileName": "eks-node-prod-eu",
+            "InstanceProfileId": "AIPAEKS-NODE-PROD-EU",
+            "Arn": "arn:aws:iam::123456789012:instance-profile/eks-node-prod-eu",
+            "CreateDate": "2025-06-02T08:30:00Z",
+            "Roles": []
+          }
+        ],
+        "RolePolicyList": [],
+        "AttachedManagedPolicies": [
+          {
+            "PolicyName": "AmazonEKSWorkerNodePolicy",
+            "PolicyArn": "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
+          },
+          {
+            "PolicyName": "AmazonEKS_CNI_Policy",
+            "PolicyArn": "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
+          },
+          {
+            "PolicyName": "AmazonEC2ContainerRegistryReadOnly",
+            "PolicyArn": "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
+          }
+        ],
+        "Tags": [
+          {
+            "Key": "cluster",
+            "Value": "prod-eu"
+          }
+        ],
+        "RoleLastUsed": {}
+      }
+    ],
+    "Policies": [
+      {
+        "PolicyName": "KarpenterControllerPolicy",
+        "PolicyId": "ANPAKARPENTER000001",
+        "Arn": "arn:aws:iam::123456789012:policy/KarpenterControllerPolicy",
+        "Path": "/",
+        "DefaultVersionId": "v2",
+        "AttachmentCount": 1,
+        "IsAttachable": true,
+        "PolicyVersionList": [
+          {
+            "Document": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22ec2%3ACreateFleet%22%2C%22ec2%3ARunInstances%22%2C%22ec2%3ACreateTags%22%2C%22ec2%3ATerminateInstances%22%2C%22ec2%3ADescribe%2A%22%5D%2C%22Resource%22%3A%22%2A%22%7D%2C%7B%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%22iam%3APassRole%22%2C%22Resource%22%3A%22arn%3Aaws%3Aiam%3A%3A123456789012%3Arole%2Feks-node-prod-eu%22%7D%5D%7D",
+            "VersionId": "v2",
+            "IsDefaultVersion": true,
+            "CreateDate": "2025-09-01T10:00:00Z"
+          }
+        ]
+      }
+    ]
+  }
+}

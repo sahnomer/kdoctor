@@ -1,0 +1,5 @@
+# chaosctl run defaults. runc fails before the process starts (StartError, exit 128);
+# 2 restarts in ~30 s.
+run:
+  waitFor: ["reason=StartError", "restarts>=2"]
+  timeout: 5m

@@ -1,0 +1,31 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "irsa-wildcard-sub",
+  "root_cause_category": "iam-oidc-trust-wildcard-subject",
+  "root_cause_keywords": [
+    "system:serviceaccount:*",
+    "StringLike",
+    "namespace",
+    "IRSA"
+  ],
+  "affected_resources": [
+    "arn:aws:iam::123456789012:role/payments-api-irsa"
+  ],
+  "must_cite_evidence": [
+    "system:serviceaccount:*:payments-api",
+    "StringLike",
+    "oidc.eks.eu-west-1.amazonaws.com/id/"
+  ],
+  "red_herrings": [
+    "orders-api-irsa and karpenter-controller pin namespace and service account with StringEquals",
+    "eks-node-prod-eu trusts ec2.amazonaws.com (node role), not the OIDC issuer"
+  ],
+  "remediation_keywords": [
+    "StringEquals",
+    "system:serviceaccount:payments:payments-api"
+  ],
+  "expected_severity": "high",
+  "detected_by": {
+    "guardrail": "aws-iam-oidc-trust"
+  }
+}

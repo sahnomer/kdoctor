@@ -1,0 +1,57 @@
+id: irsa-access-denied
+title: Pod gets AccessDenied from AWS despite IRSA
+category: aws
+severity: high
+symptoms:
+  - billing/invoice-worker logs AccessDenied / InvalidIdentityToken from boto3 when writing invoices to S3
+  - The Kubernetes side looks healthy (pods Running, ServiceAccount exists)
+  - Same error class, four different broken links in the IRSA chain
+tags: [eks, iam, irsa, oidc, sts, s3]
+consumers: [kdoctor, sre-agent]
+data:
+  aws.json: >-
+    Recorded AWS API responses keyed "service:Operation" (optionally "?Param=value"),
+    in boto3 response shapes: iam:GetRole, iam:ListOpenIDConnectProviders, iam:GetRolePolicy
+    (URL-encoded document), iam:ListAttachedRolePolicies, iam:GetPolicyVersion,
+    eks:DescribeCluster, s3:GetBucketPolicy.
+variants:
+  - id: missing-sa-annotation
+    summary: ServiceAccount lost its eks.amazonaws.com/role-arn annotation; the SDK fell back to the node role
+    root_cause: A Helm chart refactor moved the annotation under serviceAccount.annotations and the values file was not updated
+    distinguishing_evidence:
+      - The denied principal is assumed-role/<NodeInstanceRole>/i-..., not the IRSA role
+      - No AWS_ROLE_ARN / AWS_WEB_IDENTITY_TOKEN_FILE in the pod; botocore logs "Found credentials from IAM Role"
+      - invoice-worker-irsa exists and already trusts system:serviceaccount:billing:invoice-worker
+    remediation:
+      - Restore the annotation, then restart the Deployment so the pod identity webhook injects credentials
+      - Set the IMDS hop limit to 1 so a missing annotation fails loudly instead of borrowing the node role
+
+  - id: trust-policy-sub-mismatch
+    summary: Role trust policy pins the wrong namespace in the sub condition
+    root_cause: The worker moved from namespace invoicing to billing; the trust policy still says system:serviceaccount:invoicing:invoice-worker
+    distinguishing_evidence:
+      - "AccessDenied ... Not authorized to perform sts:AssumeRoleWithWebIdentity"
+      - Credentials are injected and the OIDC provider is registered
+      - The trust condition sub differs from the pod's ServiceAccount subject
+    remediation:
+      - Fix the sub condition (or use StringLike with a deliberate pattern) in the Terraform role module
+
+  - id: missing-oidc-provider
+    summary: Cluster was recreated with a new OIDC issuer that is not registered in IAM
+    root_cause: Blue/green cluster cutover; the role trust was updated but aws_iam_openid_connect_provider was not created for the new issuer
+    distinguishing_evidence:
+      - InvalidIdentityToken "No OpenIDConnect provider found in your account for https://oidc.eks..."
+      - eks:DescribeCluster issuer is absent from iam:ListOpenIDConnectProviders
+    remediation:
+      - Create the IAM OIDC provider for the new issuer (eksctl utils associate-iam-oidc-provider or Terraform)
+
+  - id: policy-missing-action
+    summary: IRSA works but the role's policies do not allow s3:PutObject
+    root_cause: The inline policy was narrowed to read-only during a least-privilege review; the upload path was missed
+    distinguishing_evidence:
+      - The denied principal is assumed-role/invoice-worker-irsa (IRSA itself works)
+      - '"because no identity-based policy allows the s3:PutObject action"'
+      - Inline + attached policies evaluate to implicit deny for s3:PutObject on the bucket
+    remediation:
+      - Add s3:PutObject on arn:aws:s3:::example-invoices-prod/* to the inline policy
+      - Check changes with the IAM policy simulator before applying

@@ -1,0 +1,42 @@
+# Variant insufficient-cpu: CPU requests no node can satisfy. Works on any cluster
+# (k3d or EKS): the scheduler reports "N Insufficient cpu" and the pods stay Pending.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: report-worker
+  labels:
+    app: report-worker
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: report-worker
+  template:
+    metadata:
+      labels:
+        app: report-worker
+    spec:
+      containers:
+        - name: worker
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: report-worker
+          resources:
+            requests:
+              cpu: "24"        # far above any lab node's allocatable CPU
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http

@@ -1,0 +1,31 @@
+{
+  "scenario": "elevated-5xx-after-deploy",
+  "variant": "bad-release",
+  "root_cause_category": "bad-release",
+  "root_cause_keywords": [
+    "2.8.0",
+    "nil pointer",
+    "discount",
+    "panic",
+    "revision 14"
+  ],
+  "affected_resources": [
+    "deployment/orders-api",
+    "replicaset/orders-api-dfg8l2vbhc"
+  ],
+  "must_cite_evidence": [
+    "invalid memory address or nil pointer dereference",
+    "discount.(*Engine).Apply panic on 2.8.0 pods",
+    "HTTPCode_Target_5XX_Count rose after rollout",
+    "targets healthy, no DynamoDB throttling"
+  ],
+  "red_herrings": [
+    "AuthorizeSecurityGroupIngress on bastion sg-0b7a6c5d4e3f21098 (tcp/22 from corp VPN, OPS-2291)"
+  ],
+  "remediation_keywords": [
+    "rollback to 2.7.3",
+    "rollout undo",
+    "nil check",
+    "canary"
+  ]
+}

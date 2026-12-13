@@ -1,0 +1,10 @@
+{
+  "scenario": "crashloop-startup",
+  "variant": "exec-format-error",
+  "root_cause_category": "image-architecture-mismatch",
+  "root_cause_keywords": ["exec format error", "arm64", "amd64", "graviton", "architecture", "multi-arch"],
+  "affected_resources": ["deployment/orders-api"],
+  "must_cite_evidence": ["exec /usr/local/bin/app: exec format error", "crashing pods run on kubernetes.io/arch=arm64 nodes, the pod on the amd64 node is healthy", "image 2.5.0 is a single-arch manifest, 2.4.3 was an OCI image index"],
+  "red_herrings": ["orders-api-config ConfigMap (LOG_LEVEL=debug) updated in the same rollout", "image pulled successfully (the pull is fine, the binary is not runnable)"],
+  "remediation_keywords": ["buildx", "multi-arch", "linux/arm64", "nodeSelector kubernetes.io/arch=amd64"]
+}

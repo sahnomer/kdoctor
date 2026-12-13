@@ -1,0 +1,41 @@
+# Variant vpc-cni-ip-exhaustion (EKS only): many tiny pods packed onto the
+# "batch" node group. Pods get scheduled, then fail FailedCreatePodSandBox
+# because the VPC CNI has no IP to hand out. See README.md for prerequisites.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest-worker
+  labels:
+    app: ingest-worker
+spec:
+  replicas: 120
+  selector:
+    matchLabels:
+      app: ingest-worker
+  template:
+    metadata:
+      labels:
+        app: ingest-worker
+    spec:
+      nodeSelector:
+        eks.amazonaws.com/nodegroup: batch
+      containers:
+        - name: worker
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: ingest-worker
+          resources:
+            requests:
+              cpu: 5m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http

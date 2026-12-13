@@ -1,0 +1,54 @@
+id: elevated-5xx-after-deploy
+title: Elevated HTTP 5xx on ALB shortly after a deploy
+category: aws
+severity: high
+symptoms:
+  - CloudWatch alarm orders-api-alb-5xx-rate (5xx rate on shop-prod-alb) fires
+  - A deploy of orders-api (EKS shop-prod, namespace shop) happened in the previous ~15 minutes
+  - Customers see errors from api.example.com
+tags: [alb, eks, 5xx, deploy, cloudtrail, dynamodb, security-group, tls]
+consumers: [sre-agent]
+variants:
+  - id: bad-release
+    summary: orders-api 2.8.0 (revision 14) panics on orders that carry a discount code; the deploy is the cause
+    root_cause: Nil pointer dereference in the new discount engine (discount.(*Engine).Apply) shipped in orders-api 2.8.0
+    distinguishing_evidence:
+      - 'Panic "runtime error: invalid memory address or nil pointer dereference" logged only by 2.8.0 pods, starting as each one becomes Ready, while a 2.7.3 pod still served discount orders cleanly during the rollout'
+      - HTTPCode_Target_5XX_Count rises (ELB 5xx flat); only POST /v1/orders returns 5xx; targets healthy, no DynamoDB throttling, payments probe fine
+      - The 09:41 AuthorizeSecurityGroupIngress on the bastion SG (tcp/22 from corp VPN) is unrelated
+    remediation:
+      - Roll back to 2.7.3 (kubectl rollout undo deployment/orders-api)
+      - Fix the nil check in the discount engine and add a regression test
+      - Add a canary / progressive rollout with automated rollback on 5xx rate
+  - id: dynamodb-throttling
+    summary: A new weekly CronJob (orders-reindex) runs a parallel full Scan of the PROVISIONED orders table at 10:00 and eats all read capacity
+    root_cause: Read capacity on DynamoDB table orders (400 RCU, provisioned, no autoscaling) exhausted by an unthrottled Scan; app reads fail with ProvisionedThroughputExceededException and return 503
+    distinguishing_evidence:
+      - ConsumedReadCapacityUnits pinned at the provisioned ceiling and ReadThrottleEvents / ThrottledRequests (GetItem, Query, Scan) spike from 10:01, right after Job orders-reindex-29935320 starts
+      - All orders-api pods log "ProvisionedThroughputExceededException" from the AWS SDK Go v2; the 2.7.4 rollout finished cleanly 9 minutes earlier with no errors
+    remediation:
+      - Stop or reschedule the reindex job to off-peak and rate-limit its Scan (or use export to S3)
+      - Switch the table to on-demand or raise RCU / enable autoscaling with enough headroom
+      - Keep exponential backoff with jitter in the SDK client and alert on ReadThrottleEvents
+  - id: alb-target-sg-change
+    summary: A Terraform apply removes the ALB-to-pod tcp/8080 rule from the EKS node/pod security group, so the ALB cannot reach any target
+    root_cause: RevokeSecurityGroupIngress on sg-0f9e8d7c6b5a40321 (tcp/8080 from ALB SG sg-0a1b2c3d4e5f60789) by terraform-ci, applied from a port-migration branch that only opened 8443
+    distinguishing_evidence:
+      - HTTPCode_ELB_5XX_Count / HTTPCode_ELB_504_Count rise while HTTPCode_Target_5XX_Count stays ~0; UnHealthyHostCount 0 -> 3 and DescribeTargetHealth shows Target.Timeout for every target
+      - Pods are Running/Ready and log no errors; customer and ELB-HealthChecker requests stop at 10:03, only kube-probe hits remain
+      - CloudTrail shows RevokeSecurityGroupIngress (8080) + AuthorizeSecurityGroupIngress (8443) at 10:03:14 by assumed-role/terraform-ci
+    remediation:
+      - Restore the tcp/8080 ingress rule from the ALB security group (or revert the Terraform change)
+      - Require plan review / policy checks for security group changes and only apply from main
+      - Alert on UnHealthyHostCount > 0 for the target group
+  - id: expired-certificate
+    summary: The partner's certificate on payments.example.com expired at 10:00Z; only the payment route fails
+    root_cause: Expired TLS certificate on third-party dependency payments.example.com; Go TLS verification fails and POST /v1/orders/{id}/pay returns 502
+    distinguishing_evidence:
+      - 'Logs show "x509: certificate has expired or is not yet valid ... is after 2026-12-01T10:00:00Z" only on the pay route; GET routes are fine (5xx ~16% of requests)'
+      - Blackbox probe_success for payments.example.com:443 goes 1 -> 0 at 10:00 and probe_ssl_earliest_cert_expiry equals 1796119200 (10:00Z)
+      - The ACM ImportCertificate for api.example.com (our ALB listener cert, valid to 2027-11-30) and the 2.7.4 deploy are unrelated
+    remediation:
+      - Contact the partner to renew/rotate the certificate (do NOT disable TLS verification)
+      - Short term, open a circuit breaker on payments and queue charges for retry
+      - Monitor third-party certificate expiry with blackbox probes and alert 14 days ahead

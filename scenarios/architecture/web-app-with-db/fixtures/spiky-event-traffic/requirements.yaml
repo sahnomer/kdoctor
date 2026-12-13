@@ -1,0 +1,36 @@
+# Ticket sales: near-zero traffic for days, then a 50x burst when an event goes on sale.
+schema_version: 1
+project: tickets
+request: A public web API with a Postgres database and background jobs
+region: eu-west-1
+workloads:
+  - name: api
+    type: container-service
+    cpu: 0.25
+    memory_mb: 512
+    exposure: public
+    traffic: { shape: spiky, rps: 2, peak_rps: 100 }
+  - name: jobs
+    type: worker
+    memory_mb: 512
+    traffic: { shape: spiky, rps: 0.05, peak_rps: 5 }
+    max_duration_seconds: 30
+data_stores:
+  - { name: main, engine: postgres, size_gb: 30, read_ratio: 0.7 }
+nfr:
+  availability: 99.9
+  rto_minutes: 30
+  rpo_minutes: 5
+  compliance: none
+budget:
+  monthly_usd: 900
+environments:
+  - { name: dev, cidr: 10.50.0.0/16, availability: 99.5, monthly_budget_usd: 200, traffic_scale: 0.1 }
+  - { name: prod, cidr: 10.60.0.0/16 }
+org:
+  name: eventco
+  mandatory_tags: { CostCenter: "4001", Owner: ticketing }
+  github_repository: eventco/tickets-infra
+team:
+  runs_kubernetes: false
+  size: 3

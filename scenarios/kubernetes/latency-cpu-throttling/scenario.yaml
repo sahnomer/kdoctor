@@ -1,0 +1,31 @@
+id: latency-cpu-throttling
+title: API p99 latency and timeouts while CPU looks fine
+category: kubernetes
+severity: medium
+symptoms:
+  - p99 latency several times higher than usual during busy minutes; p50 unchanged
+  - Ingress reports upstream timeouts
+  - Average CPU and the CPU-based HPA show nothing alarming
+tags: [latency, cpu, cfs, throttling, limits, go]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: cfs-throttling-low-average-cpu
+    summary: A 500m CPU limit throttles the Go service in ~40% of CFS periods while average CPU is ~30% of the limit
+    root_cause: The container has a 500m CPU limit but the Go runtime runs with GOMAXPROCS=8 (node CPU count); request bursts burn the 50ms-per-100ms quota early in each period and every in-flight request stalls until the next period
+    distinguishing_evidence:
+      - container_cpu_cfs_throttled_periods_total / container_cpu_cfs_periods_total is ~40%
+      - Average CPU is ~0.16 cores against a 0.5 core limit; the HPA sees no pressure
+      - Startup log shows GOMAXPROCS=8 on an 8-vCPU node
+      - p99 spikes line up with traffic peaks; p50 is flat
+    remediation:
+      - Remove the CPU limit (keep the request) or raise it well above burst usage
+      - Set GOMAXPROCS to the limit (automaxprocs / Go >= 1.25 cgroup awareness)
+      - Alert on throttled-period ratio instead of average CPU
+  - id: slow-downstream-not-throttling
+    summary: Control. The same latency symptom, caused by a slow downstream service; CPU throttling is negligible
+    root_cause: inventory-api answers slowly and search-api waits on it (outside kdoctor's rule vocabulary, so the honest answer is no diagnosis)
+    distinguishing_evidence:
+      - Throttled-period ratio is ~3%
+      - Application logs show downstream lookups timing out after 2000ms
+    remediation:
+      - Trace the downstream call; add timeouts, retries with budgets and a circuit breaker

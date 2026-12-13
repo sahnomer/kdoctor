@@ -1,0 +1,6 @@
+{"ts": "2026-12-01T09:30:00Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "payments-api listening on :3000"}
+{"ts": "2026-12-01T09:59:12Z", "source": "kube-system/coredns-5b9dfbf96-tx7lq/coredns", "level": "error", "message": "[ERROR] plugin/errors: 2 api.stripe.com. AAAA: read udp 10.0.13.7:41022->10.0.0.2:53: i/o timeout"}
+{"ts": "2026-12-01T10:01:15Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: i/o timeout", "trace_id": "5c4b3a2918f7e6d5"}
+{"ts": "2026-12-01T10:01:45Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: context deadline exceeded (Client.Timeout exceeded while awaiting headers)", "trace_id": "6d5c4b3a2918f7e6"}
+{"ts": "2026-12-01T10:01:46Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "warn", "message": "circuit breaker payments-api OPEN after 5 consecutive failures"}
+{"ts": "2026-12-01T10:02:30Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "GET /healthz/ready 200 1ms"}

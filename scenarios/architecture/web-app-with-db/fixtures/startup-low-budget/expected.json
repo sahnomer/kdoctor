@@ -1,0 +1,36 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "startup-low-budget",
+  "root_cause_category": "ecs-fargate-single-nat-rds-single-az",
+  "root_cause_keywords": ["ecs fargate", "single nat", "rds single-az", "aws managed keys", "cost"],
+  "affected_resources": [],
+  "must_cite_evidence": ["nfr.availability", "nfr.rpo_minutes", "workloads.traffic.shape", "team.runs_kubernetes"],
+  "red_herrings": [
+    "nfr.data_residency allows us-west-2, but nothing at 99.5% requires a cross-region backup copy",
+    "peak_rps 45 is ordinary diurnal variation (3x), not a burst pattern that justifies Lambda"
+  ],
+  "remediation_keywords": ["ecs-fargate", "single nat gateway", "rds single-az", "point-in-time recovery"],
+  "expected_feasibility": "feasible",
+  "expected_decisions": {
+    "az-layout": "2-az",
+    "compute-platform": "ecs-fargate",
+    "nat-egress": "single",
+    "database": "rds-single-az",
+    "cache": "none",
+    "edge": "alb",
+    "encryption": "aws-managed",
+    "vpc-endpoints": "gateway-only",
+    "backup-dr": "native-pitr",
+    "async-jobs": "sqs-with-dlq"
+  },
+  "expected_drivers": {
+    "compute-platform": ["workloads.traffic.shape", "team.runs_kubernetes"],
+    "nat-egress": ["nfr.availability"],
+    "database": ["nfr.availability", "nfr.rpo_minutes"],
+    "encryption": ["nfr.compliance"]
+  },
+  "red_herring_inputs": {
+    "backup-dr": ["nfr.data_residency", "budget.monthly_usd"],
+    "compute-platform": ["workloads.traffic.peak_rps", "budget.monthly_usd"]
+  }
+}

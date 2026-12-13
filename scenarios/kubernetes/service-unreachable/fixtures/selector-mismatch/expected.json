@@ -1,0 +1,30 @@
+{
+  "scenario": "service-unreachable",
+  "variant": "selector-mismatch",
+  "root_cause_category": "service-selector-mismatch",
+  "root_cause_keywords": [
+    "selector",
+    "labels",
+    "tier",
+    "no endpoints"
+  ],
+  "affected_resources": [
+    "service/payments-api"
+  ],
+  "must_cite_evidence": [
+    "Service selector tier=backend",
+    "pods labelled tier=api",
+    "Endpoints has no subsets",
+    "connection refused"
+  ],
+  "red_herrings": [
+    "configmap/payments-api-config was updated by Helm 45 minutes before the incident",
+    "slow query warning in payments-api logs",
+    "HPA reports ScalingLimited (at minReplicas)"
+  ],
+  "remediation_keywords": [
+    "selector",
+    "labels",
+    "endpoints"
+  ]
+}

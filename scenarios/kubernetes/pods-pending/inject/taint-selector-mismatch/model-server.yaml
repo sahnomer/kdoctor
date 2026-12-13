@@ -1,0 +1,52 @@
+# Variant taint-selector-mismatch: the pod selects the GPU pool but does not
+# tolerate its taint (the tolerations block was lost in a chart refactor).
+# plan.yaml prepares one node as the GPU pool (label + taint; reset reverts it).
+# Time to symptom: immediate FailedScheduling; --speed changes nothing.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: model-server
+  labels:
+    app: model-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: model-server
+  template:
+    metadata:
+      labels:
+        app: model-server
+    spec:
+      nodeSelector:
+        workload: gpu
+      # Missing (the bug):
+      # tolerations:
+      #   - key: nvidia.com/gpu
+      #     operator: Equal
+      #     value: "true"
+      #     effect: NoSchedule
+      containers:
+        - name: server
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: model-server
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http

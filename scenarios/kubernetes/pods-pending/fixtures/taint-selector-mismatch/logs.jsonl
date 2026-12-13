@@ -1,0 +1,3 @@
+{"ts":"2026-12-01T12:43:55Z","source":"kube-system/nvidia-device-plugin-daemonset-x8f2q/nvidia-device-plugin-ctr","level":"warn","message":"Failed to initialize NVML: could not load NVML library (retrying)"}
+{"ts":"2026-12-01T12:44:31Z","source":"kube-system/nvidia-device-plugin-daemonset-x8f2q/nvidia-device-plugin-ctr","level":"info","message":"Registered device plugin for 'nvidia.com/gpu' with Kubelet"}
+{"ts":"2026-12-01T13:30:00Z","source":"ci/deploy-model-server","level":"info","message":"helm upgrade model-server ml-charts/model-server --version 2.0.0 (chart refactor: scheduling settings moved from .Values.tolerations to .Values.scheduling.tolerations)"}

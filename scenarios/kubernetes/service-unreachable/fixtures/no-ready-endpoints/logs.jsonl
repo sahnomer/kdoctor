@@ -1,0 +1,5 @@
+{"ts": "2026-12-01T09:50:58Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "error", "message": "readiness: redis ping failed: dial tcp 10.0.3.45:6379: i/o timeout"}
+{"ts": "2026-12-01T09:51:03Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "warn", "message": "GET /healthz/ready 503 2003ms (dependency redis unhealthy)"}
+{"ts": "2026-12-01T09:51:04Z", "source": "payments/payments-api-6d8f9c7b5-q9w4t/api", "level": "error", "message": "readiness: redis ping failed: dial tcp 10.0.3.45:6379: i/o timeout"}
+{"ts": "2026-12-01T10:12:40Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: connect: connection refused", "trace_id": "1f8d3e2c4b5a6978"}
+{"ts": "2026-12-01T10:13:05Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "checkout failed for order 88302: payment service unavailable (retries exhausted)"}

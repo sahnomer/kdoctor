@@ -1,0 +1,39 @@
+# Revenue-critical API: every minute of downtime is lost orders.
+schema_version: 1
+project: shop
+request: A public web API with a Postgres database and background jobs
+region: us-east-1
+workloads:
+  - name: api
+    type: container-service
+    cpu: 1
+    memory_mb: 2048
+    exposure: public
+    traffic: { shape: steady, rps: 300, peak_rps: 900 }
+  - name: jobs
+    type: worker
+    cpu: 0.5
+    memory_mb: 1024
+    traffic: { shape: steady, rps: 5, peak_rps: 20 }
+    max_duration_seconds: 300
+data_stores:
+  - { name: main, engine: postgres, size_gb: 200, read_ratio: 0.85 }
+nfr:
+  availability: 99.95
+  rto_minutes: 15
+  rpo_minutes: 1
+  compliance: none
+budget:
+  # Red herring: a generous budget must not buy a multi-region warm standby nobody asked for.
+  monthly_usd: 6000
+environments:
+  - { name: dev, cidr: 10.10.0.0/16, availability: 99.5, rto_minutes: 240, rpo_minutes: 60, monthly_budget_usd: 800, traffic_scale: 0.05 }
+  - { name: staging, cidr: 10.15.0.0/16, availability: 99.9, rto_minutes: 60, rpo_minutes: 5, monthly_budget_usd: 2500, traffic_scale: 0.2 }
+  - { name: prod, cidr: 10.20.0.0/16 }
+org:
+  name: acme
+  mandatory_tags: { CostCenter: "2001", Owner: commerce-platform }
+  github_repository: acme/shop-infra
+team:
+  runs_kubernetes: false
+  size: 6

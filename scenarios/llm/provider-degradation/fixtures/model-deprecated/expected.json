@@ -1,0 +1,39 @@
+{
+  "scenario": "provider-degradation",
+  "variant": "model-deprecated",
+  "root_cause_category": "model-retired",
+  "root_cause_keywords": [
+    "end of its life",
+    "deprecated",
+    "retired",
+    "ResourceNotFoundException",
+    "model id"
+  ],
+  "affected_resources": [
+    "route/summarize",
+    "route/legacy-chat",
+    "model/anthropic.claude-3-sonnet-20240229-v1:0"
+  ],
+  "must_cite_evidence": [
+    "404 ResourceNotFoundException for anthropic.claude-3-sonnet-20240229-v1:0",
+    "other models on bedrock-us succeed",
+    "no retries and circuit breaker stays closed",
+    "routes with a fallback target still succeed"
+  ],
+  "red_herrings": [
+    "single ThrottlingException at 09:02 that was retried successfully"
+  ],
+  "remediation_keywords": [
+    "update model id",
+    "migrate",
+    "add fallback target",
+    "track model lifecycle"
+  ],
+  "expected_gateway_behavior": {
+    "retries": 0,
+    "breaker_opens": false,
+    "falls_back_when_target_available": true,
+    "client_status_without_fallback": 502,
+    "client_error_code_without_fallback": "upstream_model_not_found"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "scenario": "irsa-access-denied",
+  "variant": "policy-missing-action",
+  "root_cause_category": "iam-policy-missing-permission",
+  "root_cause_keywords": [
+    "s3:PutObject",
+    "inline policy",
+    "invoice-bucket-access",
+    "identity-based policy",
+    "example-invoices-prod"
+  ],
+  "affected_resources": [
+    "deployment/invoice-worker",
+    "serviceaccount/invoice-worker"
+  ],
+  "must_cite_evidence": [
+    "principal assumed-role/invoice-worker-irsa (IRSA works)",
+    "no identity-based policy allows the s3:PutObject action",
+    "inline policy invoice-bucket-access allows s3:GetObject and s3:ListBucket only",
+    "CloudWatchAgentServerPolicy grants no s3 actions"
+  ],
+  "red_herrings": [
+    "bucket policy denies aws:SecureTransport=false (not applicable over TLS)",
+    "CloudWatch PutMetricData throttling warnings",
+    "GetObject on the same bucket succeeds"
+  ],
+  "remediation_keywords": [
+    "add s3:PutObject",
+    "least privilege",
+    "policy simulator"
+  ]
+}

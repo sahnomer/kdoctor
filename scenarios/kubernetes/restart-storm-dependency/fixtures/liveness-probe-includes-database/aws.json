@@ -1,0 +1,36 @@
+{
+ "rds:DescribeEvents": {
+  "Events": [
+   {
+    "SourceIdentifier": "billing-pg",
+    "SourceType": "db-cluster",
+    "Message": "Started cross AZ failover to DB instance: billing-pg-instance-2",
+    "EventCategories": [
+     "failover"
+    ],
+    "Date": "2026-12-01T03:14:02Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:cluster:billing-pg"
+   },
+   {
+    "SourceIdentifier": "billing-pg",
+    "SourceType": "db-cluster",
+    "Message": "Completed failover to DB instance: billing-pg-instance-2",
+    "EventCategories": [
+     "failover"
+    ],
+    "Date": "2026-12-01T03:16:40Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:cluster:billing-pg"
+   },
+   {
+    "SourceIdentifier": "billing-pg-instance-1",
+    "SourceType": "db-instance",
+    "Message": "DB instance restarted",
+    "EventCategories": [
+     "availability"
+    ],
+    "Date": "2026-12-01T03:17:55Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:billing-pg-instance-1"
+   }
+  ]
+ }
+}

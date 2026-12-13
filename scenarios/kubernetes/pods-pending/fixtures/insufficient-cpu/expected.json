@@ -1,0 +1,10 @@
+{
+  "scenario": "pods-pending",
+  "variant": "insufficient-cpu",
+  "root_cause_category": "insufficient-cpu-capacity",
+  "root_cause_keywords": ["insufficient cpu", "requests", "1500m", "max node group size", "cluster-autoscaler"],
+  "affected_resources": ["deployment/report-worker"],
+  "must_cite_evidence": ["0/3 nodes are available: 3 Insufficient cpu", "pods have no nodeName", "pod didn't trigger scale-up: 1 max node group size reached", "node CPU utilisation ~20% while requests are ~95% of allocatable"],
+  "red_herrings": ["node ip-10-0-21-88 was briefly NotReady two hours earlier (recovered)"],
+  "remediation_keywords": ["right-size requests", "vpa", "raise max size", "karpenter", "larger instance"]
+}

@@ -1,0 +1,28 @@
+{
+  "scenario": "dns-latency",
+  "variant": "vpc-resolver-packet-allowance",
+  "root_cause_category": "dns-resolver-throttling",
+  "root_cause_keywords": [
+    "linklocal",
+    "allowance",
+    "resolver",
+    "dropped",
+    "packets"
+  ],
+  "affected_resources": [
+    "deployment/checkout"
+  ],
+  "must_cite_evidence": [
+    "node_ethtool_linklocal_allowance_exceeded",
+    "read udp ...->10.0.0.2:53: i/o timeout"
+  ],
+  "red_herrings": [
+    "networkpolicy/checkout-egress restricts egress (DNS is allowed)",
+    "clients resolve an external name (ndots is already 1, so no search-path expansion)"
+  ],
+  "remediation_keywords": [
+    "NodeLocal DNSCache",
+    "cache",
+    "spread"
+  ]
+}

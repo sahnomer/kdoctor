@@ -1,0 +1,30 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "team-runs-kubernetes",
+  "root_cause_category": "eks-multi-service-platform",
+  "root_cause_keywords": ["eks", "kubernetes", "team maturity", "service count", "managed prometheus"],
+  "affected_resources": [],
+  "must_cite_evidence": ["team.runs_kubernetes", "workloads"],
+  "red_herrings": [
+    "nfr.compliance soc2 drives audit controls and WAF, not the choice between EKS and ECS"
+  ],
+  "remediation_keywords": ["eks managed node group", "graviton", "targetgroupbinding", "rds multi-az", "managed prometheus"],
+  "expected_feasibility": "feasible",
+  "expected_decisions": {
+    "az-layout": "2-az",
+    "compute-platform": "eks",
+    "nat-egress": "per-az",
+    "database": "rds-multi-az",
+    "edge": "alb-waf",
+    "observability": "managed-prometheus",
+    "security-baseline": "compliance",
+    "async-jobs": "sqs-and-scheduler"
+  },
+  "expected_drivers": {
+    "compute-platform": ["team.runs_kubernetes", "workloads"],
+    "database": ["nfr.availability"]
+  },
+  "red_herring_inputs": {
+    "compute-platform": ["nfr.compliance", "budget.monthly_usd"]
+  }
+}

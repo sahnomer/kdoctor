@@ -1,0 +1,35 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "regulated-pci",
+  "root_cause_category": "pci-segmented-cmk-waf-private-endpoints",
+  "root_cause_keywords": ["pci", "cmk", "kms", "waf", "interface endpoints", "config", "guardduty", "security hub"],
+  "affected_resources": [],
+  "must_cite_evidence": ["nfr.compliance", "workloads.exposure"],
+  "red_herrings": [
+    "team.runs_kubernetes is true, but two services do not justify operating an EKS cluster",
+    "data_residency allows eu-central-1, but 99.9% without a regional DR objective does not need cross-region copies"
+  ],
+  "remediation_keywords": ["customer managed keys", "waf", "vpc interface endpoints", "aws config", "security hub pci dss", "vault lock"],
+  "expected_feasibility": "feasible",
+  "expected_decisions": {
+    "compute-platform": "ecs-fargate",
+    "database": "rds-multi-az",
+    "edge": "alb-waf",
+    "encryption": "cmk",
+    "vpc-endpoints": "gateway-and-interface",
+    "security-baseline": "compliance",
+    "backup-dr": "aws-backup",
+    "observability": "cloudwatch-enhanced"
+  },
+  "expected_drivers": {
+    "encryption": ["nfr.compliance"],
+    "edge": ["nfr.compliance", "workloads.exposure"],
+    "vpc-endpoints": ["nfr.compliance"],
+    "security-baseline": ["nfr.compliance"],
+    "backup-dr": ["nfr.compliance"]
+  },
+  "red_herring_inputs": {
+    "compute-platform": ["team.runs_kubernetes", "nfr.compliance"],
+    "backup-dr": ["nfr.data_residency"]
+  }
+}

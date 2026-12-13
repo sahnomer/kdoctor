@@ -1,0 +1,33 @@
+{
+  "scenario": "irsa-access-denied",
+  "variant": "missing-sa-annotation",
+  "root_cause_category": "irsa-missing-sa-annotation",
+  "root_cause_keywords": [
+    "annotation",
+    "eks.amazonaws.com/role-arn",
+    "node role",
+    "instance profile",
+    "serviceaccount"
+  ],
+  "affected_resources": [
+    "serviceaccount/invoice-worker",
+    "deployment/invoice-worker"
+  ],
+  "must_cite_evidence": [
+    "principal is assumed-role/eks-prod-eu-general-nodegroup-NodeInstanceRole-1Q2W3E4R5T6Y",
+    "ServiceAccount invoice-worker has no eks.amazonaws.com/role-arn annotation",
+    "AWS_ROLE_ARN not injected",
+    "role invoice-worker-irsa exists and trusts system:serviceaccount:billing:invoice-worker"
+  ],
+  "red_herrings": [
+    "bucket policy denies aws:SecureTransport=false (requests use TLS, so it does not apply)",
+    "invoice-worker-irsa role was last used three days ago (before the Helm chart refactor dropped the annotation)",
+    "jobs are re-queued and retried"
+  ],
+  "remediation_keywords": [
+    "annotate",
+    "role-arn",
+    "restart",
+    "IMDS hop limit"
+  ]
+}

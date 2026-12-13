@@ -1,0 +1,29 @@
+{
+  "scenario": "dns-latency",
+  "variant": "ndots-search-path-amplification",
+  "root_cause_category": "dns-ndots-amplification",
+  "root_cause_keywords": [
+    "ndots",
+    "search",
+    "nxdomain",
+    "amplif",
+    "external"
+  ],
+  "affected_resources": [
+    "deployment/checkout"
+  ],
+  "must_cite_evidence": [
+    "api.payments.example.com.shop.svc.cluster.local NXDOMAIN",
+    "NXDOMAIN share",
+    "lookup ... i/o timeout"
+  ],
+  "red_herrings": [
+    "networkpolicy/checkout-egress restricts egress (it allows DNS to kube-dns)",
+    "node_ethtool_linklocal_allowance_exceeded is rising (a consequence of the amplified query volume)"
+  ],
+  "remediation_keywords": [
+    "ndots",
+    "trailing dot",
+    "NodeLocal DNSCache"
+  ]
+}

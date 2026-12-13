@@ -1,0 +1,60 @@
+{
+  "ec2:DescribeVolumes": {
+    "Volumes": [
+      {
+        "Attachments": [],
+        "AvailabilityZone": "eu-west-1a",
+        "CreateTime": "2026-08-14T09:00:02.512Z",
+        "Encrypted": true,
+        "Size": 50,
+        "SnapshotId": "",
+        "State": "available",
+        "VolumeId": "vol-0f1e2d3c4b5a69788",
+        "Iops": 3000,
+        "Throughput": 125,
+        "VolumeType": "gp3",
+        "MultiAttachEnabled": false,
+        "Tags": [
+          {
+            "Key": "kubernetes.io/created-for/pvc/name",
+            "Value": "data-postgres-0"
+          },
+          {
+            "Key": "kubernetes.io/created-for/pvc/namespace",
+            "Value": "data"
+          },
+          {
+            "Key": "ebs.csi.aws.com/cluster",
+            "Value": "true"
+          },
+          {
+            "Key": "CSIVolumeName",
+            "Value": "pvc-6b1f2e3d-4c5a-4b7e-9d8f-0a1b2c3d4e5f"
+          }
+        ]
+      }
+    ]
+  },
+  "eks:DescribeNodegroup": {
+    "nodegroup": {
+      "nodegroupName": "general",
+      "clusterName": "chaos-prod",
+      "status": "ACTIVE",
+      "capacityType": "SPOT",
+      "instanceTypes": [
+        "m7g.large",
+        "m6g.large"
+      ],
+      "subnets": [
+        "subnet-0c2d3e4f5a6b70819",
+        "subnet-0d3e4f5a6b7c8091a"
+      ],
+      "scalingConfig": {
+        "minSize": 3,
+        "maxSize": 6,
+        "desiredSize": 3
+      },
+      "modifiedAt": "2026-11-30T22:13:41Z"
+    }
+  }
+}

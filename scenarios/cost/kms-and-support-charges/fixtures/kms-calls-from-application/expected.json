@@ -1,0 +1,44 @@
+{
+  "scenario": "kms-and-support-charges",
+  "variant": "kms-calls-from-application",
+  "root_cause_category": "kms-direct-api-calls-without-data-key-caching",
+  "category_not_in_tool_vocabulary": true,
+  "root_cause_keywords": [
+    "KMS",
+    "Decrypt",
+    "Lambda",
+    "data key caching",
+    "unexplained"
+  ],
+  "affected_resources": [
+    "order-signing Lambda (not in the inventory)"
+  ],
+  "must_cite_evidence": [
+    "EUC1-KMS-Requests $40 -> $582",
+    "every SSE-KMS bucket already has BucketKeyEnabled true"
+  ],
+  "red_herrings": [
+    "SSE-KMS buckets (Bucket Keys enabled) must not be blamed",
+    "an idle Elastic IP (legacy-vpn) is waste, but its cost is flat"
+  ],
+  "remediation_keywords": [
+    "cache data keys",
+    "AWS Encryption SDK caching",
+    "CloudTrail kms Decrypt by caller"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUC1-KMS-Requests",
+    "top_spike_attribution": "no_waste_found",
+    "top_spike_hint_contains": "CallCount",
+    "top_finding_detector": "unassociated-elastic-ip",
+    "top_finding_is_root_cause": false,
+    "red_herring_usage_types": [
+      "EUC1-Requests-Tier1",
+      "EUC1-PublicIPv4:IdleAddress"
+    ],
+    "no_finding_resources": [
+      "example-orders-events",
+      "example-invoices-pdf"
+    ]
+  }
+}

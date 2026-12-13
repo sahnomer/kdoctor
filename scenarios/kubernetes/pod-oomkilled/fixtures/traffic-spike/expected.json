@@ -1,0 +1,10 @@
+{
+  "scenario": "pod-oomkilled",
+  "variant": "traffic-spike",
+  "root_cause_category": "traffic-spike-per-request-memory",
+  "root_cause_keywords": ["traffic", "spike", "request rate", "per-request", "in-flight", "hpa cpu only"],
+  "affected_resources": ["deployment/checkout-api", "horizontalpodautoscaler/checkout-api"],
+  "must_cite_evidence": ["OOMKilled", "request rate tripled from ~40 to ~130 rps at 19:00", "memory rises in step with request rate", "HPA scales on CPU only and stayed at 3 replicas (61% < 70% target)"],
+  "red_herrings": ["cart-api rollout (3.8.0) ten minutes before the spike", "readiness probe timeouts (a consequence of memory pressure)"],
+  "remediation_keywords": ["hpa memory", "rps metric", "raise limit", "backpressure", "request size limit", "concurrency limit"]
+}

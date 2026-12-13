@@ -1,0 +1,38 @@
+id: dns-latency
+title: Intermittent DNS lookup timeouts in application pods
+category: kubernetes
+severity: medium
+symptoms:
+  - Application logs "lookup <name> on 172.20.0.10:53 ... i/o timeout" / UnknownHostException
+  - Calls to dependencies fail intermittently; retries usually succeed
+  - CoreDNS pods are Running
+tags: [dns, coredns, ndots, nodelocaldns, eks, vpc-resolver]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: ndots-search-path-amplification
+    summary: With the default ndots:5, each lookup of an external API name first tries four search domains; CoreDNS and the VPC resolver drown in NXDOMAIN queries
+    root_cause: checkout resolves api.payments.example.com (2 dots) without a trailing dot and without lowering ndots, multiplying queries ~5x
+    distinguishing_evidence:
+      - CoreDNS query log shows api.payments.example.com.shop.svc.cluster.local etc. answered NXDOMAIN
+      - ~78% of CoreDNS responses are NXDOMAIN
+      - linklocal allowance drops rise as a consequence
+    remediation:
+      - Set dnsConfig ndots 2 (or use FQDNs with a trailing dot); deploy NodeLocal DNSCache
+  - id: coredns-replicas-on-one-node
+    summary: Both CoreDNS replicas run on the same node, are CPU-throttled and reject queries at the forward concurrency limit
+    root_cause: No anti-affinity/topology spread for CoreDNS; one node carries all cluster DNS
+    distinguishing_evidence:
+      - Both coredns pods have the same nodeName
+      - coredns_forward_max_concurrent_rejects_total rising; CoreDNS throttled ~46% of periods
+      - Failing names are in-cluster services; NXDOMAIN share is low
+    remediation:
+      - Spread CoreDNS (topologySpreadConstraints), autoscale it, remove its CPU limit
+  - id: vpc-resolver-packet-allowance
+    summary: CoreDNS forwards to the VPC resolver and EC2 drops packets above the per-ENI link-local allowance
+    root_cause: Query volume to 10.0.0.2 exceeds ~1024 packets/s per ENI on the CoreDNS nodes
+    distinguishing_evidence:
+      - node_ethtool_linklocal_allowance_exceeded rising on all CoreDNS nodes
+      - CoreDNS logs upstream i/o timeouts to 10.0.0.2:53
+      - No search-path expansion (ndots 1) and CoreDNS spread over 3 nodes
+    remediation:
+      - NodeLocal DNSCache, larger CoreDNS cache, spread CoreDNS over more nodes

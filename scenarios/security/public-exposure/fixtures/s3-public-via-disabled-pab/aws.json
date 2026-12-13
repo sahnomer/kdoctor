@@ -1,0 +1,161 @@
+{
+  "_meta": {
+    "account_id": "123456789012",
+    "region": "us-east-1",
+    "captured_at": "2026-12-01T09:30:00Z",
+    "note": "Account-level Block Public Access was switched off during a 2026-11 data migration and never re-enabled"
+  },
+  "sts:GetCallerIdentity": {
+    "UserId": "AROAEXAMPLEID:guardrail",
+    "Account": "123456789012",
+    "Arn": "arn:aws:sts::123456789012:assumed-role/SecurityAudit/guardrail"
+  },
+  "s3control:GetPublicAccessBlock": {
+    "PublicAccessBlockConfiguration": {
+      "BlockPublicAcls": false,
+      "IgnorePublicAcls": false,
+      "BlockPublicPolicy": false,
+      "RestrictPublicBuckets": false
+    }
+  },
+  "s3:ListBuckets": {
+    "Buckets": [
+      {
+        "Name": "acme-legacy-exports",
+        "CreationDate": "2019-03-14T10:02:11+00:00",
+        "BucketRegion": "us-east-1"
+      },
+      {
+        "Name": "acme-app-data",
+        "CreationDate": "2024-06-01T08:00:00+00:00",
+        "BucketRegion": "us-east-1"
+      }
+    ],
+    "Owner": {
+      "DisplayName": "acme-aws",
+      "ID": "79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be"
+    }
+  },
+  "s3:GetBucketPolicy": {
+    "acme-legacy-exports": {
+      "Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"DenyInsecureTransport\",\"Effect\":\"Deny\",\"Principal\":\"*\",\"Action\":\"s3:*\",\"Resource\":[\"arn:aws:s3:::acme-legacy-exports\",\"arn:aws:s3:::acme-legacy-exports/*\"],\"Condition\":{\"Bool\":{\"aws:SecureTransport\":\"false\"}}}]}"
+    },
+    "acme-app-data": {
+      "Error": {
+        "Code": "NoSuchBucketPolicy",
+        "Message": "The bucket policy does not exist"
+      }
+    }
+  },
+  "s3:GetPublicAccessBlock": {
+    "acme-legacy-exports": {
+      "Error": {
+        "Code": "NoSuchPublicAccessBlockConfiguration",
+        "Message": "The public access block configuration was not found"
+      }
+    },
+    "acme-app-data": {
+      "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+      }
+    }
+  },
+  "s3:GetBucketAcl": {
+    "acme-legacy-exports": {
+      "Owner": {
+        "DisplayName": "acme-aws",
+        "ID": "79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be"
+      },
+      "Grants": [
+        {
+          "Grantee": {
+            "DisplayName": "acme-aws",
+            "ID": "79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be",
+            "Type": "CanonicalUser"
+          },
+          "Permission": "FULL_CONTROL"
+        },
+        {
+          "Grantee": {
+            "Type": "Group",
+            "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+          },
+          "Permission": "READ"
+        }
+      ]
+    },
+    "acme-app-data": {
+      "Owner": {
+        "DisplayName": "acme-aws",
+        "ID": "79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be"
+      },
+      "Grants": [
+        {
+          "Grantee": {
+            "DisplayName": "acme-aws",
+            "ID": "79a59df900b949e55d96a1e698fbacedfd6e09d98eacf8f8d5218e7cd47ef2be",
+            "Type": "CanonicalUser"
+          },
+          "Permission": "FULL_CONTROL"
+        },
+        {
+          "Grantee": {
+            "Type": "Group",
+            "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+          },
+          "Permission": "READ"
+        }
+      ]
+    }
+  },
+  "s3:GetBucketOwnershipControls": {
+    "acme-legacy-exports": {
+      "OwnershipControls": {
+        "Rules": [
+          {
+            "ObjectOwnership": "ObjectWriter"
+          }
+        ]
+      }
+    },
+    "acme-app-data": {
+      "OwnershipControls": {
+        "Rules": [
+          {
+            "ObjectOwnership": "ObjectWriter"
+          }
+        ]
+      }
+    }
+  },
+  "s3:GetBucketEncryption": {
+    "acme-legacy-exports": {
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false
+          }
+        ]
+      }
+    },
+    "acme-app-data": {
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "aws:kms",
+              "KMSMasterKeyID": "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+            },
+            "BucketKeyEnabled": true
+          }
+        ]
+      }
+    }
+  }
+}

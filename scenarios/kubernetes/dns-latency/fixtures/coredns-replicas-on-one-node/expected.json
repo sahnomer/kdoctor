@@ -1,0 +1,30 @@
+{
+  "scenario": "dns-latency",
+  "variant": "coredns-replicas-on-one-node",
+  "root_cause_category": "coredns-capacity",
+  "root_cause_keywords": [
+    "coredns",
+    "same node",
+    "replica",
+    "rejected",
+    "throttled"
+  ],
+  "affected_resources": [
+    "deployment/checkout",
+    "deployment/coredns"
+  ],
+  "must_cite_evidence": [
+    "2 replicas, all on ip-10-0-43-39",
+    "coredns_forward_max_concurrent_rejects_total",
+    "lookup ... i/o timeout"
+  ],
+  "red_herrings": [
+    "Karpenter consolidated a node an hour earlier",
+    "networkpolicy/checkout-egress restricts egress (DNS is allowed)"
+  ],
+  "remediation_keywords": [
+    "spread",
+    "topologySpreadConstraints",
+    "autoscale"
+  ]
+}

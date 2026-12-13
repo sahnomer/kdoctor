@@ -1,0 +1,32 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "tfc-no-conditions",
+  "root_cause_category": "iam-oidc-trust-no-conditions",
+  "root_cause_keywords": [
+    "app.terraform.io",
+    "no Condition",
+    "any organization",
+    "PowerUserAccess"
+  ],
+  "affected_resources": [
+    "aws_iam_role.tfc_apply"
+  ],
+  "must_cite_evidence": [
+    "app.terraform.io",
+    "TerraformCloud",
+    "PowerUserAccess"
+  ],
+  "red_herrings": [
+    "aws_iam_role.tfc_plan has aud and organization:acme:... sub conditions and only ReadOnlyAccess"
+  ],
+  "remediation_keywords": [
+    "app.terraform.io:aud",
+    "app.terraform.io:sub",
+    "organization:acme",
+    "run_phase"
+  ],
+  "expected_severity": "critical",
+  "detected_by": {
+    "guardrail": "aws-iam-oidc-trust"
+  }
+}

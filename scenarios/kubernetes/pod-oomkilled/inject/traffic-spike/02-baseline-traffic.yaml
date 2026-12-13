@@ -1,0 +1,41 @@
+# Variant traffic-spike, step 2 of 3: normal traffic, 60 rps of 32 KiB checkout payloads,
+# started only once checkout-api is available. (Starting it together with the app makes the
+# loadgen's 128 connections pile up against the not-yet-ready Service; when the first pod
+# turns ready they all land at once, 64 x 5 MiB, and it is OOMKilled before any baseline
+# exists: a thundering herd, seen in the first live regression run.)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-loadgen
+  labels:
+    app: checkout-loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: checkout-loadgen
+  template:
+    metadata:
+      labels:
+        app: checkout-loadgen
+    spec:
+      containers:
+        - name: loadgen
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          args: ["loadgen"]
+          env:
+            - name: FAULTY_LOADGEN_TARGET
+              value: http://checkout-api:8080/work
+            - name: FAULTY_LOADGEN_RPS
+              value: "60"
+            - name: FAULTY_LOADGEN_PAYLOAD_BYTES
+              value: "32768"
+            - name: FAULTY_LOADGEN_CONCURRENCY
+              value: "128"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi

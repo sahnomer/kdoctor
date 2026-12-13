@@ -1,0 +1,15 @@
+# The image differs per lab (see README.md in this directory):
+# - eks:   faulty-app:0.1.0-amd64, a genuine single-arch linux/amd64 image (make push).
+# - local: faulty-app:0.1.0-amd64-k3d, built by `make lab-load-exec-format`. Docker
+#          Desktop registers Rosetta/QEMU for x86-64, so a genuine amd64 binary would just
+#          run emulated on the arm64 k3d nodes; this image carries the amd64 binary with its
+#          ELF machine field set to one no emulator claims, so the kernel refuses it exactly
+#          like an EKS Graviton node refuses an amd64 binary.
+vars:
+  IMAGE:
+    local: faulty-app:0.1.0-amd64-k3d
+    eks: faulty-app:0.1.0-amd64
+# Exit 255 with "exec format error" on every start; 2 restarts in ~30 s.
+run:
+  waitFor: ["reason=CrashLoopBackOff", "restarts>=2"]
+  timeout: 5m

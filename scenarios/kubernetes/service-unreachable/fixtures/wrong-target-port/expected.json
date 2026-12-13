@@ -1,0 +1,29 @@
+{
+  "scenario": "service-unreachable",
+  "variant": "wrong-target-port",
+  "root_cause_category": "service-target-port-mismatch",
+  "root_cause_keywords": [
+    "targetport",
+    "8080",
+    "3000",
+    "listens"
+  ],
+  "affected_resources": [
+    "service/payments-api"
+  ],
+  "must_cite_evidence": [
+    "Service targetPort 8080",
+    "containerPort http=3000",
+    "listening on :3000",
+    "connection refused"
+  ],
+  "red_herrings": [
+    "networkpolicy/payments-api-ingress was added three days earlier (it admits the shop namespace)",
+    "deployment/payments-api rolled out v2.8.1 two hours earlier (the rollout changed the port, but the broken object is the Service)"
+  ],
+  "remediation_keywords": [
+    "targetPort",
+    "named port",
+    "http"
+  ]
+}

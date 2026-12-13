@@ -1,0 +1,10 @@
+{
+  "scenario": "pods-pending",
+  "variant": "taint-selector-mismatch",
+  "root_cause_category": "missing-toleration-for-node-taint",
+  "root_cause_keywords": ["taint", "toleration", "nvidia.com/gpu", "nodeSelector", "workload=gpu", "chart refactor"],
+  "affected_resources": ["deployment/model-server"],
+  "must_cite_evidence": ["1 node(s) had untolerated taint {nvidia.com/gpu: true}", "2 node(s) didn't match Pod's node affinity/selector", "revision 7 had the nvidia.com/gpu toleration, revision 8 does not"],
+  "red_herrings": ["nvidia-device-plugin restarted on the GPU node an hour earlier (recovered and registered)"],
+  "remediation_keywords": ["add toleration", "restore tolerations", "chart test", "helm values"]
+}

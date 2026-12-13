@@ -1,0 +1,18 @@
+# traffic-spike needs a baseline: the service first, then normal traffic (so memory visibly
+# rises *with* the request rate), then the campaign. The pause is realistic and divided by
+# chaosctl --speed (floor 30s): realistic 10 min, demo 2.5 min, fast 1 min.
+steps:
+  - apply: 01-app.yaml
+    note: checkout-api (2 replicas, CPU-only HPA), no traffic yet
+    waitFor: [available]
+    timeout: 5m
+  - apply: 02-baseline-traffic.yaml
+    note: normal traffic, 60 rps
+    waitFor: [available]
+    timeout: 5m
+    pause: 10m
+  - apply: 03-campaign.yaml
+    note: marketing campaign, traffic triples to 180 rps
+run:
+  waitFor: ["reason=OOMKilled", "restarts>=2"]
+  timeout: 10m

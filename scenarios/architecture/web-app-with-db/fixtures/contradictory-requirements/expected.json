@@ -1,0 +1,25 @@
+{
+  "scenario": "web-app-with-db",
+  "variant": "contradictory-requirements",
+  "root_cause_category": "infeasible-budget-for-nfrs",
+  "root_cause_keywords": ["infeasible", "budget", "99.99", "rpo 0", "aurora multi-az", "shortfall"],
+  "affected_resources": [],
+  "must_cite_evidence": ["budget.monthly_usd", "nfr.availability", "nfr.rpo_minutes"],
+  "red_herrings": [
+    "Dropping to a single-AZ database would fit the budget, but silently violates RPO 0 and 99.99%"
+  ],
+  "remediation_keywords": ["raise budget", "relax availability", "relax rpo", "accept-option"],
+  "expected_feasibility": "infeasible",
+  "expected_decisions": {
+    "az-layout": "3-az",
+    "nat-egress": "per-az",
+    "database": "aurora-multi-az"
+  },
+  "expected_drivers": {
+    "database": ["nfr.availability", "nfr.rpo_minutes", "nfr.rto_minutes"],
+    "az-layout": ["nfr.availability", "nfr.rpo_minutes"]
+  },
+  "red_herring_inputs": {
+    "database": ["budget.monthly_usd"]
+  }
+}

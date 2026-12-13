@@ -1,0 +1,57 @@
+id: crashloop-startup
+title: Pod stuck in CrashLoopBackOff right after a deploy
+category: kubernetes
+severity: high
+symptoms:
+  - Pod status CrashLoopBackOff, restart count increasing
+  - New ReplicaSet never becomes ready; rollout stalls (ProgressDeadlineExceeded)
+  - Container never reaches Ready; little or no application output
+tags: [crashloop, startup, probes, eks, graviton, rollout]
+consumers: [kdoctor, sre-agent, chaos-lab]
+variants:
+  - id: missing-secret-env
+    summary: The app exits 1 at startup because a required environment variable is not set
+    root_cause: envFrom references Secret "orders-api-secret" (optional) but the Secret is named "orders-api-secrets", so DATABASE_URL is silently absent
+    distinguishing_evidence:
+      - Container terminates with exit code 1 within ~1s of starting (reason Error, not OOMKilled/StartError)
+      - Last log line says the DATABASE_URL environment variable is missing
+      - envFrom secretRef has optional true and names a Secret that does not exist; a similarly named Secret does
+      - No CreateContainerConfigError, because the reference is optional
+    remediation:
+      - Fix the secretRef name (or ExternalSecret target name) and drop optional for required secrets
+      - Make the app's startup error explicit and add a policy check that required secrets exist
+    live_inject: inject/missing-secret-env/
+  - id: slow-dependency-liveness-kill
+    summary: The app is healthy but slow to connect to its database; the liveness probe kills it before it binds its port
+    root_cause: Startup takes ~45s (database connection + migrations check) but the livenessProbe gives it only ~40s (initialDelaySeconds 10 + 3 x 10s) and there is no startupProbe
+    distinguishing_evidence:
+      - Events show "Liveness probe failed ... connection refused" followed by "Container app failed liveness probe, will be restarted"
+      - Exit code 143 (SIGTERM from kubelet), not 1 or 137 OOMKilled
+      - Logs show connection attempts still in progress and a SIGTERM, never "listening"
+      - The database itself is healthy (connections and TCP connect latency normal)
+    remediation:
+      - Add a startupProbe (e.g. failureThreshold 30 x periodSeconds 5) and keep liveness for steady state
+      - Do not make liveness depend on downstream dependencies; bind the port early and use readiness for dependencies
+    live_inject: inject/slow-dependency-liveness-kill/
+  - id: exec-format-error
+    summary: The image was built for amd64 only and is scheduled onto an arm64 (Graviton) node
+    root_cause: CI builds a single-arch linux/amd64 image; the new Graviton (arm64) node group runs it and the kernel refuses to exec the binary
+    distinguishing_evidence:
+      - 'Container log contains "exec /usr/local/bin/app: exec format error"'
+      - Failing pods are all on nodes labelled kubernetes.io/arch=arm64; the same image runs fine on an amd64 node
+      - Image manifest is not a multi-arch index (single linux/amd64 manifest)
+    remediation:
+      - Build multi-arch images (docker buildx --platform linux/amd64,linux/arm64)
+      - Until then pin the workload with nodeSelector kubernetes.io/arch=amd64
+    live_inject: inject/exec-format-error/
+  - id: bad-command
+    summary: The container command points to a path that does not exist in the image
+    root_cause: A Helm values override sets command ["/app/srv"] copied from another service; the binary in this image is /usr/local/bin/orders-api
+    distinguishing_evidence:
+      - lastState.terminated.reason is StartError with exit code 128
+      - 'Message contains "exec: \"/app/srv\": stat /app/srv: no such file or directory"'
+      - kubectl logs is empty because the process never started
+    remediation:
+      - Remove the command override or point it at the real entrypoint; prefer the image ENTRYPOINT
+      - Add a CI smoke test that runs the rendered pod spec (e.g. kind/k3d) before release
+    live_inject: inject/bad-command/

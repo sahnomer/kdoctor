@@ -1,0 +1,16 @@
+{
+ "rds:DescribeEvents": {
+  "Events": [
+   {
+    "SourceIdentifier": "billing-pg-instance-1",
+    "SourceType": "db-instance",
+    "Message": "Finished DB Instance backup",
+    "EventCategories": [
+     "backup"
+    ],
+    "Date": "2026-12-01T08:41:12Z",
+    "SourceArn": "arn:aws:rds:eu-west-1:123456789012:db:billing-pg-instance-1"
+   }
+  ]
+ }
+}

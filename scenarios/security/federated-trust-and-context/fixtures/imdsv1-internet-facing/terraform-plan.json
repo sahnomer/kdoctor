@@ -1,0 +1,3206 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_subnet.public_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "subnet-0aa11bb22cc33dd44",
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0aa11bb22cc33dd44",
+            "vpc_id": "vpc-0c4a7e1d2b3f40516",
+            "cidr_block": "10.30.0.0/24",
+            "availability_zone": "eu-west-1a",
+            "map_public_ip_on_launch": true,
+            "tags": {
+              "Name": "prod-public-a"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_subnet.public_b",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_b",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "subnet-0ee55ff66aa77bb88",
+            "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0ee55ff66aa77bb88",
+            "vpc_id": "vpc-0c4a7e1d2b3f40516",
+            "cidr_block": "10.30.1.0/24",
+            "availability_zone": "eu-west-1b",
+            "map_public_ip_on_launch": true,
+            "tags": {
+              "Name": "prod-public-b"
+            }
+          },
+          "sensitive_values": {
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "rtb-0d1c2b3a4f5e60718",
+            "vpc_id": "vpc-0c4a7e1d2b3f40516",
+            "propagating_vgws": [],
+            "route": [
+              {
+                "cidr_block": "0.0.0.0/0",
+                "gateway_id": "igw-0a9b8c7d6e5f40312",
+                "nat_gateway_id": "",
+                "ipv6_cidr_block": "",
+                "transit_gateway_id": "",
+                "vpc_peering_connection_id": "",
+                "network_interface_id": ""
+              }
+            ],
+            "tags": {
+              "Name": "prod-public"
+            }
+          },
+          "sensitive_values": {
+            "propagating_vgws": [],
+            "route": [
+              {}
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_route_table_association.public_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_a",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "rtbassoc-001a2b3c4d5e6f7081",
+            "subnet_id": "subnet-0aa11bb22cc33dd44",
+            "route_table_id": "rtb-0d1c2b3a4f5e60718",
+            "gateway_id": ""
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_route_table_association.public_b",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_b",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "rtbassoc-011a2b3c4d5e6f7081",
+            "subnet_id": "subnet-0ee55ff66aa77bb88",
+            "route_table_id": "rtb-0d1c2b3a4f5e60718",
+            "gateway_id": ""
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_security_group.bastion",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "bastion",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "sg-0c3d4e5f607182930",
+            "name": "bastion",
+            "vpc_id": "vpc-0c4a7e1d2b3f40516",
+            "description": "bastion",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "203.0.113.0/24"
+                ],
+                "description": "office VPN",
+                "from_port": 22,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 22
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "",
+                "from_port": 0,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "-1",
+                "security_groups": [],
+                "self": false,
+                "to_port": 0
+              }
+            ],
+            "tags": {
+              "Name": "bastion"
+            }
+          },
+          "sensitive_values": {
+            "ingress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": [],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "tags": {}
+          }
+        },
+        {
+          "address": "aws_instance.bastion",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "bastion",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "id": "i-0123456789abcdef0",
+            "ami": "ami-0a1b2c3d4e5f67890",
+            "instance_type": "t3.micro",
+            "subnet_id": "subnet-0aa11bb22cc33dd44",
+            "vpc_security_group_ids": [
+              "sg-0c3d4e5f607182930"
+            ],
+            "associate_public_ip_address": true,
+            "public_ip": "203.0.113.45",
+            "metadata_options": [
+              {
+                "http_endpoint": "enabled",
+                "http_tokens": "required",
+                "http_put_response_hop_limit": 1,
+                "instance_metadata_tags": "disabled"
+              }
+            ],
+            "root_block_device": [
+              {
+                "encrypted": true,
+                "volume_size": 20,
+                "volume_type": "gp3"
+              }
+            ],
+            "tags": {
+              "Name": "bastion"
+            }
+          },
+          "sensitive_values": {
+            "vpc_security_group_ids": [],
+            "metadata_options": [
+              {}
+            ],
+            "root_block_device": [
+              {}
+            ],
+            "tags": {}
+          }
+        }
+      ],
+      "child_modules": [
+        {
+          "address": "module.storefront",
+          "resources": [
+            {
+              "address": "module.storefront.aws_security_group.alb",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "alb",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "sg-0a1b2c3d4e5f60718",
+                "name": "storefront-alb",
+                "vpc_id": "vpc-0c4a7e1d2b3f40516",
+                "description": "public ALB",
+                "ingress": [
+                  {
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "description": "HTTPS",
+                    "from_port": 443,
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "protocol": "tcp",
+                    "security_groups": [],
+                    "self": false,
+                    "to_port": 443
+                  },
+                  {
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "description": "HTTP redirect",
+                    "from_port": 80,
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "protocol": "tcp",
+                    "security_groups": [],
+                    "self": false,
+                    "to_port": 80
+                  }
+                ],
+                "egress": [
+                  {
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "description": "",
+                    "from_port": 0,
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "protocol": "-1",
+                    "security_groups": [],
+                    "self": false,
+                    "to_port": 0
+                  }
+                ],
+                "tags": {
+                  "Name": "storefront-alb"
+                }
+              },
+              "sensitive_values": {
+                "ingress": [
+                  {
+                    "cidr_blocks": [],
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": []
+                  },
+                  {
+                    "cidr_blocks": [],
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": []
+                  }
+                ],
+                "egress": [
+                  {
+                    "cidr_blocks": [],
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": []
+                  }
+                ],
+                "tags": {}
+              }
+            },
+            {
+              "address": "module.storefront.aws_security_group.app",
+              "mode": "managed",
+              "type": "aws_security_group",
+              "name": "app",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "sg-0b2c3d4e5f6071829",
+                "name": "storefront-app",
+                "vpc_id": "vpc-0c4a7e1d2b3f40516",
+                "description": "app tier",
+                "ingress": [
+                  {
+                    "cidr_blocks": [],
+                    "description": "from ALB",
+                    "from_port": 8080,
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "protocol": "tcp",
+                    "security_groups": [
+                      "sg-0a1b2c3d4e5f60718"
+                    ],
+                    "self": false,
+                    "to_port": 8080
+                  }
+                ],
+                "egress": [
+                  {
+                    "cidr_blocks": [
+                      "0.0.0.0/0"
+                    ],
+                    "description": "",
+                    "from_port": 0,
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "protocol": "-1",
+                    "security_groups": [],
+                    "self": false,
+                    "to_port": 0
+                  }
+                ],
+                "tags": {
+                  "Name": "storefront-app"
+                }
+              },
+              "sensitive_values": {
+                "ingress": [
+                  {
+                    "cidr_blocks": [],
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": []
+                  }
+                ],
+                "egress": [
+                  {
+                    "cidr_blocks": [],
+                    "ipv6_cidr_blocks": [],
+                    "prefix_list_ids": [],
+                    "security_groups": []
+                  }
+                ],
+                "tags": {}
+              }
+            },
+            {
+              "address": "module.storefront.aws_lb.web",
+              "mode": "managed",
+              "type": "aws_lb",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                "name": "storefront-web",
+                "internal": false,
+                "load_balancer_type": "application",
+                "security_groups": [
+                  "sg-0a1b2c3d4e5f60718"
+                ],
+                "subnets": [
+                  "subnet-0aa11bb22cc33dd44",
+                  "subnet-0ee55ff66aa77bb88"
+                ],
+                "dns_name": "storefront-web-1234567890.eu-west-1.elb.amazonaws.com",
+                "enable_deletion_protection": true,
+                "tags": {}
+              },
+              "sensitive_values": {
+                "security_groups": [],
+                "subnets": [],
+                "tags": {}
+              }
+            },
+            {
+              "address": "module.storefront.aws_lb_target_group.web",
+              "mode": "managed",
+              "type": "aws_lb_target_group",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                "name": "storefront-web",
+                "port": 8080,
+                "protocol": "HTTP",
+                "target_type": "instance",
+                "vpc_id": "vpc-0c4a7e1d2b3f40516"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.storefront.aws_lb_listener.https",
+              "mode": "managed",
+              "type": "aws_lb_listener",
+              "name": "https",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:listener/app/storefront-web/7e3c2a1b9d8f4e60/9a8b7c6d5e4f3a21",
+                "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                "port": 443,
+                "protocol": "HTTPS",
+                "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+                "default_action": [
+                  {
+                    "type": "forward",
+                    "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                    "order": 1,
+                    "forward": [],
+                    "redirect": [],
+                    "fixed_response": []
+                  }
+                ]
+              },
+              "sensitive_values": {
+                "default_action": [
+                  {
+                    "forward": [],
+                    "redirect": [],
+                    "fixed_response": []
+                  }
+                ]
+              }
+            },
+            {
+              "address": "module.storefront.aws_iam_role.web",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "storefront-web",
+                "path": "/",
+                "description": null,
+                "max_session_duration": 3600,
+                "force_detach_policies": false,
+                "permissions_boundary": null,
+                "tags": null,
+                "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+                "arn": "arn:aws:iam::123456789012:role/storefront-web",
+                "id": "storefront-web",
+                "unique_id": "AROASTOREFRONTWEBXXXX",
+                "create_date": "2025-03-14T09:12:44Z",
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "name_prefix": "",
+                "tags_all": {}
+              },
+              "sensitive_values": {
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.storefront.aws_iam_role_policy.web",
+              "mode": "managed",
+              "type": "aws_iam_role_policy",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "storefront-web:storefront-web",
+                "name": "storefront-web",
+                "role": "storefront-web",
+                "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.storefront.aws_iam_instance_profile.web",
+              "mode": "managed",
+              "type": "aws_iam_instance_profile",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "storefront-web",
+                "name": "storefront-web",
+                "role": "storefront-web",
+                "arn": "arn:aws:iam::123456789012:instance-profile/storefront-web"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.storefront.aws_launch_template.web",
+              "mode": "managed",
+              "type": "aws_launch_template",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "lt-0f1e2d3c4b5a69788",
+                "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0f1e2d3c4b5a69788",
+                "name": "storefront-web",
+                "image_id": "ami-0a1b2c3d4e5f67890",
+                "instance_type": "m6i.large",
+                "latest_version": 14,
+                "update_default_version": true,
+                "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+                "vpc_security_group_ids": [
+                  "sg-0b2c3d4e5f6071829"
+                ],
+                "iam_instance_profile": [
+                  {
+                    "arn": "",
+                    "name": "storefront-web"
+                  }
+                ],
+                "metadata_options": [
+                  {
+                    "http_endpoint": "enabled",
+                    "http_tokens": "optional",
+                    "http_put_response_hop_limit": 1,
+                    "instance_metadata_tags": "disabled",
+                    "http_protocol_ipv6": "disabled"
+                  }
+                ],
+                "tag_specifications": [
+                  {
+                    "resource_type": "instance",
+                    "tags": {
+                      "Name": "storefront-web",
+                      "service": "storefront"
+                    }
+                  }
+                ],
+                "tags": {
+                  "service": "storefront"
+                }
+              },
+              "sensitive_values": {
+                "vpc_security_group_ids": [],
+                "iam_instance_profile": [
+                  {}
+                ],
+                "metadata_options": [
+                  {}
+                ],
+                "tag_specifications": [
+                  {
+                    "tags": {}
+                  }
+                ],
+                "tags": {}
+              }
+            },
+            {
+              "address": "module.storefront.aws_autoscaling_group.web",
+              "mode": "managed",
+              "type": "aws_autoscaling_group",
+              "name": "web",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "storefront-web",
+                "name": "storefront-web",
+                "min_size": 3,
+                "max_size": 12,
+                "desired_capacity": 4,
+                "vpc_zone_identifier": [
+                  "subnet-0aa11bb22cc33dd44",
+                  "subnet-0ee55ff66aa77bb88"
+                ],
+                "target_group_arns": [
+                  "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+                ],
+                "health_check_type": "ELB",
+                "launch_template": [
+                  {
+                    "id": "lt-0f1e2d3c4b5a69788",
+                    "name": "storefront-web",
+                    "version": null
+                  }
+                ],
+                "mixed_instances_policy": [],
+                "load_balancers": []
+              },
+              "sensitive_values": {
+                "vpc_zone_identifier": [],
+                "target_group_arns": [],
+                "launch_template": [
+                  {}
+                ],
+                "mixed_instances_policy": [],
+                "load_balancers": []
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_subnet.public_a",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "subnet-0aa11bb22cc33dd44",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0aa11bb22cc33dd44",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "cidr_block": "10.30.0.0/24",
+          "availability_zone": "eu-west-1a",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Name": "prod-public-a"
+          }
+        },
+        "after": {
+          "id": "subnet-0aa11bb22cc33dd44",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0aa11bb22cc33dd44",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "cidr_block": "10.30.0.0/24",
+          "availability_zone": "eu-west-1a",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Name": "prod-public-a"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {}
+        },
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.public_b",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "public_b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "subnet-0ee55ff66aa77bb88",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0ee55ff66aa77bb88",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "cidr_block": "10.30.1.0/24",
+          "availability_zone": "eu-west-1b",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Name": "prod-public-b"
+          }
+        },
+        "after": {
+          "id": "subnet-0ee55ff66aa77bb88",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0ee55ff66aa77bb88",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "cidr_block": "10.30.1.0/24",
+          "availability_zone": "eu-west-1b",
+          "map_public_ip_on_launch": true,
+          "tags": {
+            "Name": "prod-public-b"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {}
+        },
+        "after_sensitive": {
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route_table.public",
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "public",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "rtb-0d1c2b3a4f5e60718",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "propagating_vgws": [],
+          "route": [
+            {
+              "cidr_block": "0.0.0.0/0",
+              "gateway_id": "igw-0a9b8c7d6e5f40312",
+              "nat_gateway_id": "",
+              "ipv6_cidr_block": "",
+              "transit_gateway_id": "",
+              "vpc_peering_connection_id": "",
+              "network_interface_id": ""
+            }
+          ],
+          "tags": {
+            "Name": "prod-public"
+          }
+        },
+        "after": {
+          "id": "rtb-0d1c2b3a4f5e60718",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "propagating_vgws": [],
+          "route": [
+            {
+              "cidr_block": "0.0.0.0/0",
+              "gateway_id": "igw-0a9b8c7d6e5f40312",
+              "nat_gateway_id": "",
+              "ipv6_cidr_block": "",
+              "transit_gateway_id": "",
+              "vpc_peering_connection_id": "",
+              "network_interface_id": ""
+            }
+          ],
+          "tags": {
+            "Name": "prod-public"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "propagating_vgws": [],
+          "route": [
+            {}
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "propagating_vgws": [],
+          "route": [
+            {}
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_route_table_association.public_a",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "rtbassoc-001a2b3c4d5e6f7081",
+          "subnet_id": "subnet-0aa11bb22cc33dd44",
+          "route_table_id": "rtb-0d1c2b3a4f5e60718",
+          "gateway_id": ""
+        },
+        "after": {
+          "id": "rtbassoc-001a2b3c4d5e6f7081",
+          "subnet_id": "subnet-0aa11bb22cc33dd44",
+          "route_table_id": "rtb-0d1c2b3a4f5e60718",
+          "gateway_id": ""
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_route_table_association.public_b",
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "public_b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "rtbassoc-011a2b3c4d5e6f7081",
+          "subnet_id": "subnet-0ee55ff66aa77bb88",
+          "route_table_id": "rtb-0d1c2b3a4f5e60718",
+          "gateway_id": ""
+        },
+        "after": {
+          "id": "rtbassoc-011a2b3c4d5e6f7081",
+          "subnet_id": "subnet-0ee55ff66aa77bb88",
+          "route_table_id": "rtb-0d1c2b3a4f5e60718",
+          "gateway_id": ""
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.storefront.aws_security_group.alb",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "alb",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "sg-0a1b2c3d4e5f60718",
+          "name": "storefront-alb",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "public ALB",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "HTTPS",
+              "from_port": 443,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 443
+            },
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "HTTP redirect",
+              "from_port": 80,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 80
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "storefront-alb"
+          }
+        },
+        "after": {
+          "id": "sg-0a1b2c3d4e5f60718",
+          "name": "storefront-alb",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "public ALB",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "HTTPS",
+              "from_port": 443,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 443
+            },
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "HTTP redirect",
+              "from_port": 80,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 80
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "storefront-alb"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            },
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            },
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_security_group.app",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "app",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "sg-0b2c3d4e5f6071829",
+          "name": "storefront-app",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "app tier",
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "description": "from ALB",
+              "from_port": 8080,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [
+                "sg-0a1b2c3d4e5f60718"
+              ],
+              "self": false,
+              "to_port": 8080
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "storefront-app"
+          }
+        },
+        "after": {
+          "id": "sg-0b2c3d4e5f6071829",
+          "name": "storefront-app",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "app tier",
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "description": "from ALB",
+              "from_port": 8080,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [
+                "sg-0a1b2c3d4e5f60718"
+              ],
+              "self": false,
+              "to_port": 8080
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "storefront-app"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_lb.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_lb",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "name": "storefront-web",
+          "internal": false,
+          "load_balancer_type": "application",
+          "security_groups": [
+            "sg-0a1b2c3d4e5f60718"
+          ],
+          "subnets": [
+            "subnet-0aa11bb22cc33dd44",
+            "subnet-0ee55ff66aa77bb88"
+          ],
+          "dns_name": "storefront-web-1234567890.eu-west-1.elb.amazonaws.com",
+          "enable_deletion_protection": true,
+          "tags": {}
+        },
+        "after": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "name": "storefront-web",
+          "internal": false,
+          "load_balancer_type": "application",
+          "security_groups": [
+            "sg-0a1b2c3d4e5f60718"
+          ],
+          "subnets": [
+            "subnet-0aa11bb22cc33dd44",
+            "subnet-0ee55ff66aa77bb88"
+          ],
+          "dns_name": "storefront-web-1234567890.eu-west-1.elb.amazonaws.com",
+          "enable_deletion_protection": true,
+          "tags": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "security_groups": [],
+          "subnets": [],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "security_groups": [],
+          "subnets": [],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_lb_target_group.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_lb_target_group",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+          "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+          "name": "storefront-web",
+          "port": 8080,
+          "protocol": "HTTP",
+          "target_type": "instance",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516"
+        },
+        "after": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+          "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+          "name": "storefront-web",
+          "port": 8080,
+          "protocol": "HTTP",
+          "target_type": "instance",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.storefront.aws_lb_listener.https",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_lb_listener",
+      "name": "https",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:listener/app/storefront-web/7e3c2a1b9d8f4e60/9a8b7c6d5e4f3a21",
+          "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "port": 443,
+          "protocol": "HTTPS",
+          "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "default_action": [
+            {
+              "type": "forward",
+              "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+              "order": 1,
+              "forward": [],
+              "redirect": [],
+              "fixed_response": []
+            }
+          ]
+        },
+        "after": {
+          "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:listener/app/storefront-web/7e3c2a1b9d8f4e60/9a8b7c6d5e4f3a21",
+          "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+          "port": 443,
+          "protocol": "HTTPS",
+          "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+          "default_action": [
+            {
+              "type": "forward",
+              "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+              "order": 1,
+              "forward": [],
+              "redirect": [],
+              "fixed_response": []
+            }
+          ]
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "default_action": [
+            {
+              "forward": [],
+              "redirect": [],
+              "fixed_response": []
+            }
+          ]
+        },
+        "after_sensitive": {
+          "default_action": [
+            {
+              "forward": [],
+              "redirect": [],
+              "fixed_response": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_iam_role.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "storefront-web",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+          "arn": "arn:aws:iam::123456789012:role/storefront-web",
+          "id": "storefront-web",
+          "unique_id": "AROASTOREFRONTWEBXXXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after": {
+          "name": "storefront-web",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": null,
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+          "arn": "arn:aws:iam::123456789012:role/storefront-web",
+          "id": "storefront-web",
+          "unique_id": "AROASTOREFRONTWEBXXXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_iam_role_policy.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "storefront-web:storefront-web",
+          "name": "storefront-web",
+          "role": "storefront-web",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+        },
+        "after": {
+          "id": "storefront-web:storefront-web",
+          "name": "storefront-web",
+          "role": "storefront-web",
+          "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.storefront.aws_iam_instance_profile.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_iam_instance_profile",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "storefront-web",
+          "name": "storefront-web",
+          "role": "storefront-web",
+          "arn": "arn:aws:iam::123456789012:instance-profile/storefront-web"
+        },
+        "after": {
+          "id": "storefront-web",
+          "name": "storefront-web",
+          "role": "storefront-web",
+          "arn": "arn:aws:iam::123456789012:instance-profile/storefront-web"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.storefront.aws_launch_template.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_launch_template",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "lt-0f1e2d3c4b5a69788",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0f1e2d3c4b5a69788",
+          "name": "storefront-web",
+          "image_id": "ami-0a1b2c3d4e5f67890",
+          "instance_type": "m6i.large",
+          "latest_version": 14,
+          "update_default_version": true,
+          "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+          "vpc_security_group_ids": [
+            "sg-0b2c3d4e5f6071829"
+          ],
+          "iam_instance_profile": [
+            {
+              "arn": "",
+              "name": "storefront-web"
+            }
+          ],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "required",
+              "http_put_response_hop_limit": 1,
+              "instance_metadata_tags": "disabled",
+              "http_protocol_ipv6": "disabled"
+            }
+          ],
+          "tag_specifications": [
+            {
+              "resource_type": "instance",
+              "tags": {
+                "Name": "storefront-web",
+                "service": "storefront"
+              }
+            }
+          ],
+          "tags": {
+            "service": "storefront"
+          }
+        },
+        "after": {
+          "id": "lt-0f1e2d3c4b5a69788",
+          "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0f1e2d3c4b5a69788",
+          "name": "storefront-web",
+          "image_id": "ami-0a1b2c3d4e5f67890",
+          "instance_type": "m6i.large",
+          "latest_version": 14,
+          "update_default_version": true,
+          "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+          "vpc_security_group_ids": [
+            "sg-0b2c3d4e5f6071829"
+          ],
+          "iam_instance_profile": [
+            {
+              "arn": "",
+              "name": "storefront-web"
+            }
+          ],
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "optional",
+              "http_put_response_hop_limit": 1,
+              "instance_metadata_tags": "disabled",
+              "http_protocol_ipv6": "disabled"
+            }
+          ],
+          "tag_specifications": [
+            {
+              "resource_type": "instance",
+              "tags": {
+                "Name": "storefront-web",
+                "service": "storefront"
+              }
+            }
+          ],
+          "tags": {
+            "service": "storefront"
+          }
+        },
+        "after_unknown": {
+          "latest_version": true,
+          "metadata_options": [
+            {}
+          ],
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "vpc_security_group_ids": [],
+          "iam_instance_profile": [
+            {}
+          ],
+          "metadata_options": [
+            {}
+          ],
+          "tag_specifications": [
+            {
+              "tags": {}
+            }
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "vpc_security_group_ids": [],
+          "iam_instance_profile": [
+            {}
+          ],
+          "metadata_options": [
+            {}
+          ],
+          "tag_specifications": [
+            {
+              "tags": {}
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "module.storefront.aws_autoscaling_group.web",
+      "module_address": "module.storefront",
+      "mode": "managed",
+      "type": "aws_autoscaling_group",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "id": "storefront-web",
+          "name": "storefront-web",
+          "min_size": 3,
+          "max_size": 12,
+          "desired_capacity": 4,
+          "vpc_zone_identifier": [
+            "subnet-0aa11bb22cc33dd44",
+            "subnet-0ee55ff66aa77bb88"
+          ],
+          "target_group_arns": [
+            "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+          ],
+          "health_check_type": "ELB",
+          "launch_template": [
+            {
+              "id": "lt-0f1e2d3c4b5a69788",
+              "name": "storefront-web",
+              "version": "14"
+            }
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        },
+        "after": {
+          "id": "storefront-web",
+          "name": "storefront-web",
+          "min_size": 3,
+          "max_size": 12,
+          "desired_capacity": 4,
+          "vpc_zone_identifier": [
+            "subnet-0aa11bb22cc33dd44",
+            "subnet-0ee55ff66aa77bb88"
+          ],
+          "target_group_arns": [
+            "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+          ],
+          "health_check_type": "ELB",
+          "launch_template": [
+            {
+              "id": "lt-0f1e2d3c4b5a69788",
+              "name": "storefront-web",
+              "version": null
+            }
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        },
+        "after_unknown": {
+          "launch_template": [
+            {
+              "version": true
+            }
+          ]
+        },
+        "before_sensitive": {
+          "vpc_zone_identifier": [],
+          "target_group_arns": [],
+          "launch_template": [
+            {}
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        },
+        "after_sensitive": {
+          "vpc_zone_identifier": [],
+          "target_group_arns": [],
+          "launch_template": [
+            {}
+          ],
+          "mixed_instances_policy": [],
+          "load_balancers": []
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.bastion",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "bastion",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "sg-0c3d4e5f607182930",
+          "name": "bastion",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "bastion",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "203.0.113.0/24"
+              ],
+              "description": "office VPN",
+              "from_port": 22,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 22
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "bastion"
+          }
+        },
+        "after": {
+          "id": "sg-0c3d4e5f607182930",
+          "name": "bastion",
+          "vpc_id": "vpc-0c4a7e1d2b3f40516",
+          "description": "bastion",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "203.0.113.0/24"
+              ],
+              "description": "office VPN",
+              "from_port": 22,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 22
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "",
+              "from_port": 0,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "-1",
+              "security_groups": [],
+              "self": false,
+              "to_port": 0
+            }
+          ],
+          "tags": {
+            "Name": "bastion"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "ingress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "egress": [
+            {
+              "cidr_blocks": [],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "aws_instance.bastion",
+      "mode": "managed",
+      "type": "aws_instance",
+      "name": "bastion",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "i-0123456789abcdef0",
+          "ami": "ami-0a1b2c3d4e5f67890",
+          "instance_type": "t3.micro",
+          "subnet_id": "subnet-0aa11bb22cc33dd44",
+          "vpc_security_group_ids": [
+            "sg-0c3d4e5f607182930"
+          ],
+          "associate_public_ip_address": true,
+          "public_ip": "203.0.113.45",
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "required",
+              "http_put_response_hop_limit": 1,
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "root_block_device": [
+            {
+              "encrypted": true,
+              "volume_size": 20,
+              "volume_type": "gp3"
+            }
+          ],
+          "tags": {
+            "Name": "bastion"
+          }
+        },
+        "after": {
+          "id": "i-0123456789abcdef0",
+          "ami": "ami-0a1b2c3d4e5f67890",
+          "instance_type": "t3.micro",
+          "subnet_id": "subnet-0aa11bb22cc33dd44",
+          "vpc_security_group_ids": [
+            "sg-0c3d4e5f607182930"
+          ],
+          "associate_public_ip_address": true,
+          "public_ip": "203.0.113.45",
+          "metadata_options": [
+            {
+              "http_endpoint": "enabled",
+              "http_tokens": "required",
+              "http_put_response_hop_limit": 1,
+              "instance_metadata_tags": "disabled"
+            }
+          ],
+          "root_block_device": [
+            {
+              "encrypted": true,
+              "volume_size": 20,
+              "volume_type": "gp3"
+            }
+          ],
+          "tags": {
+            "Name": "bastion"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "vpc_security_group_ids": [],
+          "metadata_options": [
+            {}
+          ],
+          "root_block_device": [
+            {}
+          ],
+          "tags": {}
+        },
+        "after_sensitive": {
+          "vpc_security_group_ids": [],
+          "metadata_options": [
+            {}
+          ],
+          "root_block_device": [
+            {}
+          ],
+          "tags": {}
+        }
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [
+          {
+            "address": "aws_subnet.public_a",
+            "mode": "managed",
+            "type": "aws_subnet",
+            "name": "public_a",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "subnet-0aa11bb22cc33dd44",
+              "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0aa11bb22cc33dd44",
+              "vpc_id": "vpc-0c4a7e1d2b3f40516",
+              "cidr_block": "10.30.0.0/24",
+              "availability_zone": "eu-west-1a",
+              "map_public_ip_on_launch": true,
+              "tags": {
+                "Name": "prod-public-a"
+              }
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_subnet.public_b",
+            "mode": "managed",
+            "type": "aws_subnet",
+            "name": "public_b",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "subnet-0ee55ff66aa77bb88",
+              "arn": "arn:aws:ec2:eu-west-1:123456789012:subnet/subnet-0ee55ff66aa77bb88",
+              "vpc_id": "vpc-0c4a7e1d2b3f40516",
+              "cidr_block": "10.30.1.0/24",
+              "availability_zone": "eu-west-1b",
+              "map_public_ip_on_launch": true,
+              "tags": {
+                "Name": "prod-public-b"
+              }
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_route_table.public",
+            "mode": "managed",
+            "type": "aws_route_table",
+            "name": "public",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "rtb-0d1c2b3a4f5e60718",
+              "vpc_id": "vpc-0c4a7e1d2b3f40516",
+              "propagating_vgws": [],
+              "route": [
+                {
+                  "cidr_block": "0.0.0.0/0",
+                  "gateway_id": "igw-0a9b8c7d6e5f40312",
+                  "nat_gateway_id": "",
+                  "ipv6_cidr_block": "",
+                  "transit_gateway_id": "",
+                  "vpc_peering_connection_id": "",
+                  "network_interface_id": ""
+                }
+              ],
+              "tags": {
+                "Name": "prod-public"
+              }
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_route_table_association.public_a",
+            "mode": "managed",
+            "type": "aws_route_table_association",
+            "name": "public_a",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "rtbassoc-001a2b3c4d5e6f7081",
+              "subnet_id": "subnet-0aa11bb22cc33dd44",
+              "route_table_id": "rtb-0d1c2b3a4f5e60718",
+              "gateway_id": ""
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_route_table_association.public_b",
+            "mode": "managed",
+            "type": "aws_route_table_association",
+            "name": "public_b",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "rtbassoc-011a2b3c4d5e6f7081",
+              "subnet_id": "subnet-0ee55ff66aa77bb88",
+              "route_table_id": "rtb-0d1c2b3a4f5e60718",
+              "gateway_id": ""
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_security_group.bastion",
+            "mode": "managed",
+            "type": "aws_security_group",
+            "name": "bastion",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "sg-0c3d4e5f607182930",
+              "name": "bastion",
+              "vpc_id": "vpc-0c4a7e1d2b3f40516",
+              "description": "bastion",
+              "ingress": [
+                {
+                  "cidr_blocks": [
+                    "203.0.113.0/24"
+                  ],
+                  "description": "office VPN",
+                  "from_port": 22,
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "protocol": "tcp",
+                  "security_groups": [],
+                  "self": false,
+                  "to_port": 22
+                }
+              ],
+              "egress": [
+                {
+                  "cidr_blocks": [
+                    "0.0.0.0/0"
+                  ],
+                  "description": "",
+                  "from_port": 0,
+                  "ipv6_cidr_blocks": [],
+                  "prefix_list_ids": [],
+                  "protocol": "-1",
+                  "security_groups": [],
+                  "self": false,
+                  "to_port": 0
+                }
+              ],
+              "tags": {
+                "Name": "bastion"
+              }
+            },
+            "sensitive_values": {}
+          },
+          {
+            "address": "aws_instance.bastion",
+            "mode": "managed",
+            "type": "aws_instance",
+            "name": "bastion",
+            "provider_name": "registry.terraform.io/hashicorp/aws",
+            "schema_version": 0,
+            "values": {
+              "id": "i-0123456789abcdef0",
+              "ami": "ami-0a1b2c3d4e5f67890",
+              "instance_type": "t3.micro",
+              "subnet_id": "subnet-0aa11bb22cc33dd44",
+              "vpc_security_group_ids": [
+                "sg-0c3d4e5f607182930"
+              ],
+              "associate_public_ip_address": true,
+              "public_ip": "203.0.113.45",
+              "metadata_options": [
+                {
+                  "http_endpoint": "enabled",
+                  "http_tokens": "required",
+                  "http_put_response_hop_limit": 1,
+                  "instance_metadata_tags": "disabled"
+                }
+              ],
+              "root_block_device": [
+                {
+                  "encrypted": true,
+                  "volume_size": 20,
+                  "volume_type": "gp3"
+                }
+              ],
+              "tags": {
+                "Name": "bastion"
+              }
+            },
+            "sensitive_values": {}
+          }
+        ],
+        "child_modules": [
+          {
+            "address": "module.storefront",
+            "resources": [
+              {
+                "address": "module.storefront.aws_security_group.alb",
+                "mode": "managed",
+                "type": "aws_security_group",
+                "name": "alb",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "sg-0a1b2c3d4e5f60718",
+                  "name": "storefront-alb",
+                  "vpc_id": "vpc-0c4a7e1d2b3f40516",
+                  "description": "public ALB",
+                  "ingress": [
+                    {
+                      "cidr_blocks": [
+                        "0.0.0.0/0"
+                      ],
+                      "description": "HTTPS",
+                      "from_port": 443,
+                      "ipv6_cidr_blocks": [],
+                      "prefix_list_ids": [],
+                      "protocol": "tcp",
+                      "security_groups": [],
+                      "self": false,
+                      "to_port": 443
+                    },
+                    {
+                      "cidr_blocks": [
+                        "0.0.0.0/0"
+                      ],
+                      "description": "HTTP redirect",
+                      "from_port": 80,
+                      "ipv6_cidr_blocks": [],
+                      "prefix_list_ids": [],
+                      "protocol": "tcp",
+                      "security_groups": [],
+                      "self": false,
+                      "to_port": 80
+                    }
+                  ],
+                  "egress": [
+                    {
+                      "cidr_blocks": [
+                        "0.0.0.0/0"
+                      ],
+                      "description": "",
+                      "from_port": 0,
+                      "ipv6_cidr_blocks": [],
+                      "prefix_list_ids": [],
+                      "protocol": "-1",
+                      "security_groups": [],
+                      "self": false,
+                      "to_port": 0
+                    }
+                  ],
+                  "tags": {
+                    "Name": "storefront-alb"
+                  }
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_security_group.app",
+                "mode": "managed",
+                "type": "aws_security_group",
+                "name": "app",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "sg-0b2c3d4e5f6071829",
+                  "name": "storefront-app",
+                  "vpc_id": "vpc-0c4a7e1d2b3f40516",
+                  "description": "app tier",
+                  "ingress": [
+                    {
+                      "cidr_blocks": [],
+                      "description": "from ALB",
+                      "from_port": 8080,
+                      "ipv6_cidr_blocks": [],
+                      "prefix_list_ids": [],
+                      "protocol": "tcp",
+                      "security_groups": [
+                        "sg-0a1b2c3d4e5f60718"
+                      ],
+                      "self": false,
+                      "to_port": 8080
+                    }
+                  ],
+                  "egress": [
+                    {
+                      "cidr_blocks": [
+                        "0.0.0.0/0"
+                      ],
+                      "description": "",
+                      "from_port": 0,
+                      "ipv6_cidr_blocks": [],
+                      "prefix_list_ids": [],
+                      "protocol": "-1",
+                      "security_groups": [],
+                      "self": false,
+                      "to_port": 0
+                    }
+                  ],
+                  "tags": {
+                    "Name": "storefront-app"
+                  }
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_lb.web",
+                "mode": "managed",
+                "type": "aws_lb",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                  "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                  "name": "storefront-web",
+                  "internal": false,
+                  "load_balancer_type": "application",
+                  "security_groups": [
+                    "sg-0a1b2c3d4e5f60718"
+                  ],
+                  "subnets": [
+                    "subnet-0aa11bb22cc33dd44",
+                    "subnet-0ee55ff66aa77bb88"
+                  ],
+                  "dns_name": "storefront-web-1234567890.eu-west-1.elb.amazonaws.com",
+                  "enable_deletion_protection": true,
+                  "tags": {}
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_lb_target_group.web",
+                "mode": "managed",
+                "type": "aws_lb_target_group",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                  "arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                  "name": "storefront-web",
+                  "port": 8080,
+                  "protocol": "HTTP",
+                  "target_type": "instance",
+                  "vpc_id": "vpc-0c4a7e1d2b3f40516"
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_lb_listener.https",
+                "mode": "managed",
+                "type": "aws_lb_listener",
+                "name": "https",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:listener/app/storefront-web/7e3c2a1b9d8f4e60/9a8b7c6d5e4f3a21",
+                  "load_balancer_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60",
+                  "port": 443,
+                  "protocol": "HTTPS",
+                  "ssl_policy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+                  "default_action": [
+                    {
+                      "type": "forward",
+                      "target_group_arn": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b",
+                      "order": 1,
+                      "forward": [],
+                      "redirect": [],
+                      "fixed_response": []
+                    }
+                  ]
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_iam_role.web",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "name": "storefront-web",
+                  "path": "/",
+                  "description": null,
+                  "max_session_duration": 3600,
+                  "force_detach_policies": false,
+                  "permissions_boundary": null,
+                  "tags": null,
+                  "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}",
+                  "arn": "arn:aws:iam::123456789012:role/storefront-web",
+                  "id": "storefront-web",
+                  "unique_id": "AROASTOREFRONTWEBXXXX",
+                  "create_date": "2025-03-14T09:12:44Z",
+                  "managed_policy_arns": [],
+                  "inline_policy": [],
+                  "name_prefix": "",
+                  "tags_all": {}
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_iam_role_policy.web",
+                "mode": "managed",
+                "type": "aws_iam_role_policy",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "storefront-web:storefront-web",
+                  "name": "storefront-web",
+                  "role": "storefront-web",
+                  "policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_iam_instance_profile.web",
+                "mode": "managed",
+                "type": "aws_iam_instance_profile",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "storefront-web",
+                  "name": "storefront-web",
+                  "role": "storefront-web",
+                  "arn": "arn:aws:iam::123456789012:instance-profile/storefront-web"
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_launch_template.web",
+                "mode": "managed",
+                "type": "aws_launch_template",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "lt-0f1e2d3c4b5a69788",
+                  "arn": "arn:aws:ec2:eu-west-1:123456789012:launch-template/lt-0f1e2d3c4b5a69788",
+                  "name": "storefront-web",
+                  "image_id": "ami-0a1b2c3d4e5f67890",
+                  "instance_type": "m6i.large",
+                  "latest_version": 14,
+                  "update_default_version": true,
+                  "user_data": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg==",
+                  "vpc_security_group_ids": [
+                    "sg-0b2c3d4e5f6071829"
+                  ],
+                  "iam_instance_profile": [
+                    {
+                      "arn": "",
+                      "name": "storefront-web"
+                    }
+                  ],
+                  "metadata_options": [
+                    {
+                      "http_endpoint": "enabled",
+                      "http_tokens": "required",
+                      "http_put_response_hop_limit": 1,
+                      "instance_metadata_tags": "disabled",
+                      "http_protocol_ipv6": "disabled"
+                    }
+                  ],
+                  "tag_specifications": [
+                    {
+                      "resource_type": "instance",
+                      "tags": {
+                        "Name": "storefront-web",
+                        "service": "storefront"
+                      }
+                    }
+                  ],
+                  "tags": {
+                    "service": "storefront"
+                  }
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.storefront.aws_autoscaling_group.web",
+                "mode": "managed",
+                "type": "aws_autoscaling_group",
+                "name": "web",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "storefront-web",
+                  "name": "storefront-web",
+                  "min_size": 3,
+                  "max_size": 12,
+                  "desired_capacity": 4,
+                  "vpc_zone_identifier": [
+                    "subnet-0aa11bb22cc33dd44",
+                    "subnet-0ee55ff66aa77bb88"
+                  ],
+                  "target_group_arns": [
+                    "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+                  ],
+                  "health_check_type": "ELB",
+                  "launch_template": [
+                    {
+                      "id": "lt-0f1e2d3c4b5a69788",
+                      "name": "storefront-web",
+                      "version": "14"
+                    }
+                  ],
+                  "mixed_instances_policy": [],
+                  "load_balancers": []
+                },
+                "sensitive_values": {}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_subnet.public_a",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "constant_value": "vpc-0c4a7e1d2b3f40516"
+            },
+            "cidr_block": {
+              "constant_value": "10.30.0.0/24"
+            },
+            "availability_zone": {
+              "constant_value": "eu-west-1a"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "prod-public-a"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_subnet.public_b",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "public_b",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "constant_value": "vpc-0c4a7e1d2b3f40516"
+            },
+            "cidr_block": {
+              "constant_value": "10.30.1.0/24"
+            },
+            "availability_zone": {
+              "constant_value": "eu-west-1b"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": true
+            },
+            "tags": {
+              "constant_value": {
+                "Name": "prod-public-b"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table.public",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "public",
+          "provider_config_key": "aws",
+          "expressions": {
+            "vpc_id": {
+              "constant_value": "vpc-0c4a7e1d2b3f40516"
+            },
+            "propagating_vgws": {
+              "constant_value": []
+            },
+            "route": [
+              {
+                "cidr_block": {
+                  "constant_value": "0.0.0.0/0"
+                },
+                "gateway_id": {
+                  "constant_value": "igw-0a9b8c7d6e5f40312"
+                },
+                "nat_gateway_id": {
+                  "constant_value": ""
+                },
+                "ipv6_cidr_block": {
+                  "constant_value": ""
+                },
+                "transit_gateway_id": {
+                  "constant_value": ""
+                },
+                "vpc_peering_connection_id": {
+                  "constant_value": ""
+                },
+                "network_interface_id": {
+                  "constant_value": ""
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {
+                "Name": "prod-public"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table_association.public_a",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_a",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "constant_value": "subnet-0aa11bb22cc33dd44"
+            },
+            "route_table_id": {
+              "constant_value": "rtb-0d1c2b3a4f5e60718"
+            },
+            "gateway_id": {
+              "constant_value": ""
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_route_table_association.public_b",
+          "mode": "managed",
+          "type": "aws_route_table_association",
+          "name": "public_b",
+          "provider_config_key": "aws",
+          "expressions": {
+            "subnet_id": {
+              "constant_value": "subnet-0ee55ff66aa77bb88"
+            },
+            "route_table_id": {
+              "constant_value": "rtb-0d1c2b3a4f5e60718"
+            },
+            "gateway_id": {
+              "constant_value": ""
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_security_group.bastion",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "bastion",
+          "provider_config_key": "aws",
+          "expressions": {
+            "name": {
+              "constant_value": "bastion"
+            },
+            "vpc_id": {
+              "constant_value": "vpc-0c4a7e1d2b3f40516"
+            },
+            "description": {
+              "constant_value": "bastion"
+            },
+            "ingress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "203.0.113.0/24"
+                  ]
+                },
+                "description": {
+                  "constant_value": "office VPN"
+                },
+                "from_port": {
+                  "constant_value": 22
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "tcp"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 22
+                }
+              }
+            ],
+            "egress": [
+              {
+                "cidr_blocks": {
+                  "constant_value": [
+                    "0.0.0.0/0"
+                  ]
+                },
+                "description": {
+                  "constant_value": ""
+                },
+                "from_port": {
+                  "constant_value": 0
+                },
+                "ipv6_cidr_blocks": {
+                  "constant_value": []
+                },
+                "prefix_list_ids": {
+                  "constant_value": []
+                },
+                "protocol": {
+                  "constant_value": "-1"
+                },
+                "security_groups": {
+                  "constant_value": []
+                },
+                "self": {
+                  "constant_value": false
+                },
+                "to_port": {
+                  "constant_value": 0
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {
+                "Name": "bastion"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_instance.bastion",
+          "mode": "managed",
+          "type": "aws_instance",
+          "name": "bastion",
+          "provider_config_key": "aws",
+          "expressions": {
+            "ami": {
+              "constant_value": "ami-0a1b2c3d4e5f67890"
+            },
+            "instance_type": {
+              "constant_value": "t3.micro"
+            },
+            "subnet_id": {
+              "constant_value": "subnet-0aa11bb22cc33dd44"
+            },
+            "vpc_security_group_ids": {
+              "constant_value": [
+                "sg-0c3d4e5f607182930"
+              ]
+            },
+            "associate_public_ip_address": {
+              "constant_value": true
+            },
+            "public_ip": {
+              "constant_value": "203.0.113.45"
+            },
+            "metadata_options": [
+              {
+                "http_endpoint": {
+                  "constant_value": "enabled"
+                },
+                "http_tokens": {
+                  "constant_value": "required"
+                },
+                "http_put_response_hop_limit": {
+                  "constant_value": 1
+                },
+                "instance_metadata_tags": {
+                  "constant_value": "disabled"
+                }
+              }
+            ],
+            "root_block_device": [
+              {
+                "encrypted": {
+                  "constant_value": true
+                },
+                "volume_size": {
+                  "constant_value": 20
+                },
+                "volume_type": {
+                  "constant_value": "gp3"
+                }
+              }
+            ],
+            "tags": {
+              "constant_value": {
+                "Name": "bastion"
+              }
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {
+        "storefront": {
+          "source": "./modules/storefront",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_security_group.alb",
+                "mode": "managed",
+                "type": "aws_security_group",
+                "name": "alb",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-alb"
+                  },
+                  "vpc_id": {
+                    "constant_value": "vpc-0c4a7e1d2b3f40516"
+                  },
+                  "description": {
+                    "constant_value": "public ALB"
+                  },
+                  "ingress": [
+                    {
+                      "cidr_blocks": {
+                        "constant_value": [
+                          "0.0.0.0/0"
+                        ]
+                      },
+                      "description": {
+                        "constant_value": "HTTPS"
+                      },
+                      "from_port": {
+                        "constant_value": 443
+                      },
+                      "ipv6_cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "prefix_list_ids": {
+                        "constant_value": []
+                      },
+                      "protocol": {
+                        "constant_value": "tcp"
+                      },
+                      "security_groups": {
+                        "constant_value": []
+                      },
+                      "self": {
+                        "constant_value": false
+                      },
+                      "to_port": {
+                        "constant_value": 443
+                      }
+                    },
+                    {
+                      "cidr_blocks": {
+                        "constant_value": [
+                          "0.0.0.0/0"
+                        ]
+                      },
+                      "description": {
+                        "constant_value": "HTTP redirect"
+                      },
+                      "from_port": {
+                        "constant_value": 80
+                      },
+                      "ipv6_cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "prefix_list_ids": {
+                        "constant_value": []
+                      },
+                      "protocol": {
+                        "constant_value": "tcp"
+                      },
+                      "security_groups": {
+                        "constant_value": []
+                      },
+                      "self": {
+                        "constant_value": false
+                      },
+                      "to_port": {
+                        "constant_value": 80
+                      }
+                    }
+                  ],
+                  "egress": [
+                    {
+                      "cidr_blocks": {
+                        "constant_value": [
+                          "0.0.0.0/0"
+                        ]
+                      },
+                      "description": {
+                        "constant_value": ""
+                      },
+                      "from_port": {
+                        "constant_value": 0
+                      },
+                      "ipv6_cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "prefix_list_ids": {
+                        "constant_value": []
+                      },
+                      "protocol": {
+                        "constant_value": "-1"
+                      },
+                      "security_groups": {
+                        "constant_value": []
+                      },
+                      "self": {
+                        "constant_value": false
+                      },
+                      "to_port": {
+                        "constant_value": 0
+                      }
+                    }
+                  ],
+                  "tags": {
+                    "constant_value": {
+                      "Name": "storefront-alb"
+                    }
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_security_group.app",
+                "mode": "managed",
+                "type": "aws_security_group",
+                "name": "app",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-app"
+                  },
+                  "vpc_id": {
+                    "constant_value": "vpc-0c4a7e1d2b3f40516"
+                  },
+                  "description": {
+                    "constant_value": "app tier"
+                  },
+                  "ingress": [
+                    {
+                      "cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "description": {
+                        "constant_value": "from ALB"
+                      },
+                      "from_port": {
+                        "constant_value": 8080
+                      },
+                      "ipv6_cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "prefix_list_ids": {
+                        "constant_value": []
+                      },
+                      "protocol": {
+                        "constant_value": "tcp"
+                      },
+                      "security_groups": {
+                        "constant_value": [
+                          "sg-0a1b2c3d4e5f60718"
+                        ]
+                      },
+                      "self": {
+                        "constant_value": false
+                      },
+                      "to_port": {
+                        "constant_value": 8080
+                      }
+                    }
+                  ],
+                  "egress": [
+                    {
+                      "cidr_blocks": {
+                        "constant_value": [
+                          "0.0.0.0/0"
+                        ]
+                      },
+                      "description": {
+                        "constant_value": ""
+                      },
+                      "from_port": {
+                        "constant_value": 0
+                      },
+                      "ipv6_cidr_blocks": {
+                        "constant_value": []
+                      },
+                      "prefix_list_ids": {
+                        "constant_value": []
+                      },
+                      "protocol": {
+                        "constant_value": "-1"
+                      },
+                      "security_groups": {
+                        "constant_value": []
+                      },
+                      "self": {
+                        "constant_value": false
+                      },
+                      "to_port": {
+                        "constant_value": 0
+                      }
+                    }
+                  ],
+                  "tags": {
+                    "constant_value": {
+                      "Name": "storefront-app"
+                    }
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_lb.web",
+                "mode": "managed",
+                "type": "aws_lb",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "internal": {
+                    "constant_value": false
+                  },
+                  "load_balancer_type": {
+                    "constant_value": "application"
+                  },
+                  "security_groups": {
+                    "constant_value": [
+                      "sg-0a1b2c3d4e5f60718"
+                    ]
+                  },
+                  "subnets": {
+                    "constant_value": [
+                      "subnet-0aa11bb22cc33dd44",
+                      "subnet-0ee55ff66aa77bb88"
+                    ]
+                  },
+                  "dns_name": {
+                    "constant_value": "storefront-web-1234567890.eu-west-1.elb.amazonaws.com"
+                  },
+                  "enable_deletion_protection": {
+                    "constant_value": true
+                  },
+                  "tags": {
+                    "constant_value": {}
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_lb_target_group.web",
+                "mode": "managed",
+                "type": "aws_lb_target_group",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "port": {
+                    "constant_value": 8080
+                  },
+                  "protocol": {
+                    "constant_value": "HTTP"
+                  },
+                  "target_type": {
+                    "constant_value": "instance"
+                  },
+                  "vpc_id": {
+                    "constant_value": "vpc-0c4a7e1d2b3f40516"
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_lb_listener.https",
+                "mode": "managed",
+                "type": "aws_lb_listener",
+                "name": "https",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "load_balancer_arn": {
+                    "constant_value": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/storefront-web/7e3c2a1b9d8f4e60"
+                  },
+                  "port": {
+                    "constant_value": 443
+                  },
+                  "protocol": {
+                    "constant_value": "HTTPS"
+                  },
+                  "ssl_policy": {
+                    "constant_value": "ELBSecurityPolicy-TLS13-1-2-2021-06"
+                  },
+                  "default_action": [
+                    {
+                      "type": {
+                        "constant_value": "forward"
+                      },
+                      "target_group_arn": {
+                        "constant_value": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+                      },
+                      "order": {
+                        "constant_value": 1
+                      },
+                      "forward": {
+                        "constant_value": []
+                      },
+                      "redirect": {
+                        "constant_value": []
+                      },
+                      "fixed_response": {
+                        "constant_value": []
+                      }
+                    }
+                  ]
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role.web",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "path": {
+                    "constant_value": "/"
+                  },
+                  "max_session_duration": {
+                    "constant_value": 3600
+                  },
+                  "force_detach_policies": {
+                    "constant_value": false
+                  },
+                  "assume_role_policy": {
+                    "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"ec2.amazonaws.com\"},\"Action\":\"sts:AssumeRole\"}]}"
+                  },
+                  "managed_policy_arns": {
+                    "constant_value": []
+                  },
+                  "inline_policy": {
+                    "constant_value": []
+                  },
+                  "name_prefix": {
+                    "constant_value": ""
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role_policy.web",
+                "mode": "managed",
+                "type": "aws_iam_role_policy",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "role": {
+                    "constant_value": "storefront-web"
+                  },
+                  "policy": {
+                    "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReadAssets\",\"Effect\":\"Allow\",\"Action\":[\"s3:GetObject\",\"s3:ListBucket\"],\"Resource\":[\"arn:aws:s3:::*\",\"arn:aws:s3:::*/*\"]},{\"Sid\":\"Config\",\"Effect\":\"Allow\",\"Action\":[\"ssm:GetParameter\",\"ssm:GetParameters\"],\"Resource\":\"arn:aws:ssm:eu-west-1:123456789012:parameter/storefront/*\"},{\"Sid\":\"Logs\",\"Effect\":\"Allow\",\"Action\":[\"logs:CreateLogStream\",\"logs:PutLogEvents\"],\"Resource\":\"*\"}]}"
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_instance_profile.web",
+                "mode": "managed",
+                "type": "aws_iam_instance_profile",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "role": {
+                    "constant_value": "storefront-web"
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_launch_template.web",
+                "mode": "managed",
+                "type": "aws_launch_template",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "image_id": {
+                    "constant_value": "ami-0a1b2c3d4e5f67890"
+                  },
+                  "instance_type": {
+                    "constant_value": "m6i.large"
+                  },
+                  "update_default_version": {
+                    "constant_value": true
+                  },
+                  "user_data": {
+                    "constant_value": "IyEvYmluL2Jhc2gKc2V0IC1ldW8gcGlwZWZhaWwKL29wdC9sZWdhY3ktYWdlbnQvaW5zdGFsbC5zaCAtLXJlZ2lvbiBldS13ZXN0LTEKc3lzdGVtY3RsIGVuYWJsZSAtLW5vdyBzdG9yZWZyb250Cg=="
+                  },
+                  "vpc_security_group_ids": {
+                    "constant_value": [
+                      "sg-0b2c3d4e5f6071829"
+                    ]
+                  },
+                  "iam_instance_profile": [
+                    {
+                      "arn": {
+                        "constant_value": ""
+                      },
+                      "name": {
+                        "constant_value": "storefront-web"
+                      }
+                    }
+                  ],
+                  "metadata_options": [
+                    {
+                      "http_endpoint": {
+                        "constant_value": "enabled"
+                      },
+                      "http_tokens": {
+                        "constant_value": "optional"
+                      },
+                      "http_put_response_hop_limit": {
+                        "constant_value": 1
+                      },
+                      "instance_metadata_tags": {
+                        "constant_value": "disabled"
+                      },
+                      "http_protocol_ipv6": {
+                        "constant_value": "disabled"
+                      }
+                    }
+                  ],
+                  "tag_specifications": [
+                    {
+                      "resource_type": {
+                        "constant_value": "instance"
+                      },
+                      "tags": {
+                        "constant_value": {
+                          "Name": "storefront-web",
+                          "service": "storefront"
+                        }
+                      }
+                    }
+                  ],
+                  "tags": {
+                    "constant_value": {
+                      "service": "storefront"
+                    }
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_autoscaling_group.web",
+                "mode": "managed",
+                "type": "aws_autoscaling_group",
+                "name": "web",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "storefront-web"
+                  },
+                  "min_size": {
+                    "constant_value": 3
+                  },
+                  "max_size": {
+                    "constant_value": 12
+                  },
+                  "desired_capacity": {
+                    "constant_value": 4
+                  },
+                  "vpc_zone_identifier": {
+                    "constant_value": [
+                      "subnet-0aa11bb22cc33dd44",
+                      "subnet-0ee55ff66aa77bb88"
+                    ]
+                  },
+                  "target_group_arns": {
+                    "constant_value": [
+                      "arn:aws:elasticloadbalancing:eu-west-1:123456789012:targetgroup/storefront-web/4b5c6d7e8f901a2b"
+                    ]
+                  },
+                  "health_check_type": {
+                    "constant_value": "ELB"
+                  },
+                  "launch_template": [
+                    {
+                      "id": {
+                        "constant_value": "lt-0f1e2d3c4b5a69788"
+                      },
+                      "name": {
+                        "constant_value": "storefront-web"
+                      }
+                    }
+                  ],
+                  "mixed_instances_policy": {
+                    "constant_value": []
+                  },
+                  "load_balancers": {
+                    "constant_value": []
+                  }
+                },
+                "schema_version": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "timestamp": "2026-12-09T14:05:00Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

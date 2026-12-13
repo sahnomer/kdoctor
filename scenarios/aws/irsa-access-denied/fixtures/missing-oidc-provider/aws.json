@@ -1,0 +1,100 @@
+{
+  "eks:DescribeCluster": {
+    "cluster": {
+      "name": "prod-eu",
+      "arn": "arn:aws:eks:eu-west-1:123456789012:cluster/prod-eu",
+      "createdAt": "2025-02-03T10:12:00Z",
+      "version": "1.31",
+      "endpoint": "https://7D2E9F0A1B3C4D5E6F708192A3B4C5D6.gr7.eu-west-1.eks.amazonaws.com",
+      "roleArn": "arn:aws:iam::123456789012:role/eks-prod-eu-cluster-role",
+      "identity": {
+        "oidc": {
+          "issuer": "https://oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6"
+        }
+      },
+      "status": "ACTIVE",
+      "platformVersion": "eks.14",
+      "accessConfig": {
+        "authenticationMode": "API_AND_CONFIG_MAP"
+      }
+    }
+  },
+  "iam:ListOpenIDConnectProviders": {
+    "OpenIDConnectProviderList": [
+      {
+        "Arn": "arn:aws:iam::123456789012:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/B3F1C9A27E4D5F60718293A4B5C6D7E8"
+      },
+      {
+        "Arn": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+      }
+    ]
+  },
+  "iam:GetRole": {
+    "Role": {
+      "Path": "/",
+      "RoleName": "invoice-worker-irsa",
+      "RoleId": "AROA3XFRBF23ZQ4EXAMPLE",
+      "Arn": "arn:aws:iam::123456789012:role/invoice-worker-irsa",
+      "CreateDate": "2025-03-14T09:21:44Z",
+      "AssumeRolePolicyDocument": {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "Federated": "arn:aws:iam::123456789012:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6"
+            },
+            "Action": "sts:AssumeRoleWithWebIdentity",
+            "Condition": {
+              "StringEquals": {
+                "oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6:sub": "system:serviceaccount:billing:invoice-worker",
+                "oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6:aud": "sts.amazonaws.com"
+              }
+            }
+          }
+        ]
+      },
+      "Description": "IRSA role for billing/invoice-worker",
+      "MaxSessionDuration": 3600,
+      "Tags": [
+        {
+          "Key": "team",
+          "Value": "billing"
+        },
+        {
+          "Key": "managed-by",
+          "Value": "terraform"
+        }
+      ],
+      "RoleLastUsed": {
+        "LastUsedDate": "2026-11-30T23:58:12Z",
+        "Region": "eu-west-1"
+      }
+    },
+    "ResponseMetadata": {
+      "HTTPStatusCode": 200
+    }
+  },
+  "iam:GetRolePolicy": {
+    "RoleName": "invoice-worker-irsa",
+    "PolicyName": "invoice-bucket-access",
+    "PolicyDocument": "%7B%22Version%22%3A%222012-10-17%22%2C%22Statement%22%3A%5B%7B%22Sid%22%3A%22InvoiceBucketObjects%22%2C%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%5B%22s3%3AGetObject%22%2C%22s3%3APutObject%22%5D%2C%22Resource%22%3A%22arn%3Aaws%3As3%3A%3A%3Aexample-invoices-prod/%2A%22%7D%2C%7B%22Sid%22%3A%22InvoiceBucketList%22%2C%22Effect%22%3A%22Allow%22%2C%22Action%22%3A%22s3%3AListBucket%22%2C%22Resource%22%3A%22arn%3Aaws%3As3%3A%3A%3Aexample-invoices-prod%22%7D%5D%7D"
+  },
+  "iam:ListAttachedRolePolicies?RoleName=invoice-worker-irsa": {
+    "AttachedPolicies": [
+      {
+        "PolicyName": "CloudWatchAgentServerPolicy",
+        "PolicyArn": "arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy"
+      }
+    ],
+    "IsTruncated": false
+  },
+  "iam:GetPolicyVersion?PolicyArn=arn:aws:iam::aws:policy/CloudWatchAgentServerPolicy": {
+    "PolicyVersion": {
+      "Document": "%7B%22Version%22%3A%20%222012-10-17%22%2C%20%22Statement%22%3A%20%5B%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Action%22%3A%20%5B%22cloudwatch%3APutMetricData%22%2C%20%22ec2%3ADescribeVolumes%22%2C%20%22ec2%3ADescribeTags%22%2C%20%22logs%3APutLogEvents%22%2C%20%22logs%3ADescribeLogStreams%22%2C%20%22logs%3ADescribeLogGroups%22%2C%20%22logs%3ACreateLogStream%22%2C%20%22logs%3ACreateLogGroup%22%2C%20%22xray%3APutTraceSegments%22%5D%2C%20%22Resource%22%3A%20%22%2A%22%7D%2C%20%7B%22Effect%22%3A%20%22Allow%22%2C%20%22Action%22%3A%20%5B%22ssm%3AGetParameter%22%5D%2C%20%22Resource%22%3A%20%22arn%3Aaws%3Assm%3A%2A%3A%2A%3Aparameter/AmazonCloudWatch-%2A%22%7D%5D%7D",
+      "VersionId": "v6",
+      "IsDefaultVersion": true,
+      "CreateDate": "2024-05-14T17:00:56Z"
+    }
+  }
+}

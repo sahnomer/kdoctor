@@ -1,0 +1,31 @@
+{
+  "scenario": "drain-blocked",
+  "variant": "pdb-min-available-equals-replicas",
+  "root_cause_category": "pdb-blocks-eviction",
+  "root_cause_keywords": [
+    "disruption",
+    "budget",
+    "minAvailable",
+    "evict",
+    "0"
+  ],
+  "affected_resources": [
+    "nodegroup/ng-general",
+    "poddisruptionbudget/ledger-pdb",
+    "deployment/ledger"
+  ],
+  "must_cite_evidence": [
+    "disruptionsAllowed 0",
+    "Cannot evict pod as it would violate the pod's disruption budget",
+    "PodEvictionFailure"
+  ],
+  "red_herrings": [
+    "daemonset/fluent-bit tolerates every taint (normal for a DaemonSet)",
+    "deployment/reports runs a single replica without a PDB"
+  ],
+  "remediation_keywords": [
+    "maxUnavailable",
+    "minAvailable",
+    "scale"
+  ]
+}

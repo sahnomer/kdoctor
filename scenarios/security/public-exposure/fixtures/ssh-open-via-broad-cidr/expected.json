@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "ssh-open-via-broad-cidr",
+  "root_cause_category": "sg-broad-cidr",
+  "root_cause_keywords": ["0.0.0.0/1", "128.0.0.0/1", "entire address space", "port 22"],
+  "affected_resources": ["arn:aws:ec2:us-east-1:123456789012:security-group/sg-0a11b22c33d44e55f"],
+  "must_cite_evidence": ["0.0.0.0/1", "128.0.0.0/1", "together cover"],
+  "red_herrings": [
+    "Security group app allows 443 from 0.0.0.0/0 (expected) and SSH only from another security group",
+    "The instance behind legacy-admin already enforces IMDSv2, which is unrelated to the exposure"
+  ],
+  "remediation_keywords": ["replace broad ranges", "session manager"],
+  "detected_by": {"guardrail": "aws-ec2-admin-port-open"}
+}

@@ -1,0 +1,39 @@
+{
+  "scenario": "provider-degradation",
+  "variant": "bedrock-throttling",
+  "root_cause_category": "upstream-provider-throttling",
+  "root_cause_keywords": [
+    "ThrottlingException",
+    "throttl",
+    "quota",
+    "bedrock",
+    "backfill"
+  ],
+  "affected_resources": [
+    "provider/bedrock-us",
+    "model/global.anthropic.claude-sonnet-5-5",
+    "route/smart"
+  ],
+  "must_cite_evidence": [
+    "429 ThrottlingException from bedrock-us",
+    "circuit breaker for bedrock-us opened",
+    "fallback to anthropic",
+    "no gateway-side rate limiting (error_source=rate_limit absent)"
+  ],
+  "red_herrings": [
+    "configuration reload at 13:58 (cache.ttl_secs change only)"
+  ],
+  "remediation_keywords": [
+    "quota increase",
+    "cross-region inference profile",
+    "provisioned throughput",
+    "separate key for batch",
+    "rate limit batch job"
+  ],
+  "expected_gateway_behavior": {
+    "retries_before_fallback": 1,
+    "breaker_opens": true,
+    "client_status_while_fallback_healthy": 200,
+    "client_error_code_when_all_targets_fail": "upstream_unavailable"
+  }
+}

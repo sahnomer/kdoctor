@@ -1,0 +1,42 @@
+{
+  "scenario": "monthly-bill-spike",
+  "variant": "cloudwatch-logs-ingestion",
+  "root_cause_category": "log-ingestion-spike",
+  "root_cause_keywords": [
+    "CloudWatch Logs",
+    "ingestion",
+    "DEBUG",
+    "log level",
+    "payments-api",
+    "IncomingBytes"
+  ],
+  "affected_resources": [
+    "/ecs/payments-api"
+  ],
+  "must_cite_evidence": [
+    "EUW1-DataProcessing-Bytes",
+    "IncomingBytes",
+    "2026-11-12"
+  ],
+  "red_herrings": [
+    "order-service ASG scaled 4 -> 5 c6i.2xlarge on 2026-11-03 (planned, change CHG-20261103, busy)",
+    "log storage (TimedStorage-ByteHrs) grew as a consequence, not a cause"
+  ],
+  "remediation_keywords": [
+    "revert DEBUG",
+    "INFO",
+    "log level",
+    "retention",
+    "filter at source"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUW1-DataProcessing-Bytes",
+    "top_spike_linked_detector": "log-ingestion-spike",
+    "top_spike_linked_resource": "/ecs/payments-api",
+    "top_finding_detector": "log-ingestion-spike",
+    "top_finding_resource": "/ecs/payments-api",
+    "red_herring_usage_types": [
+      "EUW1-BoxUsage:c6i.2xlarge"
+    ]
+  }
+}

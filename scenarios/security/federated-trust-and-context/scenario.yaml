@@ -1,0 +1,71 @@
+id: federated-trust-and-context
+title: "A role or host is one step from credential theft (federated trust, IMDSv1 in context)"
+category: security
+severity: critical
+symptoms:
+  - A small IAM trust-policy or launch-template diff in a pull request
+  - Policy-as-code must decide whether it is a hygiene note or a credential-theft path
+  - The same setting (IMDSv1, an OIDC trust) is harmless-ish in one context and critical in another
+tags: [iam, oidc, github-actions, gitlab, terraform-cloud, irsa, eks, imds, ssrf, exposure-context, terraform]
+consumers: [guardrail, sre-agent]
+# Fixtures are hand-written in the real `terraform show -json` / aws.json shapes (no real accounts).
+# github-oidc-no-sub exercises an aws_iam_policy_document whose read is deferred to apply
+# (json unknown, statement blocks planned), tfc-no-conditions a data source read during planning
+# (prior_state), gitlab-broad-project a jsonencode()d trust inside a module, irsa-wildcard-sub the
+# URL-encoded IAM API shape. imdsv1-internet-facing / imdsv1-private are the red-herring pair: the
+# same IMDSv1 setting and the same broad-read instance role, different exposure.
+allow_shared_root_causes: >-
+  Variants pair the same flaw in different contexts: IMDSv1 on an internet-facing vs a private
+  instance (only the effective severity differs), and wildcard OIDC subjects across providers
+  (EKS IRSA vs GitLab). The tool must report the same cause with different severity/provider.
+variants:
+  - id: github-oidc-no-sub
+    summary: A new GitHub Actions deploy role trusts token.actions.githubusercontent.com with only an aud condition; the trust is rendered by an aws_iam_policy_document that is read at apply time because the OIDC provider is created in the same plan
+    root_cause: aws_iam_role.deploy trust policy has StringEquals token.actions.githubusercontent.com:aud = sts.amazonaws.com and no :sub condition, so any repository on github.com can assume the role
+    distinguishing_evidence:
+      - data.aws_iam_policy_document.deploy_trust is planned with json unknown; its statement blocks show a single aud condition
+      - The role can write acme-tfstate-prod/orders/* and update orders-* Lambda functions
+    remediation:
+      - Add StringEquals token.actions.githubusercontent.com:sub = repo:acme/orders-service:environment:production (or ref:refs/heads/main)
+      - One role per repository; protect the production environment with required reviewers
+  - id: irsa-wildcard-sub
+    summary: An EKS IRSA role uses StringLike system:serviceaccount:*:payments-api, so a service account named payments-api in any namespace (including one a tenant team controls) can assume it
+    root_cause: payments-api-irsa trust policy wildcards the namespace part of the IRSA subject
+    distinguishing_evidence:
+      - AssumeRolePolicyDocument (URL-encoded) has StringLike oidc.eks...:sub = system:serviceaccount:*:payments-api
+      - The role can read payments/* secrets and write receipts to S3
+    remediation:
+      - StringEquals ...:sub = system:serviceaccount:payments:payments-api (exact namespace and service account)
+  - id: gitlab-broad-project
+    summary: A "rename-proofing" change turns the GitLab deploy role's subject into project_path:*/infrastructure:ref_type:branch:ref:main; any gitlab.com group with a project called infrastructure can now assume an AdministratorAccess role
+    root_cause: module.ci.aws_iam_role.gitlab_deploy StringLike gitlab.com:sub has a wildcard over the top-level group
+    distinguishing_evidence:
+      - The update replaces StringEquals project_path:acme-platform/infrastructure:... with StringLike project_path:*/infrastructure:...
+      - AdministratorAccess is attached to the role
+    remediation:
+      - Restore StringEquals gitlab.com:sub = project_path:acme-platform/infrastructure:ref_type:branch:ref:main
+  - id: tfc-no-conditions
+    summary: Terraform Cloud dynamic credentials are set up with a trust policy that has no Condition at all, so any run in any Terraform Cloud organisation can assume a PowerUserAccess role
+    root_cause: aws_iam_role.tfc_apply allows sts:AssumeRoleWithWebIdentity from app.terraform.io with no aud/sub conditions
+    distinguishing_evidence:
+      - data.aws_iam_policy_document.tfc_apply_trust (read during planning, prior_state) has no condition blocks
+      - The plan role next to it is correctly scoped (aud + organization:acme:...:run_phase:plan) and read-only
+    remediation:
+      - Add StringEquals app.terraform.io:aud = aws.workload.identity and StringLike app.terraform.io:sub = organization:acme:project:platform:workspace:<ws>:run_phase:apply
+  - id: imdsv1-internet-facing
+    summary: The storefront launch template switches http_tokens from required to optional; its ASG sits behind an internet-facing ALB and its instance role can read every S3 bucket (Capital One pattern)
+    root_cause: IMDSv1 on SSRF-exposed web hosts whose role reads all buckets
+    distinguishing_evidence:
+      - metadata_options.http_tokens required -> optional on module.storefront.aws_launch_template.web
+      - ASG -> target group -> HTTPS listener -> aws_lb.web with internal = false
+      - storefront-web role allows s3:GetObject on arn:aws:s3:::*/*
+    remediation:
+      - Keep http_tokens = required; scope the role to the asset bucket
+  - id: imdsv1-private
+    summary: Same IMDSv1 setting and the same broad-read role, but the batch workers run in private subnets (default route via NAT) behind an internal ALB; the 0.0.0.0/0 rule on the internal ALB's security group is a red herring
+    root_cause: IMDSv1 allowed on internal-only hosts (hygiene, not an internet-reachable SSRF path)
+    distinguishing_evidence:
+      - aws_lb.internal has internal = true; ASG subnets route 0.0.0.0/0 to aws_nat_gateway.a
+      - The workers' security group admits only 10.20.0.0/16
+    remediation:
+      - Require IMDSv2 anyway (defence in depth); no emergency

@@ -1,0 +1,10 @@
+{
+  "scenario": "pod-oomkilled",
+  "variant": "memory-leak",
+  "root_cause_category": "application-memory-leak",
+  "root_cause_keywords": ["leak", "cache", "unbounded", "grows"],
+  "affected_resources": ["deployment/checkout-api"],
+  "must_cite_evidence": ["OOMKilled", "memory grows while request rate is flat"],
+  "red_herrings": ["configmap/checkout-feature-flags was updated 40 minutes before the incident"],
+  "remediation_keywords": ["fix leak", "bound cache", "alert"]
+}

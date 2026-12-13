@@ -1,0 +1,54 @@
+id: service-unreachable
+title: Clients cannot reach a Service
+category: kubernetes
+severity: high
+symptoms:
+  - Callers log connection refused, i/o timeouts or 503s for payments-api.payments.svc.cluster.local
+  - The Service, its Deployment and its pods all exist and look Running
+  - DNS resolves the ClusterIP (172.20.88.14), so "is DNS broken?" is a dead end
+tags: [networking, service, endpoints, readiness, networkpolicy, eks]
+consumers: [kdoctor, sre-agent, chaos-lab]
+variants:
+  - id: selector-mismatch
+    summary: Service selector does not match the pod labels, so the Service has no endpoints
+    root_cause: Service selector requires tier=backend but the Helm values renamed the pod label to tier=api
+    distinguishing_evidence:
+      - Endpoints object has no subsets at all (neither ready nor notReady addresses)
+      - A pod in the namespace carries almost the same labels (app matches, tier differs)
+      - Callers get "connection refused" (kube-proxy rejects traffic to a Service without endpoints)
+    remediation:
+      - Make the Service selector equal to the pod template labels; render both from one Helm helper
+      - Verify with kubectl get endpointslices -l kubernetes.io/service-name=payments-api
+
+  - id: wrong-target-port
+    summary: Endpoints are ready but targetPort points at a port nothing listens on
+    root_cause: v2.8.1 moved the listener to 3000 (containerPort http=3000) but the Service kept a hard-coded targetPort 8080
+    distinguishing_evidence:
+      - Endpoints list both pods as ready, on port 8080
+      - Containers declare only http=3000 and the app logs "listening on :3000"
+      - Readiness passes (the probe uses the named port), clients get "connection refused"
+    remediation:
+      - Use a named targetPort (targetPort http) so the Service follows the container port
+      - Add a post-deploy smoke test through the Service, not just the pod
+
+  - id: no-ready-endpoints
+    summary: Pods match the selector but none is Ready, so there are no ready endpoints
+    root_cause: Readiness endpoint returns 503 because the Redis dependency is unreachable; both replicas are pulled out of the Service
+    distinguishing_evidence:
+      - Endpoints only has notReadyAddresses
+      - Unhealthy events "Readiness probe failed ... statuscode 503" on every pod; zero restarts (liveness is fine)
+      - 'App logs "readiness: redis ping failed"'
+    remediation:
+      - Fix the dependency, and decide whether readiness should fail on a soft dependency (degrade instead)
+      - Alert on Service ready-endpoint count = 0
+
+  - id: networkpolicy-deny
+    summary: Everything in the Service data path is healthy, but a NetworkPolicy drops traffic from the caller
+    root_cause: checkout-web moved from the checkout namespace to shop; the allow policy still admits only namespace checkout behind a default-deny
+    distinguishing_evidence:
+      - Endpoints ready, targetPort matches, readiness passing
+      - Callers see i/o timeouts / context deadline exceeded (dropped packets), not connection refused
+      - default-deny-ingress + payments-api-allow-checkout admit kubernetes.io/metadata.name=checkout only
+    remediation:
+      - Update the allow rule's namespaceSelector to the caller's namespace (or label namespaces by team)
+      - Test policies with a throwaway pod carrying the caller's labels in the caller's namespace

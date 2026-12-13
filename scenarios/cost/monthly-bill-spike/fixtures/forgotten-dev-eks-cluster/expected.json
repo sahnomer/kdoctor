@@ -1,0 +1,45 @@
+{
+  "scenario": "monthly-bill-spike",
+  "variant": "forgotten-dev-eks-cluster",
+  "root_cause_category": "idle-eks-cluster",
+  "root_cause_keywords": [
+    "EKS",
+    "dev-sandbox",
+    "idle",
+    "node group",
+    "control plane",
+    "forgotten"
+  ],
+  "affected_resources": [
+    "eks/dev-sandbox",
+    "nodegroup/ng-default",
+    "i-0d5a1b2c3d4e5f601",
+    "i-0d5a1b2c3d4e5f602",
+    "i-0d5a1b2c3d4e5f603"
+  ],
+  "must_cite_evidence": [
+    "EUW1-BoxUsage:m5.xlarge",
+    "AmazonEKS-Hours",
+    "CPU p95"
+  ],
+  "red_herrings": [
+    "the prod-main EKS cluster also bills control plane and nodes but is busy (CPU ~55%)",
+    "NAT data processing rose slightly from image pulls"
+  ],
+  "remediation_keywords": [
+    "delete node group",
+    "delete cluster",
+    "backup",
+    "load balancer"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUW1-BoxUsage:m5.xlarge",
+    "top_spike_linked_detector": "idle-eks-cluster",
+    "top_spike_linked_resource": "dev-sandbox",
+    "top_finding_detector": "idle-eks-cluster",
+    "top_finding_resource": "dev-sandbox",
+    "red_herring_usage_types": [
+      "EUW1-NatGateway-Bytes"
+    ]
+  }
+}

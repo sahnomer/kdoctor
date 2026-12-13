@@ -1,0 +1,4 @@
+{"ts": "2026-12-01T07:44:12Z", "source": "billing/invoice-worker-5c7d9f8b6-h2xkq/worker", "level": "info", "message": "invoice-worker 3.2.0 started; consuming invoice-jobs"}
+{"ts": "2026-12-01T07:44:13Z", "source": "billing/invoice-worker-5c7d9f8b6-h2xkq/worker", "level": "error", "message": "botocore.exceptions.ClientError: An error occurred (InvalidIdentityToken) when calling the AssumeRoleWithWebIdentity operation: No OpenIDConnect provider found in your account for https://oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6", "logger": "botocore.credentials"}
+{"ts": "2026-12-01T07:44:14Z", "source": "billing/invoice-worker-5c7d9f8b6-h2xkq/worker", "level": "error", "message": "failed to upload INV-204881.pdf: Unable to locate credentials"}
+{"ts": "2026-12-01T07:44:20Z", "source": "ops/terraform-apply", "level": "info", "message": "cluster prod-eu recreated by terraform apply (blue/green cutover) at 2026-12-01T06:10Z"}

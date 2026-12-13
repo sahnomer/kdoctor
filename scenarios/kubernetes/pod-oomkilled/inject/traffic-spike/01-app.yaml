@@ -1,0 +1,90 @@
+# Variant traffic-spike, step 1 of 3: the service (no traffic yet). Memory is proportional
+# to in-flight request payloads (32 KiB payload x 96 = 3 MiB per request, held 500 ms).
+# Measured live (k3d, 2026-12-11): the allocator keeps roughly twice the nominal in-flight
+# bytes resident, so at the usual 60 rps (15 requests in flight per pod) a pod sits around
+# 150-170Mi of its 256Mi limit. When traffic triples (45 in flight per pod) it needs well
+# over 300Mi and is OOMKilled. (Factor 160, used first, already reached ~233Mi at 60 rps:
+# too close to the limit to count as a healthy baseline.)
+# The HPA only watches CPU, which stays low because the work is memory-bound.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout-api
+  labels:
+    app: checkout-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: checkout-api
+  template:
+    metadata:
+      labels:
+        app: checkout-api
+    spec:
+      containers:
+        - name: app
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: checkout-api
+            - name: FAULTY_BASELINE_MEMORY_MB
+              value: "64"
+            - name: FAULTY_REQUEST_MEMORY_FACTOR
+              value: "96"
+            - name: FAULTY_REQUEST_HOLD_MS
+              value: "500"
+          resources:
+            requests:
+              cpu: 500m
+              memory: 192Mi
+            limits:
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: checkout-api
+  labels:
+    app: checkout-api
+spec:
+  selector:
+    app: checkout-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: checkout-api
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: checkout-api
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    # The bug: CPU-only scaling for a memory-bound workload.
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

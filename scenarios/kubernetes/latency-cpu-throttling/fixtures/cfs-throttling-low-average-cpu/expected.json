@@ -1,0 +1,29 @@
+{
+  "scenario": "latency-cpu-throttling",
+  "variant": "cfs-throttling-low-average-cpu",
+  "root_cause_category": "cpu-cfs-throttling",
+  "root_cause_keywords": [
+    "throttl",
+    "cfs",
+    "limit",
+    "gomaxprocs",
+    "quota"
+  ],
+  "affected_resources": [
+    "deployment/search-api"
+  ],
+  "must_cite_evidence": [
+    "container_cpu_cfs_throttled_periods_total",
+    "average CPU",
+    "GOMAXPROCS=8"
+  ],
+  "red_herrings": [
+    "configmap/search-api-config changed RESULT_CACHE_TTL 40 minutes before the latency started",
+    "HPA reports 58% CPU utilisation, nothing to scale"
+  ],
+  "remediation_keywords": [
+    "remove the cpu limit",
+    "gomaxprocs",
+    "throttled"
+  ]
+}

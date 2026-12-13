@@ -1,0 +1,45 @@
+{
+  "scenario": "monthly-bill-spike",
+  "variant": "nat-gateway-s3-traffic",
+  "root_cause_category": "nat-gateway-s3-traffic-without-gateway-endpoint",
+  "root_cause_keywords": [
+    "NAT gateway",
+    "S3",
+    "gateway endpoint",
+    "data processing",
+    "route table"
+  ],
+  "affected_resources": [
+    "nat-0f1e2d3c4b5a69788",
+    "vpc-0a1b2c3d4e5f67890",
+    "rtb-0a1b2c3d4e5f6a001",
+    "rtb-0a1b2c3d4e5f6a002"
+  ],
+  "must_cite_evidence": [
+    "EUW1-NatGateway-Bytes",
+    "no S3 gateway endpoint",
+    "BytesInFromDestination"
+  ],
+  "red_herrings": [
+    "new spark-etl c6i.2xlarge instances (busy, planned) increased BoxUsage",
+    "S3 TimedStorage grew because the data lake grew (lifecycle rules already exist)",
+    "an S3 gateway endpoint exists, but in vpc-0shared0000000001, not the NAT's VPC"
+  ],
+  "remediation_keywords": [
+    "create S3 gateway endpoint",
+    "route tables",
+    "aws:SourceVpce",
+    "free"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUW1-NatGateway-Bytes",
+    "top_spike_linked_detector": "nat-gateway-missing-gateway-endpoint",
+    "top_spike_linked_resource": "nat-0f1e2d3c4b5a69788",
+    "top_finding_detector": "nat-gateway-missing-gateway-endpoint",
+    "top_finding_resource": "nat-0f1e2d3c4b5a69788",
+    "red_herring_usage_types": [
+      "EUW1-BoxUsage:c6i.2xlarge",
+      "EUW1-TimedStorage-ByteHrs"
+    ]
+  }
+}

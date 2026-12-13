@@ -1,0 +1,10 @@
+{
+  "scenario": "crashloop-startup",
+  "variant": "slow-dependency-liveness-kill",
+  "root_cause_category": "liveness-probe-kills-slow-startup",
+  "root_cause_keywords": ["liveness", "startupProbe", "slow startup", "initialDelaySeconds", "connection pool", "database"],
+  "affected_resources": ["deployment/orders-api"],
+  "must_cite_evidence": ["Liveness probe failed ... connection refused", "Container app failed liveness probe, will be restarted", "exit code 143", "pool still connecting (15/20 after 33.7s) when SIGTERM arrived", "database healthy: TCP connect ~5ms, connections normal"],
+  "red_herrings": ["NetworkPolicy orders-api-ingress modified the day before (kubelet probes are not affected by it)", "readiness probe failures (expected while starting)"],
+  "remediation_keywords": ["startupProbe", "failureThreshold", "bind port early", "lazy pool", "smaller pool"]
+}

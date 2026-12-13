@@ -1,0 +1,6 @@
+# chaosctl run defaults: the symptom is visible once the leaking container has been
+# OOMKilled at least once (one full linear ramp is in the metrics by then).
+# Realistic first OOM ~26 min; the timeout is divided by --speed (floor 3m).
+run:
+  waitFor: ["reason=OOMKilled", "restarts>=1"]
+  timeout: 45m

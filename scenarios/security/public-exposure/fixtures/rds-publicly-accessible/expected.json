@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "rds-publicly-accessible",
+  "root_cause_category": "rds-publicly-accessible",
+  "root_cause_keywords": ["publicly_accessible", "rds", "0.0.0.0/0", "5432"],
+  "affected_resources": ["aws_db_instance.orders"],
+  "must_cite_evidence": ["publicly_accessible = true", "aws_security_group.orders_db", "0.0.0.0/0"],
+  "red_herrings": [
+    "aws_db_instance.reporting runs the same engine but is private and only reachable from the app tier security group",
+    "aws_security_group.app allows 443 from 0.0.0.0/0 (expected for the application tier)"
+  ],
+  "remediation_keywords": ["publicly_accessible = false", "private subnets", "vpn", "privatelink"],
+  "detected_by": {"guardrail": "aws-rds-public"}
+}

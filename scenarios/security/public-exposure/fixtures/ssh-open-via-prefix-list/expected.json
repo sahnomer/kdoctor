@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "ssh-open-via-prefix-list",
+  "root_cause_category": "sg-world-prefix-list",
+  "root_cause_keywords": ["prefix list", "0.0.0.0/0", "admin-ips", "port 22"],
+  "affected_resources": ["aws_security_group.jump"],
+  "must_cite_evidence": ["managed prefix list", "aws_ec2_managed_prefix_list.admin_ips", "0.0.0.0/0"],
+  "red_herrings": [
+    "aws_vpc_security_group_ingress_rule.alb_https allows 443 from 0.0.0.0/0 on the public load balancer (expected)",
+    "The SSH rule itself contains no CIDR; the exposure is inside the referenced prefix list"
+  ],
+  "remediation_keywords": ["remove prefix list entry", "session manager"],
+  "detected_by": {"guardrail": "aws-ec2-admin-port-open"}
+}

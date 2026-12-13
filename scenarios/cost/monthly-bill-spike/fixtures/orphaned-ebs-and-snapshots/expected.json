@@ -1,0 +1,68 @@
+{
+  "scenario": "monthly-bill-spike",
+  "variant": "orphaned-ebs-and-snapshots",
+  "root_cause_category": "orphaned-ebs-volumes",
+  "root_cause_keywords": [
+    "unattached",
+    "available",
+    "EBS",
+    "gp2",
+    "teardown",
+    "snapshot"
+  ],
+  "affected_resources": [
+    "vol-0c100000000a11ce0",
+    "vol-0c100000000a11ce1",
+    "vol-0c100000000a11ce2",
+    "vol-0c100000000a11ce3",
+    "vol-0c100000000a11ce4",
+    "vol-0c100000000a11ce5",
+    "vol-0c100000000a11ce6",
+    "vol-0c100000000a11ce7",
+    "vol-0c100000000a11ce8",
+    "vol-0c100000000a11ce9",
+    "vol-0c100000000a11cea",
+    "vol-0c100000000a11ceb",
+    "vol-0c100000000a11cec",
+    "vol-0c100000000a11ced",
+    "vol-0c100000000a11cee",
+    "vol-0c100000000a11cef",
+    "vol-0c100000000a11cf0",
+    "vol-0c100000000a11cf1",
+    "vol-0c100000000a11cf2",
+    "vol-0c100000000a11cf3",
+    "vol-0c100000000a11cf4",
+    "vol-0c100000000a11cf5",
+    "vol-0c100000000a11cf6",
+    "vol-0c100000000a11cf7",
+    "vol-0c100000000a11cf8",
+    "snap-0e4c1105a5e0b0000",
+    "snap-0e4c1105a5e0b0a01"
+  ],
+  "must_cite_evidence": [
+    "EUW1-EBS:VolumeUsage.gp2",
+    "State=available"
+  ],
+  "red_herrings": [
+    "a new DLM policy (aws:dlm:lifecycle-policy-id) increased EBS:SnapshotUsage; those snapshots are managed",
+    "the golden CI snapshot has no source volume but is used to restore (tagged cloudsweep:ignore=true)",
+    "old Jenkins snapshots are waste, but they predate the spike"
+  ],
+  "remediation_keywords": [
+    "snapshot",
+    "delete volume",
+    "fix teardown",
+    "DeleteVolume permission"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "EUW1-EBS:VolumeUsage.gp2",
+    "top_spike_linked_detector": "unattached-ebs-volume",
+    "top_finding_detector": "unattached-ebs-volume",
+    "red_herring_usage_types": [
+      "EUW1-EBS:SnapshotUsage"
+    ],
+    "suppressed_resources": [
+      "snap-0601de4ee0c1a0001"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+# The PV is pinned to ${ZONE}, a zone with no nodes:
+# - local: k3d nodes have no zone labels, so nodePrep labels every node as eu-west-1b
+#   (the fixture's "all nodes are now in eu-west-1b/1c"). Only the zone labels change;
+#   no workload in the lab selects on them. Reset removes them again.
+# - eks: the AWS lab spans eu-west-1a/1b, so the PV points at eu-west-1c instead and no
+#   node preparation is needed.
+vars:
+  ZONE:
+    local: eu-west-1a
+    eks: eu-west-1c
+nodePrep:
+  - nodes: all
+    labs: [local]
+    labels:
+      topology.kubernetes.io/zone: eu-west-1b
+      topology.ebs.csi.aws.com/zone: eu-west-1b
+# Immediate: FailedScheduling as soon as the claim is bound. --speed changes nothing.
+run:
+  waitFor: ["event=FailedScheduling~affinity", "pending>=1m"]
+  timeout: 5m

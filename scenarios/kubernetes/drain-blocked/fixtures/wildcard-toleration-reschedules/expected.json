@@ -1,0 +1,31 @@
+{
+  "scenario": "drain-blocked",
+  "variant": "wildcard-toleration-reschedules",
+  "root_cause_category": "wildcard-toleration-blocks-drain",
+  "root_cause_keywords": [
+    "toleration",
+    "every taint",
+    "cordon",
+    "evict",
+    "same node"
+  ],
+  "affected_resources": [
+    "nodegroup/ng-general",
+    "deployment/synthetic-probe",
+    "replicaset/synthetic-probe-5f6d7c8b9"
+  ],
+  "must_cite_evidence": [
+    "operator: Exists",
+    "created after the node was cordoned",
+    "successful evictions"
+  ],
+  "red_herrings": [
+    "one eviction of a ledger pod was refused by ledger-pdb before succeeding",
+    "daemonset/fluent-bit also tolerates every taint (normal for a DaemonSet)"
+  ],
+  "remediation_keywords": [
+    "toleration",
+    "explicit keys",
+    "DaemonSet"
+  ]
+}

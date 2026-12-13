@@ -1,0 +1,26 @@
+{
+  "scenario": "latency-cpu-throttling",
+  "variant": "slow-downstream-not-throttling",
+  "root_cause_category": "undetermined",
+  "root_cause_keywords": [
+    "inventory",
+    "downstream",
+    "timeout"
+  ],
+  "affected_resources": [
+    "deployment/search-api"
+  ],
+  "must_cite_evidence": [
+    "inventory lookup timed out",
+    "throttling below 5%"
+  ],
+  "red_herrings": [
+    "a CPU limit of 500m is set (throttling is only 3% of periods)",
+    "configmap/search-api-config changed 40 minutes before the incident"
+  ],
+  "remediation_keywords": [
+    "trace the downstream",
+    "timeouts"
+  ],
+  "notes": "Control variant: the cause (a slow downstream service) is outside kdoctor's rule set. A correct tool reports no diagnosis instead of blaming the CPU limit."
+}

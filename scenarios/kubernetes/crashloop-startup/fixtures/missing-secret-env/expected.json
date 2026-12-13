@@ -1,0 +1,10 @@
+{
+  "scenario": "crashloop-startup",
+  "variant": "missing-secret-env",
+  "root_cause_category": "missing-secret-env-var",
+  "root_cause_keywords": ["secret", "envFrom", "DATABASE_URL", "optional", "orders-api-secret", "name mismatch"],
+  "affected_resources": ["deployment/orders-api", "secret/orders-api-secrets"],
+  "must_cite_evidence": ["exit code 1 within a second of start", "required environment variable DATABASE_URL is not set", "secretRef orders-api-secret (optional: true) does not exist; Secret orders-api-secrets does", "previous revision referenced orders-api-secrets"],
+  "red_herrings": ["HPA FailedGetResourceMetric warnings (pods are unready, so no metrics)", "image tag bump 2.4.0 -> 2.4.1 in the same rollout"],
+  "remediation_keywords": ["fix secretRef name", "remove optional", "rollback", "validate required secrets"]
+}

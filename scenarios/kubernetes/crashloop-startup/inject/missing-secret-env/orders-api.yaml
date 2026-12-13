@@ -1,0 +1,76 @@
+# Variant missing-secret-env: the real Secret is "orders-api-secrets", but the
+# Deployment references "orders-api-secret" with optional: true. The kubelet
+# starts the container without DATABASE_URL (no CreateContainerConfigError) and
+# the app exits 1 immediately.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: orders-api-secrets
+type: Opaque
+stringData:
+  DATABASE_URL: postgres://orders:not-a-real-password@orders-db.example.com:5432/orders
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  labels:
+    app: orders-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      containers:
+        - name: app
+          image: faulty-app:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: FAULTY_SERVICE_NAME
+              value: orders-api
+            - name: FAULTY_REQUIRED_ENV
+              value: DATABASE_URL
+          envFrom:
+            - secretRef:
+                name: orders-api-secret   # typo: the Secret is orders-api-secrets
+                optional: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+  labels:
+    app: orders-api
+spec:
+  selector:
+    app: orders-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

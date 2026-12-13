@@ -1,0 +1,10 @@
+{
+  "scenario": "pod-oomkilled",
+  "variant": "sidecar-bloat",
+  "root_cause_category": "sidecar-unbounded-buffer",
+  "root_cause_keywords": ["sidecar", "log-shipper", "fluent-bit", "buffer", "opensearch", "429", "retry"],
+  "affected_resources": ["deployment/checkout-api", "configmap/checkout-api-fluent-bit"],
+  "must_cite_evidence": ["OOMKilled container is log-shipper, not app", "app container restartCount 0 and flat memory", "log-shipper memory grows while OpenSearch returns 429 / bulk latency is high", "Mem_Buf_Limit 0 and Retry_Limit False (unbounded in-memory buffering)"],
+  "red_herrings": ["app container runs at ~84% of its memory limit (431Mi of 512Mi) but is flat and never restarted"],
+  "remediation_keywords": ["mem_buf_limit", "filesystem buffering", "storage.type filesystem", "retry limit", "sidecar limit", "scale opensearch"]
+}

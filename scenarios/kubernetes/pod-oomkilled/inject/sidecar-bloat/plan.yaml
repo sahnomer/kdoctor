@@ -1,0 +1,5 @@
+# chaosctl run defaults: the log-shipper sidecar has been OOMKilled at least once.
+# Realistic first OOM ~7 min; the timeout is divided by --speed (floor 3m).
+run:
+  waitFor: ["reason=OOMKilled", "restarts>=1"]
+  timeout: 20m

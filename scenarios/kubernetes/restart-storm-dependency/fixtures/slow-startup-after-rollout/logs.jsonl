@@ -1,0 +1,20 @@
+{"ts": "2026-12-01T09:00:03Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Starting InvoiceApiApplication v5.3.0 using Java 21.0.5"}
+{"ts": "2026-12-01T09:00:03Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Starting InvoiceApiApplication v5.3.0 using Java 21.0.5"}
+{"ts": "2026-12-01T09:00:07Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Flyway: validating 212 migrations against schema billing"}
+{"ts": "2026-12-01T09:00:07Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Flyway: validating 212 migrations against schema billing"}
+{"ts": "2026-12-01T09:00:22Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "warming tax-rule cache: loading 1.4M rules from S3 (eu-west-1)"}
+{"ts": "2026-12-01T09:00:22Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "warming tax-rule cache: loading 1.4M rules from S3 (eu-west-1)"}
+{"ts": "2026-12-01T09:00:47Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "tax-rule cache 61% loaded"}
+{"ts": "2026-12-01T09:00:47Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "tax-rule cache 61% loaded"}
+{"ts": "2026-12-01T09:00:54Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Received SIGTERM, shutting down"}
+{"ts": "2026-12-01T09:00:54Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Received SIGTERM, shutting down"}
+{"ts": "2026-12-01T09:21:05Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Starting InvoiceApiApplication v5.3.0 using Java 21.0.5"}
+{"ts": "2026-12-01T09:21:05Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Starting InvoiceApiApplication v5.3.0 using Java 21.0.5"}
+{"ts": "2026-12-01T09:21:09Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Flyway: validating 212 migrations against schema billing"}
+{"ts": "2026-12-01T09:21:09Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Flyway: validating 212 migrations against schema billing"}
+{"ts": "2026-12-01T09:21:24Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "warming tax-rule cache: loading 1.4M rules from S3 (eu-west-1)"}
+{"ts": "2026-12-01T09:21:24Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "warming tax-rule cache: loading 1.4M rules from S3 (eu-west-1)"}
+{"ts": "2026-12-01T09:21:49Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "tax-rule cache 61% loaded"}
+{"ts": "2026-12-01T09:21:49Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "tax-rule cache 61% loaded"}
+{"ts": "2026-12-01T09:21:56Z", "source": "billing/invoice-api-5d6e7f8a9b-q9w2e/app", "level": "info", "message": "Received SIGTERM, shutting down"}
+{"ts": "2026-12-01T09:21:56Z", "source": "billing/invoice-api-5d6e7f8a9b-r4t6y/app", "level": "info", "message": "Received SIGTERM, shutting down"}

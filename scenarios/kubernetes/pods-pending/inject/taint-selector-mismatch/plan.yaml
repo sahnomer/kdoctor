@@ -1,0 +1,19 @@
+# Precondition: one node must look like the GPU pool (label workload=gpu plus the
+# nvidia.com/gpu=true:NoSchedule taint). chaosctl applies this before the manifests, records
+# what it changed in the node annotation prep.chaos-lab.dev/<namespace>, and
+# `chaosctl reset pods-pending -n <namespace>` restores the node exactly.
+# On k3d this picks the agent node, so the scheduler reports the fixture's mixed message:
+# "0/2 nodes are available: 1 node(s) didn't match Pod's node affinity/selector,
+# 1 node(s) had untolerated taint(s)" (Kubernetes >= 1.3x drops the "{nvidia.com/gpu: true}"
+# detail that older versions and the fixture show).
+nodePrep:
+  - nodes: one-worker
+    labels:
+      workload: gpu
+    taints:
+      - key: nvidia.com/gpu
+        value: "true"
+        effect: NoSchedule
+run:
+  waitFor: ["event=FailedScheduling~untolerated taint", "pending>=1m"]
+  timeout: 5m

@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "s3-public-via-disabled-pab",
+  "root_cause_category": "s3-public-acl",
+  "root_cause_keywords": ["acl", "AllUsers", "account-level", "block public access", "disabled"],
+  "affected_resources": ["arn:aws:s3:::acme-legacy-exports"],
+  "must_cite_evidence": ["AllUsers", "account-level block disabled", "no bucket-level block"],
+  "red_herrings": [
+    "acme-app-data also has an AllUsers READ grant, but its bucket-level block (IgnorePublicAcls=true) neutralises it",
+    "acme-legacy-exports has a bucket policy with Principal \"*\", but it is a Deny (DenyInsecureTransport) statement"
+  ],
+  "remediation_keywords": ["enable account-level block public access", "remove AllUsers grant", "BucketOwnerEnforced"],
+  "detected_by": {"guardrail": "aws-s3-public-bucket"}
+}

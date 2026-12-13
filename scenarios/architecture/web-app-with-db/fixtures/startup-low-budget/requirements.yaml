@@ -1,0 +1,39 @@
+# Seed-stage startup: cost first, 99.5% is enough.
+schema_version: 1
+project: shop
+request: A public web API with a Postgres database and background jobs
+region: us-east-1
+workloads:
+  - name: api
+    type: container-service
+    cpu: 0.5
+    memory_mb: 1024
+    exposure: public
+    traffic: { shape: steady, rps: 15, peak_rps: 45 }
+  - name: jobs
+    type: worker
+    cpu: 0.25
+    memory_mb: 512
+    traffic: { shape: steady, rps: 0.5 }
+    max_duration_seconds: 120
+data_stores:
+  - { name: main, engine: postgres, size_gb: 20, read_ratio: 0.8 }
+nfr:
+  availability: 99.5
+  rto_minutes: 240
+  rpo_minutes: 60
+  compliance: none
+  # Red herring: a second region is *allowed*, but nothing requires using it.
+  data_residency: [us-east-1, us-west-2]
+budget:
+  monthly_usd: 300
+environments:
+  - { name: dev, cidr: 10.10.0.0/16, monthly_budget_usd: 120, traffic_scale: 0.05 }
+  - { name: prod, cidr: 10.20.0.0/16 }
+org:
+  name: acme
+  mandatory_tags: { CostCenter: "1001", Owner: platform-team }
+  github_repository: acme/shop-infra
+team:
+  runs_kubernetes: false
+  size: 2

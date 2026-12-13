@@ -1,0 +1,30 @@
+{
+  "scenario": "service-unreachable",
+  "variant": "networkpolicy-deny",
+  "root_cause_category": "networkpolicy-deny",
+  "root_cause_keywords": [
+    "networkpolicy",
+    "checkout",
+    "shop",
+    "namespace",
+    "timeout"
+  ],
+  "affected_resources": [
+    "service/payments-api"
+  ],
+  "must_cite_evidence": [
+    "networkpolicy payments-api-allow-checkout admits namespace checkout only",
+    "caller runs in namespace shop",
+    "i/o timeout"
+  ],
+  "red_herrings": [
+    "pod/payments-api-6d8f9c7b5-q9w4t restarted once three days ago",
+    "CoreDNS logs an upstream timeout for api.stripe.com",
+    "circuit breaker OPEN messages in checkout-web"
+  ],
+  "remediation_keywords": [
+    "networkpolicy",
+    "ingress",
+    "namespaceSelector"
+  ]
+}

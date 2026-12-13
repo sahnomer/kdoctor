@@ -1,0 +1,10 @@
+{
+  "scenario": "crashloop-startup",
+  "variant": "bad-command",
+  "root_cause_category": "invalid-container-command",
+  "root_cause_keywords": ["command", "/app/srv", "no such file or directory", "StartError", "entrypoint"],
+  "affected_resources": ["deployment/orders-api"],
+  "must_cite_evidence": ["StartError exit code 128", "exec: \"/app/srv\": stat /app/srv: no such file or directory", "no application logs from the new pod"],
+  "red_herrings": ["image tag bump 3.0.0 -> 3.1.0 in the same release"],
+  "remediation_keywords": ["remove command override", "fix command path", "use image entrypoint", "rollback"]
+}

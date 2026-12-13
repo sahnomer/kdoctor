@@ -1,0 +1,32 @@
+{
+  "scenario": "irsa-access-denied",
+  "variant": "missing-oidc-provider",
+  "root_cause_category": "irsa-oidc-provider-missing",
+  "root_cause_keywords": [
+    "oidc provider",
+    "InvalidIdentityToken",
+    "issuer",
+    "7D2E9F0A1B3C4D5E6F708192A3B4C5D6",
+    "recreated"
+  ],
+  "affected_resources": [
+    "serviceaccount/invoice-worker",
+    "deployment/invoice-worker"
+  ],
+  "must_cite_evidence": [
+    "No OpenIDConnect provider found in your account",
+    "cluster issuer https://oidc.eks.eu-west-1.amazonaws.com/id/7D2E9F0A1B3C4D5E6F708192A3B4C5D6",
+    "ListOpenIDConnectProviders only has oidc.eks.eu-west-1.amazonaws.com/id/B3F1C9A27E4D5F60718293A4B5C6D7E8",
+    "trust policy Federated principal references the new provider"
+  ],
+  "red_herrings": [
+    "a stale OIDC provider for the old cluster still exists",
+    "the GitHub Actions OIDC provider is registered (unrelated)",
+    "one container restart"
+  ],
+  "remediation_keywords": [
+    "create oidc provider",
+    "eksctl utils associate-iam-oidc-provider",
+    "terraform"
+  ]
+}

@@ -1,0 +1,59 @@
+id: kms-and-support-charges
+title: Bill up on a line that is not compute (KMS requests, EKS extended support)
+category: cost
+severity: medium
+symptoms:
+  - Month-over-month bill up 10-30% with no launch to explain it
+  - The biggest Cost Explorer increase is a "small" service line (KMS-Requests, AmazonEKS-Hours:extendedSupport)
+  - Compute lines also moved a little, which invites blaming them
+tags: [finops, kms, s3, bucket-key, eks, extended-support, cost-explorer]
+consumers: [cloudsweep, sre-agent]
+# Recorded-style AWS API responses keyed "service:Operation" (see ../../SCHEMA.md), generated
+# deterministically by a generator script (not included in this repo). Account 123456789012.
+# Each variant is in a different region to exercise usage-type prefixes (none for us-east-1).
+source:
+  - https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html
+  - https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html
+  - https://aws.amazon.com/kms/pricing/
+variants:
+  - id: sse-kms-bucket-key-dropped
+    summary: An engineer re-applied SSE-KMS on the thumbnails bucket with the AWS CLI and no BucketKeyEnabled, so every thumbnail GET now calls kms:Decrypt
+    root_cause: SSE-KMS without an S3 Bucket Key on a bucket serving ~9M small-object GETs per day
+    distinguishing_evidence:
+      - KMS-Requests (us-east-1, no prefix) is the top increase while S3 Requests-Tier2 is flat
+      - GetBucketEncryption on example-media-thumbs has SSEAlgorithm aws:kms and no BucketKeyEnabled
+      - CloudTrail PutBucketEncryption (aws-cli, alice@example.com) on 2026-10-14; AWS/Usage KMS Decrypt CallCount steps from ~1M/day to ~10M/day the same day
+      - No S3 request metrics are enabled, so the per-bucket volume comes from the KMS step plus the change date
+    red_herrings:
+      - example-audit-archive is SSE-KMS without a Bucket Key too, but cold; it did not change
+      - example-datalake-gold is SSE-KMS with BucketKeyEnabled true
+      - KMS-Keys +$1 (a new payments-api key), c7g.xlarge scale-up, Secrets Manager growth
+    remediation:
+      - put-bucket-encryption with BucketKeyEnabled true (same key); re-copy hot objects in place
+      - Check key policies that condition on kms:EncryptionContext:aws:s3:arn (it becomes the bucket ARN)
+  - id: eks-entered-extended-support
+    summary: payments-staging stayed on Kubernetes 1.31 past 2025-11-26 with upgradePolicy EXTENDED; December is its first full month at $0.60/h
+    root_cause: EKS cluster on a version past standard support (AmazonEKS-Hours:extendedSupport)
+    distinguishing_evidence:
+      - USW2-AmazonEKS-Hours:extendedSupport $420 -> $744 (840 h -> 1,488 h)
+      - payments-staging runs 1.31 (standard support ended 2025-11-26); upgradePolicy.supportType EXTENDED
+      - eks:DescribeClusterVersions was not permitted, so the end date has to come from the version calendar
+    red_herrings:
+      - ml-batch (1.29) pays extended support too, but did so all of November; it is waste, not the cause
+      - A planned c7i.2xlarge search indexer launched 2025-12-03 (busy)
+      - December has 31 days, so every hourly line grew ~3%
+    remediation:
+      - Upgrade payments-staging (and ml-batch) control planes and node groups to 1.32+
+      - Set upgradePolicy supportType STANDARD on clusters that must not drift into extended support
+  - id: kms-calls-from-application
+    summary: A new order-signing Lambda calls kms:Decrypt on every invocation; every SSE-KMS bucket already has a Bucket Key
+    root_cause: Application-side KMS calls without data key caching (outside the cost scanner's inventory)
+    distinguishing_evidence:
+      - EUC1-KMS-Requests is the top increase, together with Lambda GB-seconds and requests
+      - Both SSE-KMS buckets report BucketKeyEnabled true
+    red_herrings:
+      - The SSE-KMS buckets must not be blamed
+      - An idle Elastic IP is waste, but its cost is flat
+    remediation:
+      - Cache data keys (AWS Encryption SDK caching CMM) or decrypt once per container, not per request
+      - Find the caller with CloudTrail kms Decrypt events grouped by userIdentity

@@ -1,0 +1,31 @@
+id: restart-storm-dependency
+title: Every replica of a service keeps restarting on failed liveness probes
+category: kubernetes
+severity: high
+symptoms:
+  - Restart counts rising on all replicas of one Deployment
+  - Events show "Liveness probe failed" followed by "failed liveness probe, will be restarted"
+  - Service returns 503s while pods cycle
+tags: [liveness, probes, restarts, rds, dependency, startup]
+consumers: [kdoctor, sre-agent]
+variants:
+  - id: liveness-probe-includes-database
+    summary: The liveness probe uses the aggregate Spring Boot health endpoint, which includes the database; an RDS failover makes every replica fail liveness and restart together
+    root_cause: livenessProbe points at /actuator/health (db indicator included) instead of /actuator/health/liveness; a dependency outage turns into a restart storm
+    distinguishing_evidence:
+      - Pods had been running for days; all replicas started failing within ~1 minute of each other
+      - The probe gets HTTP 503 answers (the process is alive and says a check failed), not connection refused
+      - Logs show the Hikari pool and the db health contributor failing
+      - rds:DescribeEvents shows a cross-AZ failover at the same minute
+    remediation:
+      - Point liveness at a process-only check (/actuator/health/liveness); keep dependencies in readiness
+      - Never restart a container because a downstream is unavailable
+  - id: slow-startup-after-rollout
+    summary: The new version needs ~60s to start (cache warm-up) and the liveness probe kills it at ~50s
+    root_cause: initialDelaySeconds 20 + 3 x 10s is shorter than the new startup time and there is no startupProbe
+    distinguishing_evidence:
+      - Only pods of the new ReplicaSet fail; they never become ready
+      - Probe failures are "connection refused" (nothing listening yet), not 5xx
+      - Logs show warm-up progress and SIGTERM, never "Started"
+    remediation:
+      - Add a startupProbe sized to the worst-case startup; keep liveness for steady state

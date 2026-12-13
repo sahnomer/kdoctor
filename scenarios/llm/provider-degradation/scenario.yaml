@@ -1,0 +1,64 @@
+id: provider-degradation
+title: LLM calls failing or slow through the gateway
+category: llm
+severity: high
+symptoms:
+  - Product teams report "the LLM is down" or "the assistant is slow"
+  - Spike of non-200 responses or latency on POST /v1/chat/completions
+  - Chat UIs show a spinner or an "assistant unavailable" banner
+tags: [llm, llmops, bedrock, anthropic, gateway, finops, latency]
+consumers: [llm-gateway, sre-agent]
+variants:
+  - id: bedrock-throttling
+    summary: A batch backfill exhausts the Bedrock on-demand quota; ThrottlingException bursts on the primary target
+    root_cause: >-
+      A nightly embeddings backfill (concurrency 64) shares the `smart` route with interactive traffic and
+      exceeds the Bedrock tokens-per-minute quota for the Claude Sonnet inference profile in us-east-1.
+    distinguishing_evidence:
+      - Upstream attempts to bedrock-us fail with HTTP 429 and upstream_code ThrottlingException
+      - The bedrock-us circuit breaker opens; requests still succeed via fallback to anthropic (fallback=true)
+      - The failover load later trips the Anthropic org rate limit, producing 503 upstream_unavailable for some requests
+      - No gateway-side 429s (error_source=rate_limit is absent); the throttling is upstream
+    remediation:
+      - Give batch jobs their own virtual key with a tight tokens_per_minute limit, or use Bedrock batch inference
+      - Request a quota increase or use a cross-region inference profile / provisioned throughput
+      - Keep at least one fallback target per route and size its rate limits for failover traffic
+  - id: latency-spike
+    summary: Time-to-first-token on the primary provider jumps from ~0.6s to ~7s; no errors are returned
+    root_cause: >-
+      Regional latency degradation of the Claude Haiku inference profile on Bedrock. Requests still succeed,
+      so error-rate alerts stay green while users wait for the first token.
+    distinguishing_evidence:
+      - ttft_ms rises from ~600 to ~7000 only for provider bedrock-us; anthropic TTFT stays normal
+      - Every request still returns 200 and the breaker stays closed
+      - Input tokens per request are unchanged, so prompt growth is ruled out
+      - A few requests exceed first_token_timeout_ms (8s) and fall back to anthropic with outcome=timeout
+    remediation:
+      - Lower first_token_timeout_ms so streams fail over before users give up
+      - Switch the route to strategy = "latency" so traffic moves to the faster target automatically
+      - Alert on llm_gateway_time_to_first_token_seconds p95, not only on error rate; check AWS Health
+  - id: model-deprecated
+    summary: A retired Bedrock model id returns 404 ResourceNotFoundException; routes without a fallback fail
+    root_cause: >-
+      The `summarize` route still targets anthropic.claude-3-sonnet-20240229-v1:0, which reached end of life.
+      Bedrock rejects it with ResourceNotFoundException ("This model version has reached the end of its life").
+    distinguishing_evidence:
+      - 404 ResourceNotFoundException for exactly one model id; other models on bedrock-us succeed
+      - No retries and no breaker trips (a retired model says nothing about provider health)
+      - Routes that list a second target (legacy-chat) still succeed via fallback; `summarize` returns 502 upstream_model_not_found
+    remediation:
+      - Update the route to a supported model id (and re-run evals for the new model)
+      - Add a fallback target to every route; track provider model lifecycle dates in config review
+  - id: budget-exhausted
+    summary: A team key hits its monthly budget; the app shows "assistant unavailable", which looks like an outage
+    root_cause: >-
+      The support team's ticket re-summarization job sent full ticket threads (~150k input tokens per call)
+      and spent the remaining monthly budget of the support-bot key (300 USD, hard enforcement).
+    distinguishing_evidence:
+      - HTTP 402 with error.code budget_exceeded and x-llm-gateway-error-source budget
+      - Rejected requests have no upstream attempts; providers are healthy for other keys
+      - llm_gateway_budget_spent_usd for support-bot reaches llm_gateway_budget_limit_usd
+    remediation:
+      - Raise or reset the budget if the spend is legitimate; otherwise stop the runaway job
+      - Alert on the soft limit (80%) and teach the app to show a budget-specific message for 402
+      - Trim prompts (summaries instead of full threads) or route bulk jobs to a cheaper model

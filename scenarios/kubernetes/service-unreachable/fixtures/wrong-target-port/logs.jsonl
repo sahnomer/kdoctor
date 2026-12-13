@@ -1,0 +1,7 @@
+{"ts": "2026-12-01T08:02:44Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "payments-api v2.8.1 starting (PORT=3000)"}
+{"ts": "2026-12-01T08:02:45Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "payments-api listening on :3000"}
+{"ts": "2026-12-01T08:02:47Z", "source": "payments/payments-api-6d8f9c7b5-q9w4t/api", "level": "info", "message": "payments-api listening on :3000"}
+{"ts": "2026-12-01T08:05:10Z", "source": "payments/payments-api-6d8f9c7b5-7xk2m/api", "level": "info", "message": "GET /healthz/ready 200 1ms"}
+{"ts": "2026-12-01T08:06:02Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: connect: connection refused", "trace_id": "0af7651916cd43dd"}
+{"ts": "2026-12-01T08:06:03Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "warn", "message": "circuit breaker payments-api OPEN after 5 consecutive failures"}
+{"ts": "2026-12-01T08:07:30Z", "source": "shop/checkout-web-7b9d5c6f4-kq2zp/web", "level": "error", "message": "POST http://payments-api.payments.svc.cluster.local/v1/charges failed: dial tcp 172.20.88.14:80: connect: connection refused", "trace_id": "b7ad6b7169203331"}

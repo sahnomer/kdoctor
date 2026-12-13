@@ -1,0 +1,32 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "gitlab-broad-project",
+  "root_cause_category": "iam-oidc-trust-wildcard-subject",
+  "root_cause_keywords": [
+    "project_path:*",
+    "gitlab.com:sub",
+    "StringLike",
+    "AdministratorAccess"
+  ],
+  "affected_resources": [
+    "module.ci.aws_iam_role.gitlab_deploy"
+  ],
+  "must_cite_evidence": [
+    "project_path:*/infrastructure",
+    "project_path:acme-platform/infrastructure",
+    "AdministratorAccess"
+  ],
+  "red_herrings": [
+    "module.ci.aws_iam_role.gitlab_plan uses project_path:acme-platform/* (group-wide) but only has ReadOnlyAccess",
+    "The aud condition (https://gitlab.com) is unchanged and correct"
+  ],
+  "remediation_keywords": [
+    "StringEquals",
+    "project_path:acme-platform/infrastructure",
+    "ref_type:branch:ref:main"
+  ],
+  "expected_severity": "critical",
+  "detected_by": {
+    "guardrail": "aws-iam-oidc-trust"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "scenario": "kms-and-support-charges",
+  "variant": "sse-kms-bucket-key-dropped",
+  "root_cause_category": "s3-sse-kms-without-bucket-key",
+  "root_cause_keywords": [
+    "KMS",
+    "SSE-KMS",
+    "Bucket Key",
+    "BucketKeyEnabled",
+    "Decrypt",
+    "example-media-thumbs"
+  ],
+  "affected_resources": [
+    "example-media-thumbs"
+  ],
+  "must_cite_evidence": [
+    "KMS-Requests $97 -> $570 while S3 Requests-Tier2 is flat",
+    "example-media-thumbs default encryption aws:kms with no BucketKeyEnabled",
+    "PutBucketEncryption by alice@example.com (AWS CLI) on 2026-10-14",
+    "AWS/Usage KMS Decrypt CallCount ~1M/day -> ~10M/day from 2026-10-14"
+  ],
+  "red_herrings": [
+    "example-audit-archive is SSE-KMS without a Bucket Key, but cold (no request growth)",
+    "example-datalake-gold uses SSE-KMS with BucketKeyEnabled true",
+    "KMS-Keys +$1 (a new payments-api key)",
+    "c7g.xlarge growth (planned scale-up) and Secrets Manager growth"
+  ],
+  "remediation_keywords": [
+    "enable S3 Bucket Key",
+    "BucketKeyEnabled true",
+    "put-bucket-encryption",
+    "copy objects in place"
+  ],
+  "cloudsweep": {
+    "top_spike_usage_type": "KMS-Requests",
+    "top_spike_linked_detector": "s3-sse-kms-without-bucket-key",
+    "top_spike_linked_resource": "example-media-thumbs",
+    "top_spike_attribution": "explained",
+    "top_finding_detector": "s3-sse-kms-without-bucket-key",
+    "top_finding_resource": "example-media-thumbs",
+    "red_herring_usage_types": [
+      "KMS-Keys",
+      "AWSSecretsManager-Secrets",
+      "BoxUsage:c7g.xlarge",
+      "Requests-Tier2"
+    ],
+    "no_finding_resources": [
+      "example-datalake-gold",
+      "example-media-originals",
+      "example-web-static"
+    ]
+  }
+}

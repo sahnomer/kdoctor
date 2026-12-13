@@ -1,0 +1,33 @@
+{
+  "scenario": "irsa-access-denied",
+  "variant": "trust-policy-sub-mismatch",
+  "root_cause_category": "irsa-trust-policy-mismatch",
+  "root_cause_keywords": [
+    "trust policy",
+    "sub",
+    "system:serviceaccount:invoicing:invoice-worker",
+    "billing",
+    "AssumeRoleWithWebIdentity"
+  ],
+  "affected_resources": [
+    "serviceaccount/invoice-worker",
+    "deployment/invoice-worker"
+  ],
+  "must_cite_evidence": [
+    "Not authorized to perform sts:AssumeRoleWithWebIdentity",
+    "trust condition sub = system:serviceaccount:invoicing:invoice-worker",
+    "pod runs as system:serviceaccount:billing:invoice-worker",
+    "AWS_ROLE_ARN and the projected token are injected"
+  ],
+  "red_herrings": [
+    "container restarted twice (a consequence of failing to get credentials)",
+    "SQS receive latency warning",
+    "OIDC provider is registered and matches the cluster issuer"
+  ],
+  "remediation_keywords": [
+    "trust policy",
+    "sub",
+    "namespace",
+    "terraform"
+  ]
+}

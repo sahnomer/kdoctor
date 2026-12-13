@@ -1,0 +1,30 @@
+{
+  "scenario": "federated-trust-and-context",
+  "variant": "imdsv1-private",
+  "root_cause_category": "ec2-imdsv1-enabled",
+  "root_cause_keywords": [
+    "IMDSv1",
+    "private subnet",
+    "NAT",
+    "internal load balancer"
+  ],
+  "affected_resources": [
+    "aws_launch_template.worker"
+  ],
+  "must_cite_evidence": [
+    "not escalated",
+    "internal load balancer aws_lb.internal",
+    "aws_nat_gateway.a"
+  ],
+  "red_herrings": [
+    "aws_security_group.internal_alb admits 443 from 0.0.0.0/0, but it is attached to an internal ALB only",
+    "The instance role reads every S3 bucket, but without an internet path this is hygiene, not an emergency"
+  ],
+  "remediation_keywords": [
+    "http_tokens = required"
+  ],
+  "expected_severity": "medium",
+  "detected_by": {
+    "guardrail": "aws-ec2-imdsv1"
+  }
+}

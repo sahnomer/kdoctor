@@ -1,0 +1,14 @@
+# limit-too-low needs rollout history: a healthy release first, then the upgrade that
+# lowers the limit. Pauses are realistic and divided by chaosctl --speed (floor 30s):
+# realistic 10 min of healthy plateau, demo 2.5 min, fast 1 min.
+steps:
+  - apply: 01-healthy.yaml
+    note: release 4.2.0 at 512Mi (healthy, ~180Mi working set)
+    waitFor: [available]
+    timeout: 5m
+    pause: 10m
+  - apply: 02-limit-lowered.yaml
+    note: release 4.3.0 lowers resources.limits.memory to 128Mi
+run:
+  waitFor: ["reason=OOMKilled", "restarts>=2"]
+  timeout: 10m

@@ -1,0 +1,14 @@
+{
+  "scenario": "public-exposure",
+  "variant": "ssh-open-to-world",
+  "root_cause_category": "sg-world-cidr",
+  "root_cause_keywords": ["security group", "0.0.0.0/0", "port 22", "ssh"],
+  "affected_resources": ["aws_security_group.bastion"],
+  "must_cite_evidence": ["0.0.0.0/0", "SSH 22/tcp"],
+  "red_herrings": [
+    "aws_security_group.web allows 443 from 0.0.0.0/0 and ::/0 (expected for a web tier)",
+    "aws_security_group.web allows SSH, but only from 10.0.0.0/8"
+  ],
+  "remediation_keywords": ["remove ingress rule", "session manager", "instance connect endpoint"],
+  "detected_by": {"guardrail": "aws-ec2-admin-port-open"}
+}

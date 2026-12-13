@@ -1,0 +1,5 @@
+# chaosctl run defaults. Exit 1 within ~1 s of every start; 2 restarts in ~30 s
+# (CrashLoopBackOff 10s, 20s). Nothing here is time-compressed by --speed.
+run:
+  waitFor: ["reason=CrashLoopBackOff", "restarts>=2"]
+  timeout: 5m

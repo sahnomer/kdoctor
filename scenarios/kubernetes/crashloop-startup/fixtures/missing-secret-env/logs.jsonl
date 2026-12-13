@@ -1,0 +1,4 @@
+{"ts":"2026-12-01T10:21:44.611Z","source":"orders/orders-api-7b9d5c6f48-tq2lx/app","level":"info","message":"orders-api 2.4.1 starting (chart orders-api-3.0.0: values refactor, secrets moved under .Values.secretRef)"}
+{"ts":"2026-12-01T10:21:44.702Z","source":"orders/orders-api-7b9d5c6f48-tq2lx/app","level":"info","message":"loaded config: LOG_LEVEL=info HTTP_PORT=8080"}
+{"ts":"2026-12-01T10:21:44.703Z","source":"orders/orders-api-7b9d5c6f48-tq2lx/app","level":"error","message":"fatal: required environment variable DATABASE_URL is not set; exiting with status 1"}
+{"ts":"2026-12-01T10:22:10.004Z","source":"kube-system/metrics-server-6d94bc8694-qx8nl/metrics-server","level":"warn","message":"Failed to scrape node or pod metrics for orders/orders-api-7b9d5c6f48-tq2lx: container app not running"}

@@ -1,0 +1,26 @@
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "info", "message": "search-api 3.14.2 starting (go1.23.4)"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "maxprocs: GOMAXPROCS=8 (runtime.NumCPU), cpu quota ignored"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "maxprocs: GOMAXPROCS=8 (runtime.NumCPU), cpu quota ignored"}
+{"ts": "2026-11-28T14:02:09Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "info", "message": "maxprocs: GOMAXPROCS=8 (runtime.NumCPU), cpu quota ignored"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-11-28T14:02:11Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "info", "message": "index loaded: 1.8M documents in 1.9s; listening on :8080"}
+{"ts": "2026-12-01T09:20:04Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "info", "message": "config reloaded: RESULT_CACHE_TTL=30s"}
+{"ts": "2026-12-01T10:10:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "slow request path=/v1/search?q=shoes took 1100ms (budget 300ms)"}
+{"ts": "2026-12-01T10:12:40Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "info", "message": "result cache hit ratio 0.71 (window 5m)"}
+{"ts": "2026-12-01T10:13:10Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "slow request path=/v1/search?q=red+jacket&page=2 took 1237ms (budget 300ms)"}
+{"ts": "2026-12-01T10:16:20Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "slow request path=/v1/suggest?q=lap took 1374ms (budget 300ms)"}
+{"ts": "2026-12-01T10:19:30Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "slow request path=/v1/search?q=desk took 1511ms (budget 300ms)"}
+{"ts": "2026-12-01T10:22:40Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "slow request path=/v1/search?q=shoes took 1648ms (budget 300ms)"}
+{"ts": "2026-12-01T10:25:00Z", "source": "ingress-nginx/ingress-nginx-controller-5d8f7b9c6-qx2lp/controller", "level": "error", "message": "upstream timed out (110: Operation timed out) while reading response header from upstream, upstream: \"http://10.0.12.41:8080/v1/search\""}
+{"ts": "2026-12-01T10:25:50Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "slow request path=/v1/search?q=red+jacket&page=2 took 1785ms (budget 300ms)"}
+{"ts": "2026-12-01T10:29:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "slow request path=/v1/suggest?q=lap took 1922ms (budget 300ms)"}
+{"ts": "2026-12-01T10:32:10Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "slow request path=/v1/search?q=desk took 1159ms (budget 300ms)"}
+{"ts": "2026-12-01T10:35:20Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "slow request path=/v1/search?q=shoes took 1296ms (budget 300ms)"}
+{"ts": "2026-12-01T10:38:30Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "slow request path=/v1/search?q=red+jacket&page=2 took 1433ms (budget 300ms)"}
+{"ts": "2026-12-01T10:41:40Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "slow request path=/v1/suggest?q=lap took 1570ms (budget 300ms)"}
+{"ts": "2026-12-01T10:44:50Z", "source": "catalog/search-api-6b7c9d8f4-tr4zc/api", "level": "warn", "message": "slow request path=/v1/search?q=desk took 1707ms (budget 300ms)"}
+{"ts": "2026-12-01T10:48:00Z", "source": "catalog/search-api-6b7c9d8f4-7xkqp/api", "level": "warn", "message": "slow request path=/v1/search?q=shoes took 1844ms (budget 300ms)"}
+{"ts": "2026-12-01T10:51:10Z", "source": "catalog/search-api-6b7c9d8f4-m2v9d/api", "level": "warn", "message": "slow request path=/v1/search?q=red+jacket&page=2 took 1981ms (budget 300ms)"}

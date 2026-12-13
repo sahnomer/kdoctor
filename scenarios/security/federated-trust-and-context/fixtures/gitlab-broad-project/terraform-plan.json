@@ -1,0 +1,685 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.9.8",
+  "planned_values": {
+    "root_module": {
+      "resources": [],
+      "child_modules": [
+        {
+          "address": "module.ci",
+          "resources": [
+            {
+              "address": "module.ci.aws_iam_openid_connect_provider.gitlab",
+              "mode": "managed",
+              "type": "aws_iam_openid_connect_provider",
+              "name": "gitlab",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "arn": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+                "id": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+                "url": "https://gitlab.com",
+                "client_id_list": [
+                  "https://gitlab.com"
+                ],
+                "thumbprint_list": [
+                  "b3dd7606d2b5a8b4a13771dbecc9ee1cecafa38a"
+                ],
+                "tags": {},
+                "tags_all": {}
+              },
+              "sensitive_values": {
+                "client_id_list": [],
+                "thumbprint_list": [],
+                "tags": {},
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ci.aws_iam_role.gitlab_deploy",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "gitlab_deploy",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "gitlab-infrastructure-deploy",
+                "path": "/",
+                "description": null,
+                "max_session_duration": 3600,
+                "force_detach_policies": false,
+                "permissions_boundary": null,
+                "tags": {
+                  "owner": "platform"
+                },
+                "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:*/infrastructure:ref_type:branch:ref:main\"}}}]}",
+                "arn": "arn:aws:iam::123456789012:role/gitlab-infrastructure-deploy",
+                "id": "gitlab-infrastructure-deploy",
+                "unique_id": "AROAGITLABINFRASTRUCT",
+                "create_date": "2025-03-14T09:12:44Z",
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "name_prefix": "",
+                "tags_all": {
+                  "owner": "platform"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ci.aws_iam_role_policy_attachment.gitlab_deploy_admin",
+              "mode": "managed",
+              "type": "aws_iam_role_policy_attachment",
+              "name": "gitlab_deploy_admin",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "gitlab-infrastructure-deploy-20250314091244000000001",
+                "role": "gitlab-infrastructure-deploy",
+                "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+              },
+              "sensitive_values": {}
+            },
+            {
+              "address": "module.ci.aws_iam_role.gitlab_plan",
+              "mode": "managed",
+              "type": "aws_iam_role",
+              "name": "gitlab_plan",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "name": "gitlab-plan",
+                "path": "/",
+                "description": null,
+                "max_session_duration": 3600,
+                "force_detach_policies": false,
+                "permissions_boundary": null,
+                "tags": {
+                  "owner": "platform"
+                },
+                "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:acme-platform/*:ref_type:branch:ref:*\"}}}]}",
+                "arn": "arn:aws:iam::123456789012:role/gitlab-plan",
+                "id": "gitlab-plan",
+                "unique_id": "AROAGITLABPLANXXXXXXX",
+                "create_date": "2025-03-14T09:12:44Z",
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "name_prefix": "",
+                "tags_all": {
+                  "owner": "platform"
+                }
+              },
+              "sensitive_values": {
+                "tags": {},
+                "managed_policy_arns": [],
+                "inline_policy": [],
+                "tags_all": {}
+              }
+            },
+            {
+              "address": "module.ci.aws_iam_role_policy_attachment.gitlab_plan_readonly",
+              "mode": "managed",
+              "type": "aws_iam_role_policy_attachment",
+              "name": "gitlab_plan_readonly",
+              "provider_name": "registry.terraform.io/hashicorp/aws",
+              "schema_version": 0,
+              "values": {
+                "id": "gitlab-plan-20250314091244000000002",
+                "role": "gitlab-plan",
+                "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+              },
+              "sensitive_values": {}
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "module.ci.aws_iam_openid_connect_provider.gitlab",
+      "module_address": "module.ci",
+      "mode": "managed",
+      "type": "aws_iam_openid_connect_provider",
+      "name": "gitlab",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "arn": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+          "id": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+          "url": "https://gitlab.com",
+          "client_id_list": [
+            "https://gitlab.com"
+          ],
+          "thumbprint_list": [
+            "b3dd7606d2b5a8b4a13771dbecc9ee1cecafa38a"
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after": {
+          "arn": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+          "id": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+          "url": "https://gitlab.com",
+          "client_id_list": [
+            "https://gitlab.com"
+          ],
+          "thumbprint_list": [
+            "b3dd7606d2b5a8b4a13771dbecc9ee1cecafa38a"
+          ],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "client_id_list": [],
+          "thumbprint_list": [],
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "client_id_list": [],
+          "thumbprint_list": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.ci.aws_iam_role.gitlab_deploy",
+      "module_address": "module.ci",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "gitlab_deploy",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "name": "gitlab-infrastructure-deploy",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "platform"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\",\"gitlab.com:sub\":\"project_path:acme-platform/infrastructure:ref_type:branch:ref:main\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gitlab-infrastructure-deploy",
+          "id": "gitlab-infrastructure-deploy",
+          "unique_id": "AROAGITLABINFRASTRUCT",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "platform"
+          }
+        },
+        "after": {
+          "name": "gitlab-infrastructure-deploy",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "platform"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:*/infrastructure:ref_type:branch:ref:main\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gitlab-infrastructure-deploy",
+          "id": "gitlab-infrastructure-deploy",
+          "unique_id": "AROAGITLABINFRASTRUCT",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "platform"
+          }
+        },
+        "after_unknown": {
+          "tags_all": {}
+        },
+        "before_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.ci.aws_iam_role_policy_attachment.gitlab_deploy_admin",
+      "module_address": "module.ci",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "gitlab_deploy_admin",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "gitlab-infrastructure-deploy-20250314091244000000001",
+          "role": "gitlab-infrastructure-deploy",
+          "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        "after": {
+          "id": "gitlab-infrastructure-deploy-20250314091244000000001",
+          "role": "gitlab-infrastructure-deploy",
+          "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.ci.aws_iam_role.gitlab_plan",
+      "module_address": "module.ci",
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "gitlab_plan",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "name": "gitlab-plan",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "platform"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:acme-platform/*:ref_type:branch:ref:*\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gitlab-plan",
+          "id": "gitlab-plan",
+          "unique_id": "AROAGITLABPLANXXXXXXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "platform"
+          }
+        },
+        "after": {
+          "name": "gitlab-plan",
+          "path": "/",
+          "description": null,
+          "max_session_duration": 3600,
+          "force_detach_policies": false,
+          "permissions_boundary": null,
+          "tags": {
+            "owner": "platform"
+          },
+          "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:acme-platform/*:ref_type:branch:ref:*\"}}}]}",
+          "arn": "arn:aws:iam::123456789012:role/gitlab-plan",
+          "id": "gitlab-plan",
+          "unique_id": "AROAGITLABPLANXXXXXXX",
+          "create_date": "2025-03-14T09:12:44Z",
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "name_prefix": "",
+          "tags_all": {
+            "owner": "platform"
+          }
+        },
+        "after_unknown": {},
+        "before_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        },
+        "after_sensitive": {
+          "tags": {},
+          "managed_policy_arns": [],
+          "inline_policy": [],
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "module.ci.aws_iam_role_policy_attachment.gitlab_plan_readonly",
+      "module_address": "module.ci",
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "gitlab_plan_readonly",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "no-op"
+        ],
+        "before": {
+          "id": "gitlab-plan-20250314091244000000002",
+          "role": "gitlab-plan",
+          "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        },
+        "after": {
+          "id": "gitlab-plan-20250314091244000000002",
+          "role": "gitlab-plan",
+          "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+        },
+        "after_unknown": {},
+        "before_sensitive": {},
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "prior_state": {
+    "format_version": "1.0",
+    "terraform_version": "1.9.8",
+    "values": {
+      "root_module": {
+        "resources": [],
+        "child_modules": [
+          {
+            "address": "module.ci",
+            "resources": [
+              {
+                "address": "module.ci.aws_iam_openid_connect_provider.gitlab",
+                "mode": "managed",
+                "type": "aws_iam_openid_connect_provider",
+                "name": "gitlab",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "arn": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+                  "id": "arn:aws:iam::123456789012:oidc-provider/gitlab.com",
+                  "url": "https://gitlab.com",
+                  "client_id_list": [
+                    "https://gitlab.com"
+                  ],
+                  "thumbprint_list": [
+                    "b3dd7606d2b5a8b4a13771dbecc9ee1cecafa38a"
+                  ],
+                  "tags": {},
+                  "tags_all": {}
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.ci.aws_iam_role.gitlab_deploy",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "gitlab_deploy",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "name": "gitlab-infrastructure-deploy",
+                  "path": "/",
+                  "description": null,
+                  "max_session_duration": 3600,
+                  "force_detach_policies": false,
+                  "permissions_boundary": null,
+                  "tags": {
+                    "owner": "platform"
+                  },
+                  "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\",\"gitlab.com:sub\":\"project_path:acme-platform/infrastructure:ref_type:branch:ref:main\"}}}]}",
+                  "arn": "arn:aws:iam::123456789012:role/gitlab-infrastructure-deploy",
+                  "id": "gitlab-infrastructure-deploy",
+                  "unique_id": "AROAGITLABINFRASTRUCT",
+                  "create_date": "2025-03-14T09:12:44Z",
+                  "managed_policy_arns": [],
+                  "inline_policy": [],
+                  "name_prefix": "",
+                  "tags_all": {
+                    "owner": "platform"
+                  }
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.ci.aws_iam_role_policy_attachment.gitlab_deploy_admin",
+                "mode": "managed",
+                "type": "aws_iam_role_policy_attachment",
+                "name": "gitlab_deploy_admin",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "gitlab-infrastructure-deploy-20250314091244000000001",
+                  "role": "gitlab-infrastructure-deploy",
+                  "policy_arn": "arn:aws:iam::aws:policy/AdministratorAccess"
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.ci.aws_iam_role.gitlab_plan",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "gitlab_plan",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "name": "gitlab-plan",
+                  "path": "/",
+                  "description": null,
+                  "max_session_duration": 3600,
+                  "force_detach_policies": false,
+                  "permissions_boundary": null,
+                  "tags": {
+                    "owner": "platform"
+                  },
+                  "assume_role_policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:acme-platform/*:ref_type:branch:ref:*\"}}}]}",
+                  "arn": "arn:aws:iam::123456789012:role/gitlab-plan",
+                  "id": "gitlab-plan",
+                  "unique_id": "AROAGITLABPLANXXXXXXX",
+                  "create_date": "2025-03-14T09:12:44Z",
+                  "managed_policy_arns": [],
+                  "inline_policy": [],
+                  "name_prefix": "",
+                  "tags_all": {
+                    "owner": "platform"
+                  }
+                },
+                "sensitive_values": {}
+              },
+              {
+                "address": "module.ci.aws_iam_role_policy_attachment.gitlab_plan_readonly",
+                "mode": "managed",
+                "type": "aws_iam_role_policy_attachment",
+                "name": "gitlab_plan_readonly",
+                "provider_name": "registry.terraform.io/hashicorp/aws",
+                "schema_version": 0,
+                "values": {
+                  "id": "gitlab-plan-20250314091244000000002",
+                  "role": "gitlab-plan",
+                  "policy_arn": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+                },
+                "sensitive_values": {}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "~> 5.80",
+        "expressions": {
+          "region": {
+            "constant_value": "eu-west-1"
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [],
+      "module_calls": {
+        "ci": {
+          "source": "./modules/ci",
+          "module": {
+            "resources": [
+              {
+                "address": "aws_iam_openid_connect_provider.gitlab",
+                "mode": "managed",
+                "type": "aws_iam_openid_connect_provider",
+                "name": "gitlab",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "url": {
+                    "constant_value": "https://gitlab.com"
+                  },
+                  "client_id_list": {
+                    "constant_value": [
+                      "https://gitlab.com"
+                    ]
+                  },
+                  "thumbprint_list": {
+                    "constant_value": [
+                      "b3dd7606d2b5a8b4a13771dbecc9ee1cecafa38a"
+                    ]
+                  },
+                  "tags": {
+                    "constant_value": {}
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role.gitlab_deploy",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "gitlab_deploy",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "gitlab-infrastructure-deploy"
+                  },
+                  "path": {
+                    "constant_value": "/"
+                  },
+                  "max_session_duration": {
+                    "constant_value": 3600
+                  },
+                  "force_detach_policies": {
+                    "constant_value": false
+                  },
+                  "tags": {
+                    "constant_value": {
+                      "owner": "platform"
+                    }
+                  },
+                  "assume_role_policy": {
+                    "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:*/infrastructure:ref_type:branch:ref:main\"}}}]}"
+                  },
+                  "managed_policy_arns": {
+                    "constant_value": []
+                  },
+                  "inline_policy": {
+                    "constant_value": []
+                  },
+                  "name_prefix": {
+                    "constant_value": ""
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role_policy_attachment.gitlab_deploy_admin",
+                "mode": "managed",
+                "type": "aws_iam_role_policy_attachment",
+                "name": "gitlab_deploy_admin",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "role": {
+                    "constant_value": "gitlab-infrastructure-deploy"
+                  },
+                  "policy_arn": {
+                    "constant_value": "arn:aws:iam::aws:policy/AdministratorAccess"
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role.gitlab_plan",
+                "mode": "managed",
+                "type": "aws_iam_role",
+                "name": "gitlab_plan",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "name": {
+                    "constant_value": "gitlab-plan"
+                  },
+                  "path": {
+                    "constant_value": "/"
+                  },
+                  "max_session_duration": {
+                    "constant_value": 3600
+                  },
+                  "force_detach_policies": {
+                    "constant_value": false
+                  },
+                  "tags": {
+                    "constant_value": {
+                      "owner": "platform"
+                    }
+                  },
+                  "assume_role_policy": {
+                    "constant_value": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"GitLabCI\",\"Effect\":\"Allow\",\"Principal\":{\"Federated\":\"arn:aws:iam::123456789012:oidc-provider/gitlab.com\"},\"Action\":\"sts:AssumeRoleWithWebIdentity\",\"Condition\":{\"StringEquals\":{\"gitlab.com:aud\":\"https://gitlab.com\"},\"StringLike\":{\"gitlab.com:sub\":\"project_path:acme-platform/*:ref_type:branch:ref:*\"}}}]}"
+                  },
+                  "managed_policy_arns": {
+                    "constant_value": []
+                  },
+                  "inline_policy": {
+                    "constant_value": []
+                  },
+                  "name_prefix": {
+                    "constant_value": ""
+                  }
+                },
+                "schema_version": 0
+              },
+              {
+                "address": "aws_iam_role_policy_attachment.gitlab_plan_readonly",
+                "mode": "managed",
+                "type": "aws_iam_role_policy_attachment",
+                "name": "gitlab_plan_readonly",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "role": {
+                    "constant_value": "gitlab-plan"
+                  },
+                  "policy_arn": {
+                    "constant_value": "arn:aws:iam::aws:policy/ReadOnlyAccess"
+                  }
+                },
+                "schema_version": 0
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "timestamp": "2026-12-07T16:02:11Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}
