@@ -21,6 +21,7 @@ fn fixture(rel: &str) -> Option<String> {
 }
 
 const LEAK: &str = "kubernetes/pod-oomkilled/fixtures/memory-leak";
+const LIMIT: &str = "kubernetes/pod-oomkilled/fixtures/limit-too-low";
 const SELECTOR: &str = "kubernetes/service-unreachable/fixtures/selector-mismatch";
 
 #[test]
@@ -111,4 +112,21 @@ fn categories_lists_documented_slugs() {
         .collect();
     assert!(slugs.contains(&"irsa-trust-policy-mismatch"));
     assert!(slugs.contains(&"networkpolicy-deny"));
+}
+
+#[test]
+fn a_hypothesis_with_support_left_is_not_called_ruled_out() {
+    let Some(dir) = fixture(LIMIT) else { return };
+    for (format, less_likely, ruled_out) in [
+        ("pretty", "less likely:", "ruled out:"),
+        ("markdown", "**Less likely**", "**Ruled out**"),
+    ] {
+        let out = kdoctor(&["diagnose", "-f", &dir, "-o", format]);
+        let text = String::from_utf8(out.stdout).unwrap();
+        let (before, excluded) = text.split_once(ruled_out).expect("ruled out section");
+        let (_, possible) = before.split_once(less_likely).expect("less likely section");
+        assert!(possible.contains("application-memory-leak"), "{text}");
+        assert!(excluded.contains("traffic-spike"), "{text}");
+        assert!(!excluded.contains("application-memory-leak"), "{text}");
+    }
 }

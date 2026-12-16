@@ -343,7 +343,7 @@ fn explain(rule: &dyn kdoctor::Rule) -> String {
     if !hypotheses.is_empty() {
         let _ = writeln!(
             out,
-            "Competing root causes (the best-supported one wins, the rest are listed as ruled out):"
+            "Competing root causes (the best-supported one wins, the rest are listed as less likely or ruled out):"
         );
         for h in hypotheses {
             let _ = writeln!(

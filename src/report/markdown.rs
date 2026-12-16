@@ -80,9 +80,14 @@ pub fn render(report: &Report) -> String {
                 }
                 out.push('\n');
             }
-            if !f.alternatives.is_empty() {
-                let _ = writeln!(out, "\n**Ruled out**\n");
-                for a in &f.alternatives {
+            let (ruled_out, less_likely): (Vec<_>, Vec<_>) =
+                f.alternatives.iter().partition(|a| a.is_ruled_out());
+            for (heading, group) in [("Less likely", less_likely), ("Ruled out", ruled_out)] {
+                if group.is_empty() {
+                    continue;
+                }
+                let _ = writeln!(out, "\n**{heading}**\n");
+                for a in group {
                     let _ = writeln!(out, "- `{}` ({}): {}", a.root_cause, a.confidence, a.reason);
                 }
             }

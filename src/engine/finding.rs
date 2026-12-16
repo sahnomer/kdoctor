@@ -259,6 +259,14 @@ pub struct Alternative {
     pub reason: String,
 }
 
+impl Alternative {
+    /// True when the evidence excludes this explanation. A lower-ranked
+    /// explanation with some support left is less likely, not ruled out.
+    pub fn is_ruled_out(&self) -> bool {
+        self.confidence.value() == 0.0
+    }
+}
+
 /// The unit of output: what is wrong, why, how sure we are, and how to fix it.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Finding {
@@ -280,7 +288,8 @@ pub struct Finding {
     pub remediation: Vec<String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub docs: Vec<String>,
-    /// Explanations considered and ranked lower ("ruled out").
+    /// Explanations ranked lower: still possible (confidence above 0) first,
+    /// then the ones the evidence rules out.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub alternatives: Vec<Alternative>,
 }

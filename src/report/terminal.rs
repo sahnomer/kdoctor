@@ -203,13 +203,18 @@ fn render_diagnosis(out: &mut String, p: &Painter, f: &Finding, verbose: bool) {
             ))
         );
     }
-    if !f.alternatives.is_empty() {
-        let _ = writeln!(out, "  ruled out:");
-        for a in f
-            .alternatives
-            .iter()
-            .take(if verbose { usize::MAX } else { 3 })
-        {
+    let shown = if verbose { usize::MAX } else { 3 };
+    let (ruled_out, less_likely): (Vec<_>, Vec<_>) = f
+        .alternatives
+        .iter()
+        .take(shown)
+        .partition(|a| a.is_ruled_out());
+    for (heading, group) in [("less likely", less_likely), ("ruled out", ruled_out)] {
+        if group.is_empty() {
+            continue;
+        }
+        let _ = writeln!(out, "  {heading}:");
+        for a in group {
             let _ = writeln!(
                 out,
                 "    - {} ({}): {}",
