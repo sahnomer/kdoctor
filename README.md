@@ -4,25 +4,25 @@
 (`OOMKilled`, `CrashLoopBackOff`, `Pending`, "the service is unreachable",
 `AccessDenied` from AWS), lines up the root causes that could produce it, scores
 each one against the evidence, and reports the winner. It shows the evidence it
-used, which alternatives it ruled out and why, and the fix.
+used, which alternatives are less likely or ruled out and why, and the fix.
 
 ```
 HIGH     Container `app` OOMKilled (9 restarts)  [oom-killed]
   resource:    shop/deployment/checkout-api
-  root cause:  memory-limit-too-low (confidence 100% high)
+  root cause:  memory-limit-too-low (confidence 80% high)
   why:         Revision 8 of deployment/checkout-api lowered the `app` memory limit from 512Mi to
-               128Mi. Memory plateaus at the new limit right after startup: the steady-state working
-               set no longer fits. Pods of the previous revision run at a steady ~181.5Mi.
+               128Mi. Pods of the previous revision run at a steady ~181.5Mi.
   evidence:
     - [k8s] deployment/checkout-api: replicaset revision 7 -> 8: ...resources.limits.memory = 512Mi -> 128Mi
-    - [metrics] container_memory_working_set_bytes{...} = reaches >=90% of the 128Mi limit 40s after start
+    - [k8s] deployment/checkout-api: rollout -> first OOMKill = 27 min after the rollout
     ...
+  less likely:
+    - application-memory-leak (50%): memory of `app` grows at a steady rate up to its 128Mi limit (few
+      samples per lifetime, so the shape is uncertain). However, sibling pod holds a steady ~181.5Mi ...
   ruled out:
-    - application-memory-leak (0%): memory climbs to 128.4Mi within 40s of every start: that is the
-      startup working set, not a slow leak
     - traffic-spike (0%): request rate has no spike (peak 1.1x median)
   fix:
-    1. Restore the memory limit above the observed working set (p95 + headroom) ...
+    1. Raise the memory limit above the observed working set (p95 + headroom) ...
 ```
 
 Most linters stop at "pod is OOMKilled". kdoctor is built around **one symptom,
@@ -202,6 +202,8 @@ Numbers from 2026-12-11. Read them with their caveats.
 | Offline scenarios (`kdoctor eval --scenarios scenarios`) | 20/20 | 29/29 | The 9 new variants were written by the same author as the rules, so they pass by construction. They are regression tests, not evidence of accuracy |
 | Live k3d fault-injection lab (11 `t-*` namespaces, read-only) | 5/11 | 9/11 | Scored against the label each namespace is meant to reproduce. The 2 misses are lab reproduction gaps, and kdoctor's answer matches what the cluster actually shows: `exec-format-error` never pulls its image in k3d (kdoctor: `image-not-found`), and `taint-selector-mismatch` produces a selector mismatch, not a taint (kdoctor: `node-selector-mismatch`) |
 | Held-out set (a separate blind held-out set, not included in this repo) | 3/8 | 8/8 | **No longer blind.** The fixtures were read while building the new rules, so 8/8 is a fit, not a generalisation measure. A fresh blind set is needed |
+| Second held-out set (blind when measured, not included in this repo) | - | 2 correct, 3 `undetermined`, 5 wrong of 10 | **The only unbiased number in this table.** On incidents the rules were not written for, kdoctor is often wrong. Treat its answer as a ranked hypothesis with evidence, not a verdict |
+| Live lab, second run (11 variants, same k3d lab after its gaps were fixed) | 9/11 | 10/11 | The miss is traffic-spike, diagnosed as `memory-limit-too-low`: kdoctor saw the restarted container die right after start and missed the request-rate step |
 
 Live failures fixed in this round, now pinned by `tests/live_fixtures.rs` on
 snapshots captured from the lab (`tests/fixtures/live/`):
@@ -337,3 +339,7 @@ Known weaknesses, roughly by priority:
   are not modelled. NetworkPolicy `ipBlock` handles IPv4 only.
 - **Declarative rules** evaluate each `[*]` condition independently, with no
   correlated "same element" matching.
+
+## License
+
+[MIT](LICENSE)
