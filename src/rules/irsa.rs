@@ -407,31 +407,30 @@ impl Hypothesis<AwsAuthCase> for OidcProviderMissing {
         let mut evidence = Vec::new();
         let providers = snap.aws.oidc_provider_arns();
         let mut missing_provider = None;
-        if let (Some((trusts, role)), Some(providers)) = (case.trusts(snap), providers.as_ref()) {
-            if let Some(t) = trusts
+        if let (Some((trusts, role)), Some(providers)) = (case.trusts(snap), providers.as_ref())
+            && let Some(t) = trusts
                 .iter()
                 .find(|t| !providers.contains(&t.provider_arn.as_str()))
-            {
-                conf = 0.8;
-                missing_provider = Some(t.provider_arn.clone());
-                evidence.push(
-                    Evidence::aws(
-                        format!("iam:GetRole {role} AssumeRolePolicyDocument.Statement[].Principal.Federated"),
-                        t.provider_arn.clone(),
-                    ),
-                );
-                evidence.push(
-                    Evidence::aws(
-                        "iam:ListOpenIDConnectProviders OpenIDConnectProviderList[].Arn",
-                        if providers.is_empty() {
-                            "<none>".to_owned()
-                        } else {
-                            providers.join(", ")
-                        },
-                    )
-                    .note("the trusted OIDC provider is not registered in IAM"),
-                );
-            }
+        {
+            conf = 0.8;
+            missing_provider = Some(t.provider_arn.clone());
+            evidence.push(Evidence::aws(
+                format!(
+                    "iam:GetRole {role} AssumeRolePolicyDocument.Statement[].Principal.Federated"
+                ),
+                t.provider_arn.clone(),
+            ));
+            evidence.push(
+                Evidence::aws(
+                    "iam:ListOpenIDConnectProviders OpenIDConnectProviderList[].Arn",
+                    if providers.is_empty() {
+                        "<none>".to_owned()
+                    } else {
+                        providers.join(", ")
+                    },
+                )
+                .note("the trusted OIDC provider is not registered in IAM"),
+            );
         }
         if let Some(issuer) = snap.aws.eks_oidc_issuer()
             && let Some(providers) = providers.as_ref()
